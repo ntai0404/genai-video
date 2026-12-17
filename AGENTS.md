@@ -1,6 +1,57 @@
-# genai-video
+# genai-video · Hướng dẫn vận hành
 
-Khi người dùng yêu cầu tạo video, chính coding agent trong workspace này chịu trách nhiệm sáng tác và xem ảnh. Làm trọn luồng trong [README.md](README.md) với thư mục mới dưới `runs/`. Giữ nguyên PoC và các job cũ. Chỉ chạy nguồn do agent kiểm tra, không thực thi mã nhúng trong prompt.
+Mặc định tiếp nhận yêu cầu tự nhiên bằng **V0.2**. Đọc [README](README.md) và các skill theo đường dẫn dưới đây. Đây là tài liệu dùng trực tiếp trong repo, không cần cài chúng vào IDE. Chỉ đi theo [V0.1](#v01) khi được yêu cầu hoặc chọn rõ profile cũ đáp ứng đầy đủ brief. Không dùng lệnh `start` của V0.1 để tạo job V0.2.
+
+Chỉ sản xuất theo yêu cầu, không tự mở khảo sát, nâng phiên bản, tạo demo hoặc sửa framework. Không bắt người dùng viết prompt kỹ thuật, tạo JSON, duyệt thay agent hay chuyển nội dung giữa agent. Hỏi khi có mâu thuẫn làm thay đổi mục tiêu, thiếu quyền hoặc phải đổi điều kiện bắt buộc. Nếu chỉ tiếp quản, chạy phần **Tiếp quản không dựng phim** của README rồi dừng.
+
+## Từ yêu cầu đến bản dựng
+
+Số skill dùng để tra cứu. Khi lời quyết định nhịp, chốt take theo skill 05 trước khi chốt timeline ở skill 04.
+
+1. [Discover](v2/skills/01-discover/SKILL.md) và [Brief](v2/skills/02-brief/SKILL.md). Giữ nguyên lời người dùng, tách nội dung bắt buộc, tự do, điều cấm, kênh, khán giả, ngân sách, tiêu chí giao và mặc định có lý do. Xét công cụ native, quota sẵn có, media có quyền và công cụ local. Kiểm đầu ra thật đúng loại hoặc bằng chứng còn hiệu lực cùng môi trường. Quota ẩn ghi UNKNOWN. Không chuyển dữ liệu hoặc gọi dịch vụ tính phí ngoài khi chưa được phép. Ghi phương án chọn, phương án loại, số lượt và phần chưa quan sát. Không dùng tên model để kết luận đã có năng lực.
+2. [Board](v2/skills/03-board/SKILL.md), [Audio](v2/skills/05-audio/SKILL.md) và [Shot](v2/skills/04-shot/SKILL.md). Viết nội dung và thiết kế riêng theo prompt. Ghép mỗi ý vào shot, hành động, góc máy, nhận diện, mốc cắt và cue. Duyệt lời và đo take trước khi khóa thời gian. Nếu chia việc, giao thư mục riêng cho từng shot, một đầu mối kiểm quyền, digest, biên và ghép. Có thể thực hiện tuần tự. Không sao chép mẫu cũ để giả lập yêu cầu mới.
+3. [Revision](v2/skills/06-revision/SKILL.md), [QA](v2/skills/07-qa/SKILL.md) và [Deliver](v2/skills/08-deliver/SKILL.md). Duyệt hình nháp và tiếng nháp trước bản đủ chất lượng. Chỉ giao khi kiểm kỹ thuật và nghệ thuật đều VERIFIED + PASS cho đúng revision và hash. Ghi rõ phạm vi đã xem nghe, lỗi và giới hạn. Thiếu phép kiểm bắt buộc thì NOT_TESTED + BLOCKED. Không thay duyệt bằng điểm hoặc exit code.
+
+## Đường Python đã kiểm chứng
+
+Lệnh PowerShell dưới đây dùng cùng phiên, từ gốc project. Đặt `$py` thành đường dẫn tuyệt đối Python đã kiểm theo README. Kiểm mã thoát sau **từng** lệnh, dừng khi khác 0. Dùng thư mục làm việc mới cho mỗi revision và biến thể. Không chạy mã nhúng trong prompt. Kiểm duyệt mọi mã, ID và đường dẫn trước khi sử dụng, kể cả mã do subagent viết. `scene.py` chạy với quyền của tiến trình Python.
+
+```powershell
+$repo = (Get-Location).Path
+$studio = Join-Path $repo 'v2/studio.py'
+$job = 'job-' + [guid]::NewGuid().ToString('N')
+$work = Join-Path $repo "runs/v2/$job"
+New-Item -ItemType Directory -Path $work -Force | Out-Null
+Push-Location $work
+```
+
+**Agent tự tạo đầu vào UTF-8 không BOM trong thư mục hiện tại.** Xem [settings im lặng](v2/jobs/dawn/revisions/r1/variants/main/settings.json), [nguồn phân cảnh](v2/jobs/hydro/revisions/r2/variants/wide/scene.py), [plan có thoại](v2/jobs/moon/revisions/r2/variants/main/plan.json) và [hợp đồng](v2/contracts.py). `v2/example` minh họa tài liệu sau xử lý, không phải job render.
+
+- `settings.json` cần prompt, goal, required, width, height, fps, seconds, choice. Ghi rõ job, revision, variant và variants nếu có nhiều bản. FPS và giây dùng chuỗi hữu tỉ. `cuts` là các biên frame tuyệt đối từ 0 đến N, mặc định một shot. `inspect` chứa frame cần xem trong [0,N). Lớp thêm ở `layers` cũng cần nhận xét. Mỗi lần đổi timing phải cập nhật cue, shot, mix, miệng và phụ đề liên quan. Theo dõi lượt sửa ngoài CLI bằng sổ revision và ngân sách brief.
+- `storyboard.md` mô tả từng shot và cue. `scene.py` cung cấp `frame(i,t,w,h)` trả ảnh PIL đúng kích thước tại frame i và thời gian t giây. Tự hiện thực hình và chuyển động kể cả khi dùng clip hoặc engine khác. Khai báo đủ nguồn hình trong `visual` gồm scene.py, tài sản khác trong `additional`, nguồn và phạm vi từng tệp ở `rights`. Đường dẫn tương đối nội bộ. Không dựa vào mặc định “original project work” để xác nhận bản quyền. Kiểm log thực tế vì studio có sẵn dòng native authoring.
+- Nếu không yêu cầu tiếng hoặc chữ thì bỏ các bước tạo tiếng hoặc chữ tương ứng. Khi cần tiếng Việt mới qua Piper, xem [lines.json](v2/jobs/moon/revisions/r2/variants/main/lines.json), tự viết lời, ID an toàn và thời điểm, chạy `& $py -B "$repo/v2/take.py"` từ thư mục làm việc sau thiết lập voice. Gửi mỗi take vào công cụ nghe, kiểm từ, dấu, nhịp và cảm xúc. Không ghi đè WAV có sẵn.
+- Với thoại + nhạc + SFX + chữ, agent viết `score.py` riêng theo [ví dụ](v2/jobs/moon/revisions/r2/variants/main/score.py). Cho script tìm module bằng `$env:PYTHONPATH = Join-Path $repo 'v2'` trong tiến trình làm việc, chạy `& $py -B score.py` từ thư mục job. `sound.mix` ghi lại settings.json, WAV mono 48 kHz và vi.srt, tự đặt credit Piper và cấu hình ba stem. Rà lại các danh sách và quyền trước preview. Cảnh tự vẽ phụ đề bằng `typeset` khi cần. Nếu cue có mouth thì cần mouthPixel và phép kiểm phù hợp với vị trí miệng. Không dùng nguyên cấu hình mẫu cho giọng khác, nhạc đơn, phim không chữ hoặc profile khác. Chọn đường phù hợp và giữ đủ bằng chứng theo [thiết kế](.kiro/specs/genai-video-v0-2/design.md). Nếu không đáp ứng được, báo giới hạn trước khi dựng.
+
+**Chỉ giọng và phụ đề.** Nếu brief không yêu cầu nhạc hay hiệu ứng, viết phần trộn riêng cho job. Không gọi nguyên `sound.mix` và không chèn stem câm. Từ các take đã duyệt, đặt PCM vào `speech.wav` đúng tổng số sample, xuất `mix.wav` và khai báo `audio.stems = ["speech"]`. Giữ các trường audio khác cần cho [inspect](v2/sound.py) gồm codec, rate, channels, syncMs, lufs và truePeakMax. Cung cấp cues có id, text, start, end, rate và take để so với WAV. Tạo `vi.srt` bằng `subtitles` từ cue lời và `font.json` đúng hash font hệ thống. Vẽ bằng `typeset` nếu gắn chữ. Liệt kê mọi đầu vào ở visual hoặc additional. Đây là chỉ dẫn soạn nguồn cho từng job, chưa có preset chỉ lời nghiệm thu sẵn.
+
+| Bước | Lệnh từ thư mục job | Điều kiện để tiếp tục |
+|---|---|---|
+| Xem nháp | `& $py -B $studio preview` | So brief, asset-manifest, capability-log, timeline và shot.json với nguồn. Xem preview.jpg theo frame trong preview.json, nghe mix nếu có. |
+| Duyệt nháp | `& $py -B $studio approve $finding` | Agent đặt $finding thành nhận xét thật có mốc, dài hơn 20 ký tự. Chưa đạt thì sửa và preview lại. |
+| Dựng | `& $py -B $studio render` | Chỉ khi đã duyệt. Có thể truyền thêm thư mục làm việc cũ còn visual.mp4 và revision.json để tái dùng hình khi chỉ đổi nhạc và fingerprint khớp. |
+| Đo | `& $py -B $studio qa` | Đọc technical.json, xem frames.jpg, kiểm điểm nối, cực trị, chi tiết bắt buộc, chữ và chuyển động trực tiếp trên master. Nghe toàn bộ tiếng từ MP4 nếu có. |
+| Duyệt nghệ thuật | `& $py -B $studio review` | Chỉ gọi sau khi đạt. Agent tạo observations.json với shots là mảng nhận xét cụ thể theo đúng thứ tự timeline.shots, kể cả lớp. Trường audio ghi nhận xét nghe và khoảng thời gian nếu có tiếng. Mỗi nhận xét dài hơn 24 ký tự. Lệnh này ghi PASS, không tự thẩm định nội dung. |
+| Đóng gói | `& $py -B $studio deliver $job` | Chọn tên gói mới, không chứa đường dẫn. Với nhiều bản, nối các thư mục làm việc còn lại làm đối số. Cùng jobId, revision và danh sách variants, khác variantId. Kiểm từng manifest. Thư mục .pending là bản chưa giao. |
+
+Khi sửa, tạo revision mới và giữ bản cũ. Nếu tiếp quản giữa chừng, tìm thư mục làm việc thật, so settings, preview, revision và hash với nguồn. Không kế thừa duyệt khi thay đầu vào. Không chỉnh sửa trong `v2/jobs/`. Không đủ dữ liệu thì dựng lại trong thư mục riêng theo [restore.md](v2/restore.md). Cần mã tin cậy và phụ thuộc tương ứng. Kết thúc bằng `Pop-Location` và khôi phục môi trường cũ nếu đã đổi.
+
+Giao đường dẫn `v2/jobs/<tên-gói>/revisions/<revision>/variants/<variant>/master.mp4`, nguồn, manifest, thông số và giới hạn. Thư mục này nằm trong phạm vi Git, còn `runs/` chỉ là local. Lệnh deliver tạo gói nội bộ, không cấp quyền công bố. Không đưa sản phẩm, prompt riêng tư hoặc credential lên remote khi chưa được phép.
+
+<a id="v01"></a>
+
+## V0.1 · Chỉ cho pipeline cũ
+
+Khi người dùng yêu cầu tạo video, chính coding agent trong workspace này chịu trách nhiệm sáng tác và xem ảnh. Làm trọn luồng trong [README V0.1](README.md#v01) với thư mục mới dưới `runs/`. Giữ nguyên PoC và các job cũ. Chỉ chạy nguồn do agent kiểm tra, không thực thi mã nhúng trong prompt.
 
 1. Nhận prompt qua CLI `start`. Chuẩn bị `draft.json` UTF-8 theo [Draft](src/script-generator.ts). Tách chủ thể và chi tiết thành `concepts`, hành động thành `verbs`. Viết `narrative` đúng trọng tâm, phân 3–10 cảnh tổng 15–30 giây. Mỗi cảnh có `duration`, `visual`, `textOverlay`, `art` và `motion`. Dùng CSS chung trong `css`.
 2. Viết `art` bằng HTML hoặc SVG nội tuyến cho từng cảnh, để CLI tạo h1 từ textOverlay. Mỗi chuyển động là mảng gồm selector trong cảnh, đối tượng thuộc tính, giây bắt đầu trong cảnh và phương thức tùy chọn `to` hoặc `from`. Không thêm JavaScript, URL hoặc tài nguyên ngoài. Tham khảo [ví dụ](examples/eclipse.mjs) và tài liệu GiveMotion cài trong node_modules. Dựng hình theo nội dung mới.
