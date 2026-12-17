@@ -76,7 +76,9 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
 ## M3 · Tiếng Việt, revision và kiểm thử âm tính
 
-- [ ] **T09 · Tiếng Việt: giọng, âm thanh và phụ đề**
+[Bằng chứng M3](../../../v2/M3.txt)
+
+- [x] **T09 · Tiếng Việt: giọng, âm thanh và phụ đề**
 
   _Phụ thuộc T08 · D4, D7 · R6.1, R6.2, R6.3, R6.4, R6.5, R6.6_
 
@@ -84,7 +86,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Lưu stem, cue, báo cáo nghe master, loudness, true peak, sync, chữ và vùng an toàn. Đối chiếu miệng khi nghỉ với stem riêng theo ngưỡng brief, loại lời dẫn ngoài hình. Stem câm bắt buộc bị từ chối. Thử thêm bản chỉ nhạc và bản phụ đề không giọng, không gọi TTS.
 
-- [ ] **T10 · Vòng revision và kiểm soát vô hiệu hóa**
+- [x] **T10 · Vòng revision và kiểm soát vô hiệu hóa**
 
   _Phụ thuộc T09 · D6 · R8.1, R8.2, R8.3, R8.4, R8.5, R8.6_
 
@@ -92,7 +94,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Nhật ký ghi nguyên nhân, chi phí lượt, kết quả và duyệt từng revision. Giữ lịch sử nhưng vô hiệu duyệt cũ cho bản mới. Nhánh BGM giữ fingerprint hình và tái dùng hình, kiểm lại mix cùng hai lớp QA trên master mới. Hết lượt còn lỗi phải dừng.
 
-- [ ] **T11 · Kiểm thử âm tính đầy đủ**
+- [x] **T11 · Kiểm thử âm tính đầy đủ**
 
   _Phụ thuộc T10 · D9 · R11.1, R11.2, R11.3, R11.4_
 

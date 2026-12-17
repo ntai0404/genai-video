@@ -1,0 +1,23 @@
+{
+  "frames": [
+    0,
+    16,
+    38,
+    68,
+    87,
+    92,
+    98,
+    111,
+    118,
+    128,
+    154,
+    174
+  ],
+  "revision": "r1",
+  "hash": "7d025b2cfc711da7618c40884e3fa418b725edb3e10ffa45282700abd3f6440c",
+  "status": "PASS",
+  "snapshot": "d4f5945c16c8c68fd1f9abf06f690c72d6cb00c09298992c83e78980c8903eaf",
+  "role": "director",
+  "finding": "0–174 cá quýt có đèn, frame 98–118 mở miệng đúng thoại. Hai câu rõ trên nền nhạc và bọt, chữ trong khung.",
+  "at": "2026-12-17T15:07:13.903708+00:00"
+}

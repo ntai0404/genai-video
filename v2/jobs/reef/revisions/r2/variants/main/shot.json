@@ -1,0 +1,89 @@
+{
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "vo.wav",
+        "fish.wav"
+      ],
+      "cues": [
+        "vo",
+        "fish",
+        "music",
+        "bubble0",
+        "bubble1",
+        "bubble2",
+        "bubble3",
+        "bubble4"
+      ],
+      "in": 0,
+      "out": 175
+    }
+  ],
+  "source": "scene.py",
+  "output": "master.mp4",
+  "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+  "engine": "Pillow",
+  "command": "python -B tools/studio.py render",
+  "seed": "deterministic",
+  "profile": {
+    "width": 960,
+    "height": 540,
+    "aspect": "16/9",
+    "fps": "25",
+    "seconds": "7",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO 0–1.72 rõ dấu và nhịp chậm. Cá 0–1.03 cao, nhanh và rõ đường rồi. Cùng giọng tổng hợp, chưa có diễn xuất mạnh."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "previewFrames": [
+    0,
+    16,
+    38,
+    68,
+    87,
+    92,
+    98,
+    111,
+    118,
+    128,
+    154,
+    174
+  ]
+}

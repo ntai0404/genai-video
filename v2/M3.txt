@@ -1,0 +1,42 @@
+test_clock (__main__.Contract.test_clock) ... ok
+test_documents (__main__.Contract.test_documents) ... ok
+test_route (__main__.Contract.test_route) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.018s
+
+OK
+absolute edges [0, 2, 5, 7, 10, 12, 14, 17, 19, 22, 24, 26, 29, 31, 34, 36, 38, 41, 43, 46, 48, 50, 53, 55, 58, 60, 62, 65, 67, 70, 72, 74, 77, 79, 82, 84, 86, 89, 91, 94, 96, 98, 101, 103, 105, 108, 110, 113, 115, 117, 120, 122, 125, 127, 129, 132, 134, 137, 139, 141, 144, 146, 149, 151, 153, 156, 158, 161, 163, 165, 168, 170, 173, 175, 177, 180, 182, 185, 187, 189, 192, 194, 197, 199, 201, 204, 206, 209, 211, 213, 216, 218, 221, 223, 225, 228, 230, 233, 235, 237, 240]
+test_approval (__main__.Gate.test_approval) ... ok
+test_art (__main__.Gate.test_art) ... ok
+test_changed_while_rendering (__main__.Gate.test_changed_while_rendering) ... ok
+test_loss (__main__.Gate.test_loss) ... ok
+test_measurement (__main__.Gate.test_measurement) ... ok
+test_preview (__main__.Gate.test_preview) ... ok
+test_probe (__main__.Gate.test_probe) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.042s
+
+OK
+budget 1/1 REJECTED edit budget -> stop
+[{'reason': 'alternate melody', 'affected': ['bgm', 'mix', 'master', 'both approvals'], 'cost': 1, 'decision': 'NEEDS_EDIT'}, {'reason': 'repeat', 'affected': ['bgm'], 'cost': 0, 'decision': 'BLOCKED'}] 60a228daaa3e27bd2804dab286fee3b453ff271ab96ce410a93f939db190f4f2 60a228daaa3e27bd2804dab286fee3b453ff271ab96ce410a93f939db190f4f2 67b464c4dd92dd5ca96b74c261a66eee472d2a5a25de0111feccad8c103ac24e e9d181d3cb1ca4f4ecf20583a104d8ef037ab0a119c31bc731bcb31b734d88d3
+art edit scene.py REJECTED stale revision -> rebuild visual, retain prior record
+01 quiet.wav REJECTED silent -> replace take
+02 black clip REJECTED black -> restore shot
+freeze yellow clip REJECTED freeze -> restore movement
+03 lamp right cut REJECTED crop -> reframe lamp
+04 scene digest REJECTED hash -> restore asset
+05 timeline REJECTED timeline.json -> restore timeline
+06 missing VO REJECTED reference -> restore cue
+07 vi.srt REJECTED stale subtitle -> retime
+8 80 ms REJECTED sync 3840 -> realign cue
+9 -80 ms REJECTED sync -3840 -> realign cue
+10 150 ms REJECTED sync 7200 -> realign cue
+11 -150 ms REJECTED sync -7200 -> realign cue
+12 invalid encoder REJECTED returned non-zero -> change route
+13 missing approval REJECTED approval.json -> review again
+swap remux REJECTED master replaced -> new revision and re-review
+music only {'LUFS': -31.07, 'dBTP': -20.62, 'audioSamples': 336896, 'lagSamples': 0, 'bgmPeak': 0.0933, 'bgmOffsetSamples': 0}
+intentional silence and sidecar only {'captions': ['vo', 'fish']}
+intentional freeze, black, silence PASS; no publish calls

@@ -1,0 +1,169 @@
+{
+  "prompt": "Cá đèn lồng bé xíu tìm đường về nhà trong biển đêm. Có lời dẫn và cá reo lên, thêm nhạc, tiếng bọt và phụ đề Việt.",
+  "goal": "Truyện ngắn phát sáng",
+  "required": [
+    "đèn phát sáng",
+    "cá nói",
+    "phụ đề",
+    "nhạc và hiệu ứng"
+  ],
+  "width": 960,
+  "height": 540,
+  "fps": "25",
+  "seconds": "7",
+  "visual": [
+    "scene.py",
+    "speech.wav",
+    "vi.srt",
+    "font.json"
+  ],
+  "mouthPixel": [
+    555,
+    294
+  ],
+  "inspect": [
+    16,
+    38,
+    68,
+    92,
+    98,
+    111,
+    118,
+    128,
+    154
+  ],
+  "choice": "Native illustration code controls exact bulb, lips and light. No external renderer required. Fixed illustration cannot time jaw to take.",
+  "rights": {
+    "vo.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    "fish.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    }
+  },
+  "cues": [
+    {
+      "id": "vo",
+      "speaker": "narrator",
+      "text": "Dưới đáy biển, có một chiếc đèn nhỏ.",
+      "at": 0.5,
+      "start": 24000,
+      "end": 106595,
+      "rate": 48000,
+      "take": "vo.wav"
+    },
+    {
+      "id": "fish",
+      "speaker": "cá",
+      "text": "Mình tìm thấy đường rồi!",
+      "at": 3.75,
+      "speed": 1.09,
+      "mouth": true,
+      "start": 180000,
+      "end": 229594,
+      "rate": 48000,
+      "take": "fish.wav"
+    },
+    {
+      "id": "music",
+      "start": 0,
+      "end": 336000,
+      "rate": 48000
+    },
+    {
+      "id": "bubble0",
+      "start": 129600,
+      "end": 139200,
+      "rate": 48000
+    },
+    {
+      "id": "bubble1",
+      "start": 141120,
+      "end": 150720,
+      "rate": 48000
+    },
+    {
+      "id": "bubble2",
+      "start": 154560,
+      "end": 164160,
+      "rate": 48000
+    },
+    {
+      "id": "bubble3",
+      "start": 264000,
+      "end": 273600,
+      "rate": 48000
+    },
+    {
+      "id": "bubble4",
+      "start": 275040,
+      "end": 284640,
+      "rate": 48000
+    }
+  ],
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 1,
+    "stems": [
+      "speech",
+      "bgm",
+      "sfx"
+    ],
+    "syncMs": 20,
+    "lufs": [
+      -30,
+      -12
+    ],
+    "truePeakMax": -1,
+    "language": "vi",
+    "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+    "takeReview": "VO 0–1.72 rõ dấu và nhịp chậm. Cá 0–1.03 cao, nhanh và rõ đường rồi. Cùng giọng tổng hợp, chưa có diễn xuất mạnh."
+  },
+  "subtitles": "vi.srt + burned",
+  "additional": [
+    "lines.json",
+    "voice.json",
+    "score.py",
+    "mix.wav",
+    "sfx.wav",
+    "bgm.wav",
+    "vo.wav",
+    "fish.wav"
+  ],
+  "attempts": [
+    {
+      "kind": "local Vietnamese TTS",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Piper 1.9.2 vais1000-medium",
+      "at": "2026-12-17T15:05:23.917370+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "no native speech interface observed, use pinned local voice and review takes",
+      "calls": 2,
+      "elapsed": 2.75,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "vo.wav",
+      "model": {
+        "vi_VN-vais1000-medium.onnx": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+        "vi_VN-vais1000-medium.onnx.json": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+      }
+    }
+  ]
+}

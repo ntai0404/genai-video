@@ -15,7 +15,7 @@ class Gate(unittest.TestCase):
         work=Path(tmp.name)/'fresh'
         shutil.copytree(source,work)
         self.addCleanup(os.chdir,Path.cwd());os.chdir(work)
-        s.root=work;s.verify(work);s.gate()
+        s.here=work/"tools";s.root=work;s.verify(work);s.gate()
     def test_measurement(self):
         with patch.object(s,'cmd',side_effect=FileNotFoundError('ffmpeg')):
             with self.assertRaises(FileNotFoundError):s.qa()

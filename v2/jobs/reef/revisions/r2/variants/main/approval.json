@@ -1,0 +1,9 @@
+{
+  "jobId": "reef",
+  "variantId": "main",
+  "revision": "r2",
+  "master": "e9d181d3cb1ca4f4ecf20583a104d8ef037ab0a119c31bc731bcb31b734d88d3",
+  "before": "37533f0691cbe3957383bd972afe45933ba4a8c8f420b0e2d7faa67cafbf90d9",
+  "technical": "f56bd9e62405ec7a73168e7f990de4a830f0c84b6d201f9435889c9eb5635408",
+  "artistic": "1f30edc6aa811e9ddd37eb8e9f8bd6fbc565a78e24601285b7b99e6161c890c5"
+}

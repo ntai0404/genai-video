@@ -1,0 +1,16 @@
+[
+  {
+    "id": "vo",
+    "speaker": "narrator",
+    "text": "Dưới đáy biển, có một chiếc đèn nhỏ.",
+    "at": 0.5
+  },
+  {
+    "id": "fish",
+    "speaker": "cá",
+    "text": "Mình tìm thấy đường rồi!",
+    "at": 3.75,
+    "speed": 1.09,
+    "mouth": true
+  }
+]

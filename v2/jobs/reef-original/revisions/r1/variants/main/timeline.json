@@ -1,0 +1,99 @@
+{
+  "jobId": "reef",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "primary": "main",
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "vo.wav",
+        "fish.wav"
+      ],
+      "cues": [
+        "vo",
+        "fish",
+        "music",
+        "bubble0",
+        "bubble1",
+        "bubble2",
+        "bubble3",
+        "bubble4"
+      ],
+      "in": 0,
+      "out": 175
+    }
+  ],
+  "cues": [
+    {
+      "id": "vo",
+      "speaker": "narrator",
+      "text": "Dưới đáy biển, có một chiếc đèn nhỏ.",
+      "at": 0.5,
+      "start": 24000,
+      "end": 106595,
+      "rate": 48000,
+      "take": "vo.wav"
+    },
+    {
+      "id": "fish",
+      "speaker": "cá",
+      "text": "Mình tìm thấy đường rồi!",
+      "at": 3.75,
+      "speed": 1.09,
+      "mouth": true,
+      "start": 180000,
+      "end": 229594,
+      "rate": 48000,
+      "take": "fish.wav"
+    },
+    {
+      "id": "music",
+      "start": 0,
+      "end": 336000,
+      "rate": 48000
+    },
+    {
+      "id": "bubble0",
+      "start": 129600,
+      "end": 139200,
+      "rate": 48000
+    },
+    {
+      "id": "bubble1",
+      "start": 141120,
+      "end": 150720,
+      "rate": 48000
+    },
+    {
+      "id": "bubble2",
+      "start": 154560,
+      "end": 164160,
+      "rate": 48000
+    },
+    {
+      "id": "bubble3",
+      "start": 264000,
+      "end": 273600,
+      "rate": 48000
+    },
+    {
+      "id": "bubble4",
+      "start": 275040,
+      "end": 284640,
+      "rate": 48000
+    }
+  ]
+}

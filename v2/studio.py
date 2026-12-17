@@ -113,12 +113,28 @@ def approve(note):
 def check_preview():
     d=read('preview.json')
     need(d['status']=='PASS' and d['snapshot']==snapshot(),'preview approval')
+def visual_key(files):
+    # Revision IDs are bookkeeping. Hash the actual visual metadata and dependencies.
+    items=[]
+    for f,v in files.items():
+        if v not in ('visual','tool'):continue
+        h=sha(f)
+        if f in ('brief.json','timeline.json'):
+            d=read(f)
+            d.pop('revision')
+            h=digest(d)
+        items.append((f,h))
+    return digest(sorted(items))
+def match_tools():
+    for name in ['studio.py','contracts.py','sound.py']:
+        if (Path('tools')/name).exists():need(sha(here/name)==sha(Path('tools')/name),'tool drift, preview again')
 def render():
     check_preview()
     docs=load(root); p=docs['brief']['profile']; n=validate(root,docs)
     need(not Path('manifest.json').exists(),'sealed')
+    match_tools()
     files=inputs(); before=fingerprint(root,files)
-    visual=fingerprint(root,{k:v for k,v in files.items() if v=='visual' or v=='tool'})
+    visual=visual_key(files)
     start=time.monotonic()
     if len(sys.argv)>2:
         src=Path(sys.argv[2]); prev=read(src/'revision.json')
@@ -164,6 +180,7 @@ def decoded(p,n,ids):
     sheet(pairs,'frames.jpg')
     return dict(black=black,longestStill=longest,meanChange=round(float(np.mean(diff)),4) if diff else 0)
 def measure():
+    match_tools()
     d=current()
     docs=load(root);n=validate(root,docs);p=docs['brief']['profile']
     cmd('ffmpeg','-v','error','-xerror','-i','master.mp4','-f','null','-')
@@ -216,6 +233,7 @@ def verify(directory):
     validate(directory,load(directory))
     return m
 def deliver(paths,dest):
+    match_tools()
     previous=Path.cwd()
     need(not dest.exists(),'existing package')
     temp=dest.with_name(dest.name+'.pending')
@@ -246,4 +264,3 @@ if __name__=='__main__':
     elif action=='deliver':deliver([root],here/'jobs'/sys.argv[2])
     elif action=='verify':print(verify(root)['master'])
     else:{'preview':preview,'render':render,'qa':qa}[action]()
-

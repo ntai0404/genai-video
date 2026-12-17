@@ -1,0 +1,23 @@
+{
+  "frames": [
+    0,
+    16,
+    38,
+    68,
+    87,
+    92,
+    98,
+    111,
+    118,
+    128,
+    154,
+    174
+  ],
+  "revision": "r2",
+  "hash": "7d025b2cfc711da7618c40884e3fa418b725edb3e10ffa45282700abd3f6440c",
+  "status": "PASS",
+  "snapshot": "9e9bb07001e9cd62146a87e6058c50e4ad6f8cf0bcf20aafda44527e27e20521",
+  "role": "director",
+  "finding": "0–7 s hình cũ, giai điệu cao hơn, chữ lời cá còn rõ, giữ nguyên nhịp bọt.",
+  "at": "2026-12-17T15:07:47.912171+00:00"
+}

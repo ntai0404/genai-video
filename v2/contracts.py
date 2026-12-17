@@ -83,3 +83,15 @@ if __name__=='__main__':
     import sys
     root=Path(sys.argv[1])
     print(validate(root,load(root)),'frames')
+
+def revision(history,limit,reason,affected):
+    need(reason.strip() and affected,'edit scope')
+    used=sum(e['cost'] for e in history)
+    event=dict(reason=reason,affected=affected,cost=int(used<limit),decision='NEEDS_EDIT' if used<limit else 'BLOCKED')
+    history.append(event)
+    need(event['cost'],'edit budget exhausted')
+    return event
+def inside(rect,window):
+    x,y,u,v=rect;a,b,c,d=window
+    need(a<=x<u<=c and b<=y<v<=d,'crop')
+

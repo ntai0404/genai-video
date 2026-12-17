@@ -1,0 +1,66 @@
+{
+  "jobId": "reef",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "prompt": "Cá đèn lồng bé xíu tìm đường về nhà trong biển đêm. Có lời dẫn và cá reo lên, thêm nhạc, tiếng bọt và phụ đề Việt.",
+  "goal": "Truyện ngắn phát sáng",
+  "audience": "người xem thử",
+  "language": "vi",
+  "channel": "screen",
+  "required": [
+    "đèn phát sáng",
+    "cá nói",
+    "phụ đề",
+    "nhạc và hiệu ứng"
+  ],
+  "freedom": "bố cục, chất liệu và đường dựng",
+  "usage": "internal",
+  "budget": {
+    "edit": 3,
+    "external": 0,
+    "native": "available subscription only"
+  },
+  "defaults": "H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.",
+  "profile": {
+    "width": 960,
+    "height": 540,
+    "aspect": "16/9",
+    "fps": "25",
+    "seconds": "7",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO 0–1.72 rõ dấu và nhịp chậm. Cá 0–1.03 cao, nhanh và rõ đường rồi. Cùng giọng tổng hợp, chưa có diễn xuất mạnh."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "acceptance": [
+    "đèn phát sáng",
+    "cá nói",
+    "phụ đề",
+    "nhạc và hiệu ứng"
+  ]
+}

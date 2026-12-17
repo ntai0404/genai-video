@@ -1,0 +1,114 @@
+{
+  "jobId": "reef",
+  "variantId": "main",
+  "revision": "r1",
+  "master": "67b464c4dd92dd5ca96b74c261a66eee472d2a5a25de0111feccad8c103ac24e",
+  "before": "0eb99f596e256eba7714381c9504968e7c062b46bf769b9da746560c57ddda96",
+  "evidenceLevel": "VERIFIED",
+  "verdict": "PASS",
+  "at": "2026-12-17T15:07:21.928281+00:00",
+  "role": "decode and measure",
+  "source": "master.mp4",
+  "expected": {
+    "width": 960,
+    "height": 540,
+    "aspect": "16/9",
+    "fps": "25",
+    "seconds": "7",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO 0–1.72 rõ dấu và nhịp chậm. Cá 0–1.03 cao, nhanh và rõ đường rồi. Cùng giọng tổng hợp, chưa có diễn xuất mạnh."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "observed": {
+    "black": [],
+    "longestStill": 0,
+    "meanChange": 0.4555,
+    "captions": [
+      "vo",
+      "fish"
+    ],
+    "LUFS": -22.47,
+    "dBTP": -4.62,
+    "audioSamples": 336896,
+    "lagSamples": 0,
+    "speechPeak": 0.7324,
+    "speechOffsetSamples": 0,
+    "bgmPeak": 0.0933,
+    "bgmOffsetSamples": 0,
+    "sfxPeak": 0.1685,
+    "sfxOffsetSamples": 0,
+    "mouth": {
+      "windows": 42,
+      "closedPauseFrames": [
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "activeFrames": 26,
+      "rmsThreshold": 0.01,
+      "windowMs": 40
+    },
+    "seconds": "7.000000",
+    "pixels": [
+      960,
+      540
+    ],
+    "fps": "25/1",
+    "codec": "h264",
+    "bitrate_bps": "1264788",
+    "frames": 175,
+    "samples": [
+      0,
+      16,
+      38,
+      68,
+      87,
+      92,
+      98,
+      111,
+      118,
+      128,
+      154,
+      174
+    ],
+    "decode": "full"
+  }
+}
