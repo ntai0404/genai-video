@@ -1,0 +1,46 @@
+{
+  "jobId": "dawn",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "prompt": "Một đàn chim nước cất cánh lúc mặt trời vừa lên. Một cú máy, không chữ, không tiếng.",
+  "goal": "Tĩnh lặng chuyển sang tự do",
+  "audience": "người xem thử",
+  "language": "vi",
+  "channel": "screen",
+  "required": [
+    "đàn chim",
+    "mặt trời mọc",
+    "mặt nước"
+  ],
+  "freedom": "bố cục, chất liệu và đường dựng",
+  "usage": "internal",
+  "budget": {
+    "edit": 3,
+    "external": 0,
+    "native": "available subscription only"
+  },
+  "defaults": "H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.",
+  "profile": {
+    "width": 960,
+    "height": 480,
+    "aspect": "2",
+    "fps": "25",
+    "seconds": "6",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": false,
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "acceptance": [
+    "đàn chim",
+    "mặt trời mọc",
+    "mặt nước"
+  ]
+}

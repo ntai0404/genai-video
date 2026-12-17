@@ -1,0 +1,56 @@
+{
+  "jobId": "dawn",
+  "variantId": "main",
+  "revision": "r1",
+  "master": "5424d18185a2cdb5ba13e8c85cc8fe26b51b982faacb8735a56cb2c55bfd23ce",
+  "before": "423159ee96321cb12c5f79a43a9b459119e91e111c7242a0f85a49add2a0b357",
+  "evidenceLevel": "VERIFIED",
+  "verdict": "PASS",
+  "at": "2026-12-17T15:04:08.534117+00:00",
+  "role": "decode and measure",
+  "source": "master.mp4",
+  "expected": {
+    "width": 960,
+    "height": 480,
+    "aspect": "2",
+    "fps": "25",
+    "seconds": "6",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": false,
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "observed": {
+    "black": [],
+    "longestStill": 0,
+    "meanChange": 0.6259,
+    "sound": "N/A silent by brief",
+    "subtitles": "N/A none requested",
+    "seconds": "6.000000",
+    "pixels": [
+      960,
+      480
+    ],
+    "fps": "25/1",
+    "codec": "h264",
+    "bitrate_bps": "1655450",
+    "frames": 150,
+    "samples": [
+      0,
+      25,
+      52,
+      75,
+      105,
+      131,
+      142,
+      149
+    ],
+    "decode": "full"
+  }
+}

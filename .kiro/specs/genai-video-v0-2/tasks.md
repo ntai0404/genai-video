@@ -32,7 +32,9 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
 ## M2 · Job một shot từ brief đến bàn giao
 
-- [ ] **T04 · Phát hiện năng lực và nhật ký**
+[Bằng chứng M2](../../../v2/jobs/dawn/revisions/r1/variants/main/manifest.json)
+
+- [x] **T04 · Phát hiện năng lực và nhật ký**
 
   _Phụ thuộc T03 · D3 · R1.3, R1.4, R2.1, R2.2, R2.3, R2.4, R2.5_
 
@@ -40,7 +42,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — capability-log.json ghi lựa chọn, lý do, lượt gọi, thời gian, phần cứng, giới hạn quan sát và mẫu cho từng năng lực được dùng. UNKNOWN không tự chặn. Khi hết quota chỉ chuyển sang đường được phép đáp ứng đủ brief hoặc BLOCKED. Không lưu bí mật.
 
-- [ ] **T05 · Brief, storyboard và duyệt animatic**
+- [x] **T05 · Brief, storyboard và duyệt animatic**
 
   _Phụ thuộc T04 · D2, D4 · R3.1, R3.2, R3.3, R4.4, R5.1, R5.2, R5.3_
 
@@ -48,7 +50,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Lưu brief, manifest, storyboard, mốc xem và phê duyệt. Lỗi chỉ rõ trường và dừng trước render. Từ chối animatic phải ngăn dựng bản đầy đủ.
 
-- [ ] **T06 · Dựng shot, fingerprint và render**
+- [x] **T06 · Dựng shot, fingerprint và render**
 
   _Phụ thuộc T02, T05 · D4, D5, D6 · R3.4, R4.1, R4.2, R4.5, R8.1, R8.2, R8.6_
 
@@ -56,7 +58,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Nguồn, media, thông số, biên shot và nhật ký revision tái kiểm được. Bản hợp lệ vào REVIEW. Bản bị thay đầu vào không được duyệt hoặc ghi đè bản trước.
 
-- [ ] **T07 · QA kỹ thuật và QA nghệ thuật**
+- [x] **T07 · QA kỹ thuật và QA nghệ thuật**
 
   _Phụ thuộc T06 · D7 · R9.1, R9.2, R9.3, R9.4, R9.5, R9.6_
 
@@ -64,7 +66,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — technical.json có kỳ vọng, số đo, đơn vị và dung sai. artistic.md có nhận xét cụ thể. Thử kỹ thuật đạt nhưng sai ý đồ, nhận xét rỗng, thiếu phép đo và duyệt sai hash. Tất cả chặn giao. Kiểm bắt buộc chưa thực hiện là NOT_TESTED + BLOCKED. N/A cần lý do.
 
-- [ ] **T08 · Bàn giao job đầu tiên**
+- [x] **T08 · Bàn giao job đầu tiên**
 
   _Phụ thuộc T07 · D8 · R9.5, R10.1, R10.2, R10.3, R12.1, R12.4_
 

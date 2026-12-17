@@ -1,0 +1,47 @@
+{
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py"
+      ],
+      "cues": [],
+      "in": 0,
+      "out": 150
+    }
+  ],
+  "source": "scene.py",
+  "output": "master.mp4",
+  "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+  "engine": "Pillow",
+  "command": "python -B tools/studio.py render",
+  "seed": "deterministic",
+  "profile": {
+    "width": 960,
+    "height": 480,
+    "aspect": "2",
+    "fps": "25",
+    "seconds": "6",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": false,
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "previewFrames": [
+    0,
+    25,
+    52,
+    75,
+    105,
+    131,
+    142,
+    149
+  ]
+}

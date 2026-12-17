@@ -1,0 +1,19 @@
+{
+  "frames": [
+    0,
+    25,
+    52,
+    75,
+    105,
+    131,
+    142,
+    149
+  ],
+  "revision": "r1",
+  "hash": "7a7a79a289b30cd092d7ce260113f859a68ea1269d66fea2a147cbf2cb6bdd19",
+  "status": "PASS",
+  "snapshot": "3ea8bcd6a645724946a60998882176d7bca858c2ccff9792146605a57bea90fc",
+  "role": "director",
+  "finding": "0-149 chim rời hồ bên trái, qua nắng ở frame 105 và ra bên phải, lau sậy giữ hai mép.",
+  "at": "2026-12-17T15:03:35.645397+00:00"
+}

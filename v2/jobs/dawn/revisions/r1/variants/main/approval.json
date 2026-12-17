@@ -1,0 +1,9 @@
+{
+  "jobId": "dawn",
+  "variantId": "main",
+  "revision": "r1",
+  "master": "5424d18185a2cdb5ba13e8c85cc8fe26b51b982faacb8735a56cb2c55bfd23ce",
+  "before": "423159ee96321cb12c5f79a43a9b459119e91e111c7242a0f85a49add2a0b357",
+  "technical": "4517c56b542562a12c892e9a18a6dac811e40fc881788aea0a99338936d2afd4",
+  "artistic": "b6fc1259586c7148f07987788825764f0ad8f87fba43929111e8fbbd1cdfa720"
+}

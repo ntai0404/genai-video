@@ -1,0 +1,65 @@
+{
+  "jobId": "dawn",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "kind": "local encode/decode",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "ffmpeg version 8.0.1-full_build-www.gyan.dev",
+      "at": "2026-12-17T15:03:28.859215+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "offline, available, no external transfer",
+      "calls": 1,
+      "elapsed": 0.203,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "probe.mp4"
+    },
+    {
+      "kind": "Pillow",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+      "at": "2026-12-17T15:03:30.429170+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "Native code + local vector drawing permits per-bird timing and exact wing control. Still image alone lacks articulation. No extra accounts.",
+      "calls": 1,
+      "elapsed": 1.781,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "preview.jpg"
+    },
+    {
+      "kind": "native authoring",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "UNKNOWN",
+      "at": "2026-12-17T15:03:30.429170+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "native planning and drawing source, count of internal model calls unavailable",
+      "calls": "UNKNOWN",
+      "elapsed": 1.781,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "scene.py"
+    }
+  ]
+}

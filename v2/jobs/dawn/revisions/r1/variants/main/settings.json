@@ -1,0 +1,21 @@
+{
+  "prompt": "Một đàn chim nước cất cánh lúc mặt trời vừa lên. Một cú máy, không chữ, không tiếng.",
+  "goal": "Tĩnh lặng chuyển sang tự do",
+  "required": [
+    "đàn chim",
+    "mặt trời mọc",
+    "mặt nước"
+  ],
+  "width": 960,
+  "height": 480,
+  "fps": "25",
+  "seconds": "6",
+  "inspect": [
+    25,
+    52,
+    105,
+    131,
+    142
+  ],
+  "choice": "Native code + local vector drawing permits per-bird timing and exact wing control. Still image alone lacks articulation. No extra accounts."
+}

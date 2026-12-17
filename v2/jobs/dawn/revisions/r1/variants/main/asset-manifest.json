@@ -1,0 +1,21 @@
+{
+  "jobId": "dawn",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "scene.py",
+      "path": "scene.py",
+      "sha256": "5df12151312e8a929264a992237bf9be58dc83aa208071f0c4a032db2b35447d",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    }
+  ]
+}
