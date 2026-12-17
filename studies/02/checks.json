@@ -1,0 +1,115 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "18.000000",
+      "nb_frames": "432"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "18.000000",
+      "nb_frames": "845"
+    }
+  ],
+  "format": {
+    "duration": "18.000000",
+    "size": "4221466"
+  },
+  "sha256": "f935be4f592e8e29039e442b592008f6b692eb450ef301700e3cb7787d464189",
+  "inputs": {
+    "sheet.png": "507ea46932378dcf17c3deaf19e13859290092d2ae74b3db349cf3d0e137c9c6",
+    "voice.wav": "25d3f6f4cba227c748b38ac035f8200821b3dbf2c8e0a73af9661297ef33cdab",
+    "mix.wav": "1f87d5f5081d85b2ebe1199bbd816e150887acf70987cb9244b2dca570dd5f19",
+    "timeline.json": "a164852dc2fa9ef3411b15f14b154fe00a02b3704500c3d83d96f32d6b30bd9b"
+  },
+  "lag_samples_confidence": [
+    [
+      0,
+      0.9871
+    ],
+    [
+      0,
+      0.9954
+    ],
+    [
+      0,
+      0.995
+    ]
+  ],
+  "shiftedStem_samples_confidence": {
+    "-7200": [
+      [
+        -7200,
+        0.9457
+      ],
+      [
+        -7200,
+        0.9599
+      ],
+      [
+        -7200,
+        0.9643
+      ]
+    ],
+    "-4000": [
+      [
+        -4000,
+        0.9425
+      ],
+      [
+        -4000,
+        0.9583
+      ],
+      [
+        -4000,
+        0.9606
+      ]
+    ],
+    "4000": [
+      [
+        4000,
+        0.947
+      ],
+      [
+        4000,
+        0.9621
+      ],
+      [
+        4000,
+        0.9619
+      ]
+    ],
+    "7200": [
+      [
+        7200,
+        0.9537
+      ],
+      [
+        7200,
+        0.9629
+      ],
+      [
+        7200,
+        0.964
+      ]
+    ]
+  },
+  "cases": {
+    "unexpectedBlack": true,
+    "deliberateBlack": true,
+    "staticAllowed": true,
+    "silentWav": true,
+    "intentionalMute": true,
+    "wrongHash": true,
+    "missingTiming": true,
+    "encoder": true
+  }
+}

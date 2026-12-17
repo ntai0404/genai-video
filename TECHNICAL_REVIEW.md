@@ -26,6 +26,8 @@
 
 ## 2. Technology Stack Matrix
 
+**VERIFIED · 02** — [Dựng trực tiếp bằng FFmpeg](studies/02/cut.py), libass và drawtext. Dùng lại WAV và score của thử nghiệm 01 cùng ảnh native và [trích đoạn CC0](studies/02/README.md). Không phụ thuộc engine HTML.
+
 **VERIFIED · 01** — [Nguồn và bản dựng](studies/01/README.md) dùng ảnh native, Canvas, Playwright, FFmpeg, NumPy/SciPy. [Piper offline](studies/01/voice/README.md) vi_VN-vais1000-medium xuất chín WAV. Loại 25hours_single-low sau nghe lỗi dấu. Không yêu cầu model này để phát lại.
 
 Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi hàng. L = [integrated/lantern](integrated/lantern). Mỗi hồ sơ 01–07 dẫn đến commit upstream chính xác, có lệnh, giới hạn và artifact.
@@ -48,6 +50,8 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 
 
 ## 3. Creative Freedom và Capability Matrix
+
+**VERIFIED · 02** — [Bốn giờ sáng](studies/02/harbor.mp4) 18 s, năm shot, gồm 2,5 s footage. [Hậu kiểm](studies/02/checks.json) phát hiện lệch stem. Kiểm riêng chữ Ờ và khoảng trống phía trên đầu sau sửa. NOT_TESTED về diễn người chuyển động liên tục.
 
 **VERIFIED · 01** — [Ngày con đi](studies/01/anime.mp4) 20 s, 3 góc, 2 ánh sáng, rig chân, miệng theo năng lượng, tiếng Việt và phụ đề. [A/B ba âm tiết](studies/01/voice/README.md) với người thật CC0. [QA âm tính](studies/01/checks.json) đạt cả khi Python -O. [Cận môi](studies/01/viseme.jpg) có chuyển động nhưng không điều khiển theo âm vị. NOT_TESTED về diễn viên đọc đủ kịch bản.
 
@@ -148,7 +152,7 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 - [ ] **P0 · Đổi brief và đường dựng.** Một nội dung ra bản GM 16:9 im lặng và bản 9:16 24 fps có thoại từ Canvas hoặc editor. Dùng cùng quy trình QA, không sửa lõi hay ép HTML. So vùng an toàn, chữ và mốc cắt. Căn cứ T4, 05, 07.
 - [x] **P0 · Thay thoại.** Tăng một câu 300 ms, giữ các mốc sau và thử khép miệng trong khoảng nghỉ chèn mới. Khoảng nghỉ câu cuối phim cáo chỉ được dùng làm chẩn đoán ở §4, không sửa phim cũ. Phát hiện phụ đề cũ và miệng động khi không nói, ráp lại cue có liên quan. Cố ý lệch stem ±2 frame và 150 ms, kiểm báo lỗi thay vì trả về đỉnh tương quan sai. Căn cứ mục 4.
 - [x] **P0 · QA âm tính.** Tiêm WAV câm, frame đen, tai bị cắt, sai hash asset, thiếu timing và lỗi encoder. Không công bố bản lỗi. Tránh đánh trượt cảnh tĩnh hoặc im lặng có chủ đích. Kiểm cả chế độ tối ưu Python. Căn cứ 03, T3 và T4.
-- [ ] **P0 · Đổi phong cách và kỹ thuật.** Cùng nhân vật qua ba góc và hai ánh sáng. So rig với cel/ảnh tham chiếu native, xen một shot footage hoặc editor. Duyệt mù danh tính, tiếp xúc chân và chiều sâu. Căn cứ 04, L và đối chứng thuyền.
+- [x] **P0 · Đổi phong cách và kỹ thuật.** Cùng nhân vật qua ba góc và hai ánh sáng. So rig với cel/ảnh tham chiếu native, xen một shot footage hoặc editor. Duyệt mù danh tính, tiếp xúc chân và chiều sâu. Bằng chứng chéo [01](studies/01/feet.jpg) và [02](studies/02/README.md). Hai lượt duyệt mù nhận ra cùng nhân vật qua ba góc và chiều sâu sân ga. Lượt hai thấy đế giày còn phẳng, có cảm giác lướt. Chưa đạt diễn xuất toàn thân. So sánh rig và cel trên hai loại shot, không phải thử A/B cùng một chuyển động.
 - [ ] **P0 · Lặp trên máy sạch.** Dựng lại một job từ tệp đã pin, không mượn node_modules clone khác. Đo 3 lần với 1 và 2 worker, log peak RAM, thời gian, dung lượng, lần gọi AI và chỉ báo quota nếu có. Căn cứ mục 5.
 - [x] **P0 · Thoại Việt.** A/B giọng thật được phép dùng với giọng offline sẵn có nếu có, so độ rõ dấu, nhịp, cảm xúc và tiếng nền, kiểm viseme ở cảnh cận. Chưa hứa giọng Việt tự động.
 - [ ] **P1 · 3D, chân thực và chuẩn phát.** Dùng cảnh camera vòng có che khuất, thử Blender/Three và montage footage thật, so với 2D. Chỉ quảng bá 3D, 4K, 60 fps hoặc nền tảng cụ thể sau test đúng đầu ra.
