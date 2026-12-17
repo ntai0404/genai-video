@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "givemotion": "0.1.9"
+  },
+  "name": "coffee-gm-bench",
+  "private": true
+}

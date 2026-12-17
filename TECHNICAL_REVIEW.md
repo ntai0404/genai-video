@@ -26,6 +26,8 @@
 
 ## 2. Technology Stack Matrix
 
+**VERIFIED · 03** — [Source](studies/03/README.md) dùng Canvas chung qua Playwright cho bản dọc và gm.onFrame qua GiveMotion cho bản ngang. [Sáu lượt độc lập](studies/03/bench/README.md) dùng lockfile, không gọi AI khi render. Không cần editor chung cho cả ba PoC.
+
 **VERIFIED · 02** — [Dựng trực tiếp bằng FFmpeg](studies/02/cut.py), libass và drawtext. Dùng lại WAV và score của thử nghiệm 01 cùng ảnh native và [trích đoạn CC0](studies/02/README.md). Không phụ thuộc engine HTML.
 
 **VERIFIED · 01** — [Nguồn và bản dựng](studies/01/README.md) dùng ảnh native, Canvas, Playwright, FFmpeg, NumPy/SciPy. [Piper offline](studies/01/voice/README.md) vi_VN-vais1000-medium xuất chín WAV. Loại 25hours_single-low sau nghe lỗi dấu. Không yêu cầu model này để phát lại.
@@ -51,6 +53,8 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 
 ## 3. Creative Freedom và Capability Matrix
 
+**VERIFIED · 03** — [Dọc có tiếng](studies/03/social.mp4) và [ngang im lặng](studies/03/wide.mp4) 16 s, 24 fps. [Vùng chữ](studies/03/bounds.json) đo theo từng layout. [Điểm cắt](studies/03/evidence.json) trùng 120, 240, 312. NOT_TESTED về hiển thị sau đăng.
+
 **VERIFIED · 02** — [Bốn giờ sáng](studies/02/harbor.mp4) 18 s, năm shot, gồm 2,5 s footage. [Hậu kiểm](studies/02/checks.json) phát hiện lệch stem. Kiểm riêng chữ Ờ và khoảng trống phía trên đầu sau sửa. NOT_TESTED về diễn người chuyển động liên tục.
 
 **VERIFIED · 01** — [Ngày con đi](studies/01/anime.mp4) 20 s, 3 góc, 2 ánh sáng, rig chân, miệng theo năng lượng, tiếng Việt và phụ đề. [A/B ba âm tiết](studies/01/voice/README.md) với người thật CC0. [QA âm tính](studies/01/checks.json) đạt cả khi Python -O. [Cận môi](studies/01/viseme.jpg) có chuyển động nhưng không điều khiển theo âm vị. NOT_TESTED về diễn viên đọc đủ kịch bản.
@@ -69,6 +73,16 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 **INFERRED — T1–T4.** Hai chỗ khóa khác nhau. V0.1 áp ràng buộc sản phẩm. L thoát ràng buộc ấy nhưng lại gắn cứng thời gian ở film.js, render.py, score.py, finish.py. Sửa prompt đơn lẻ không điều khiển chúng. Không dùng hai implementation để kết luận giới hạn của GPT, HTML hay FFmpeg.
 
 ## 4. Quality Gap Analysis
+
+### Ba thử nghiệm mới so với mẫu §4 và khảo sát 05
+
+| VERIFIED · Quan sát và nguồn | INFERRED · Nhận xét và giới hạn |
+|---|---|
+| [Ngày con đi](studies/01/README.md) có kẹp cam xuyên suốt, từ ánh xanh sang nắng, ảnh bố và nhịp chân. Mẫu noisyb0y1 cũng dùng insert đồ vật rồi đổi cỡ cảnh. | Nhận diện tốt qua cắt dựng nhưng nét mặt lặp, thiếu chuyển trọng lượng. Chưa dùng như chuẩn diễn xuất nhân vật dài. |
+| [Bốn giờ sáng](studies/02/README.md) đi từ toàn cảnh đến tay, nước, cá và người. Sửa chữ và khung sau khi xem MP4. Mẫu zodchiii duy trì thuyền qua nhiều cảnh có chiều sâu. | Phân lớp rõ nhưng thiếu liên kết giữa đôi tay và người phía cuối. Tách chất liệu chân thực khỏi khả năng diễn chuyển động. |
+| [Cà phê](studies/03/README.md) có cốc làm chủ thể, thìa, hạt, chữ và phản ứng theo bốn nhịp. Cùng phép kiểm hình dọc và ngang. [Mẫu 05](survey/05/actor.mp4) có bóng đèn, nhân vật ở mép dưới, 12 fps. | Chữ và chủ thể dễ theo dõi trên mẫu mới. Hai bố cục có cùng logic chuyển cảnh, chưa chứng minh có thể chuyển mọi engine hoặc đạt hiệu quả mạng xã hội. |
+
+**VERIFIED.** Review đã xem các tấm contact sheet từ MP4, nghe trọn ba bản có tiếng sau giải mã. Duyệt mù do agent xem khung hình không đọc kịch bản. Chưa có người xem thật đánh giá mức hấp dẫn.
 
 ### Đối chứng trực tiếp
 
@@ -106,6 +120,8 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 | VERIFIED | Get-CimInstance báo i7-1165G7, 8 logical CPU, RAM khả dụng theo máy 16.952.647.680 byte, Intel Iris Xe và adapter ảo. T3 chạy một lần với psutil 7.2.2 cộng RSS cây tiến trình mỗi 0,5 s. Render 91,1 s, đỉnh mẫu 837 MiB. Lượt finish thành công 12,1 s, 251 MiB. Tổng hai bước thành công 103,2 s cho 36 s, khoảng 2,87 lần thời lượng phát. Lượt thiếu timing riêng mất 16,1 s. RSS có thể đếm trùng vùng chia sẻ và bỏ qua đỉnh giữa các mẫu. |
 | NOT_TESTED | Tổng thời gian từ ý tưởng đến duyệt, công tạo asset và sửa, mức tải GPU, p95, tốc độ nhiều job. Không cộng thời gian sinh ảnh test vào T3. Không suy diễn chi phí subscription bằng 0. |
 | INFERRED | Theo dõi riêng số lần sinh/sửa ảnh, lượt agent, thời gian chờ, phút dựng, dung lượng trung gian và lần sửa. Duyệt storyboard nhẹ trước khi gọi ảnh hàng loạt, lưu asset được duyệt và chỉ sinh lại shot thay đổi. Đo song song 1/2 worker trên chính máy trước khi đặt mặc định. Căn cứ T3 và ảnh test. |
+
+**VERIFIED · Tài nguyên lượt mới.** Hai lần gọi sinh ảnh native cho hai bộ cel và ảnh cinematic. Ba PoC dùng chung chín take tiếng Việt. Có subagent độc lập cho thoại, short, đo và duyệt. [Benchmark](studies/03/bench/verified.json) giữ nguyên HTML và tắt cache. Trung vị 1 worker 18,668 s / 515,5 MiB, 2 worker 13,492 s / 1.086,0 MiB, cùng 1.933.544 byte mỗi file. Chưa có chỉ báo quota hay phép đo từ brief đến duyệt trên toàn dự án.
 
 ## 6. Architecture Alternatives
 
@@ -147,15 +163,17 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 
 ## 9. Checklist PoC trước khi chốt SPEC
 
-**NOT_TESTED — Các ô chưa đánh dấu còn thiếu bằng chứng đầy đủ. INFERRED — Tiêu chí đề xuất dựa trên mục 3–8, chưa phải yêu cầu sản phẩm.** P0 kiểm tính khả thi kiến trúc. P1 chỉ chặn cam kết tính năng tương ứng.
+**Quy ước** · [x] VERIFIED về việc đã chạy phép thử trong phạm vi ghi rõ, không chứng nhận chất lượng phát hành. Ô trống là NOT_TESTED hoặc chưa đủ bằng chứng. INFERRED về tiêu chí đề xuất dựa trên mục 3–8. P0 kiểm tính khả thi kiến trúc. P1 chỉ chặn cam kết tính năng tương ứng.
 
-- [ ] **P0 · Đổi brief và đường dựng.** Một nội dung ra bản GM 16:9 im lặng và bản 9:16 24 fps có thoại từ Canvas hoặc editor. Dùng cùng quy trình QA, không sửa lõi hay ép HTML. So vùng an toàn, chữ và mốc cắt. Căn cứ T4, 05, 07.
-- [x] **P0 · Thay thoại.** Tăng một câu 300 ms, giữ các mốc sau và thử khép miệng trong khoảng nghỉ chèn mới. Khoảng nghỉ câu cuối phim cáo chỉ được dùng làm chẩn đoán ở §4, không sửa phim cũ. Phát hiện phụ đề cũ và miệng động khi không nói, ráp lại cue có liên quan. Cố ý lệch stem ±2 frame và 150 ms, kiểm báo lỗi thay vì trả về đỉnh tương quan sai. Căn cứ mục 4.
+- [x] **P0 · Đổi brief và đường dựng.** [Cùng nội dung](studies/03/README.md) ra bản GM 16:9 im lặng và bản 9:16 24 fps có thoại từ Canvas hoặc editor. Dùng cùng quy trình QA, không sửa lõi hay ép HTML. So vùng an toàn, chữ và mốc cắt. Căn cứ T4, 05, 07.
+- [x] **P0 · Thay thoại.** Tăng một câu 300 ms, giữ các mốc sau và thử khép miệng trong khoảng nghỉ chèn mới. Giữ độ dài khoảng nghỉ câu cuối phim cáo trong phép thử dịch mốc ở cuối mục này, không sửa phim cũ. Phát hiện phụ đề cũ và miệng động khi không nói, ráp lại cue có liên quan. Cố ý lệch stem ±2 frame và 150 ms, kiểm báo lỗi thay vì trả về đỉnh tương quan sai. Căn cứ mục 4.
 - [x] **P0 · QA âm tính.** Tiêm WAV câm, frame đen, tai bị cắt, sai hash asset, thiếu timing và lỗi encoder. Không công bố bản lỗi. Tránh đánh trượt cảnh tĩnh hoặc im lặng có chủ đích. Kiểm cả chế độ tối ưu Python. Căn cứ 03, T3 và T4.
 - [x] **P0 · Đổi phong cách và kỹ thuật.** Cùng nhân vật qua ba góc và hai ánh sáng. So rig với cel/ảnh tham chiếu native, xen một shot footage hoặc editor. Duyệt mù danh tính, tiếp xúc chân và chiều sâu. Bằng chứng chéo [01](studies/01/feet.jpg) và [02](studies/02/README.md). Hai lượt duyệt mù nhận ra cùng nhân vật qua ba góc và chiều sâu sân ga. Lượt hai thấy đế giày còn phẳng, có cảm giác lướt. Chưa đạt diễn xuất toàn thân. So sánh rig và cel trên hai loại shot, không phải thử A/B cùng một chuyển động.
-- [ ] **P0 · Lặp trên máy sạch.** Dựng lại một job từ tệp đã pin, không mượn node_modules clone khác. Đo 3 lần với 1 và 2 worker, log peak RAM, thời gian, dung lượng, lần gọi AI và chỉ báo quota nếu có. Căn cứ mục 5.
+- [x] **P0 · Lặp trên máy sạch.** Dựng lại một job từ tệp đã pin, không mượn node_modules clone khác. Đo 3 lần với 1 và 2 worker, log peak RAM, thời gian, dung lượng, lần gọi AI và chỉ báo quota nếu có. [Đạt ở cấp môi trường npm cô lập](studies/03/bench/verified.json). NOT_TESTED trên OS vừa cài hoặc máy thứ hai.
 - [x] **P0 · Thoại Việt.** A/B giọng thật được phép dùng với giọng offline sẵn có nếu có, so độ rõ dấu, nhịp, cảm xúc và tiếng nền, kiểm viseme ở cảnh cận. Chưa hứa giọng Việt tự động.
 - [ ] **P1 · 3D, chân thực và chuẩn phát.** Dùng cảnh camera vòng có che khuất, thử Blender/Three và montage footage thật, so với 2D. Chỉ quảng bá 3D, 4K, 60 fps hoặc nền tảng cụ thể sau test đúng đầu ra.
 - [ ] **P1 · Subagent sản xuất.** So cùng brief với một agent và hai agent dựng hai shot. Đo thời gian hợp nhất, lỗi nhận diện và số lượt sửa. Chỉ cân nhắc scheduler nếu việc điều phối lặp lại thành chi phí đo được.
 
-**INFERRED — Quyết định hiện tại.** Chọn thử kiến trúc workspace theo skill trước. Giữ nguyên baseline. Chưa dùng review này làm bằng chứng rằng P0 đã đạt hoặc có thể triển khai V0.2 ngay.
+**VERIFIED · Kiểm tra chéo.** Chạy [python -O crosscheck.py](studies/03/crosscheck.py) từ studies/03 đối chiếu bốn master, chín WAV, kết quả tiêm lệch, hai vùng chữ, nguồn và lock của sáu lần render. Thử lại trong RAM khoảng nghỉ câu cuối phim cáo khi dịch đầu vào +300 ms. Khoảng 31,0577–31,9824 s dịch thành 31,3577–32,2824 s, 22 cửa sổ biên độ đều khép. Không dựng lại hoặc thay đổi phim cáo.
+
+**INFERRED — Quyết định hiện tại.** Giữ hướng Agent-agnostic, Skill-driven, Multi-engine Multimedia Production Workspace. Dùng brief, media, mốc thời gian và bằng chứng làm giao diện chung. Qua sáu nhóm kiểm tra P0, có cơ sở để đề xuất phạm vi hẹp gồm dựng theo shot, voice-over Việt có duyệt, xuất đa tỉ lệ, sửa theo cue và QA. Chưa chốt SPEC. Không cam kết viseme, diễn người chân thực liên tục, đa nhà cung cấp đã thử, quota cụ thể hoặc tái lập trên máy mới. Giữ các hạng mục P1 ngoài cam kết.

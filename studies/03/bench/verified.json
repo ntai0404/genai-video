@@ -1,0 +1,215 @@
+{
+  "utc": "2026-12-17T14:27:48.078129+00:00",
+  "source_sha": "c7ab56d8be86d0a39ba5f1711e3a172bce132c9dcde9b1358680d29b7ad13d63",
+  "lock_sha": "4695b1433afced8190391d692595526b259d8c5dbac9af5b7f18ff2cb3345f15",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "logical_cpu": 8,
+  "ram_bytes": 16952647680,
+  "python": "3.11.9",
+  "psutil": "7.2.2",
+  "node": "v24.3.0",
+  "npm": "11.21.3",
+  "chrome": "Google Chrome for Testing 159.0.8154.107",
+  "ffmpeg": "ffmpeg version 8.0.1-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+  "ffprobe": "ffprobe version 8.0.1-full_build-www.gyan.dev Copyright (c) 2007-2025 the FFmpeg developers",
+  "gm": "0.1.9",
+  "installation": "node_modules/givemotion/package.json",
+  "check": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "runs": [
+    {
+      "n": 1,
+      "workers": 1,
+      "elapsed_s": 18.668,
+      "peak_rss_mib": 529.3,
+      "samples": 78,
+      "bytes": 1933544,
+      "sha256": "b1a88978733ee9dd2521923d29e9936bbd917420d6dee268b069dd919dfa4cb5",
+      "decoded": "SHA256=c2fb470f500789d7522e3a42c95d6d3c017e1ebde3c05e5a100f82ac76a64efd",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "16.000000",
+          "nb_frames": "384"
+        }
+      ],
+      "gm_render": {
+        "workers": 1,
+        "seconds": 16.9,
+        "renderFps": 22.7,
+        "reusedFrames": 0,
+        "capture": "beginframe",
+        "encoder": "libx264",
+        "warnings": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "n": 2,
+      "workers": 2,
+      "elapsed_s": 12.413,
+      "peak_rss_mib": 1086.0,
+      "samples": 53,
+      "bytes": 1933544,
+      "sha256": "b1a88978733ee9dd2521923d29e9936bbd917420d6dee268b069dd919dfa4cb5",
+      "decoded": "SHA256=c2fb470f500789d7522e3a42c95d6d3c017e1ebde3c05e5a100f82ac76a64efd",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "16.000000",
+          "nb_frames": "384"
+        }
+      ],
+      "gm_render": {
+        "workers": 2,
+        "seconds": 10.34,
+        "renderFps": 37.2,
+        "reusedFrames": 0,
+        "capture": "beginframe",
+        "encoder": "libx264",
+        "warnings": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "n": 3,
+      "workers": 2,
+      "elapsed_s": 13.492,
+      "peak_rss_mib": 1070.7,
+      "samples": 52,
+      "bytes": 1933544,
+      "sha256": "b1a88978733ee9dd2521923d29e9936bbd917420d6dee268b069dd919dfa4cb5",
+      "decoded": "SHA256=c2fb470f500789d7522e3a42c95d6d3c017e1ebde3c05e5a100f82ac76a64efd",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "16.000000",
+          "nb_frames": "384"
+        }
+      ],
+      "gm_render": {
+        "workers": 2,
+        "seconds": 11.49,
+        "renderFps": 33.4,
+        "reusedFrames": 0,
+        "capture": "beginframe",
+        "encoder": "libx264",
+        "warnings": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "n": 4,
+      "workers": 1,
+      "elapsed_s": 16.966,
+      "peak_rss_mib": 512.8,
+      "samples": 75,
+      "bytes": 1933544,
+      "sha256": "b1a88978733ee9dd2521923d29e9936bbd917420d6dee268b069dd919dfa4cb5",
+      "decoded": "SHA256=c2fb470f500789d7522e3a42c95d6d3c017e1ebde3c05e5a100f82ac76a64efd",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "16.000000",
+          "nb_frames": "384"
+        }
+      ],
+      "gm_render": {
+        "workers": 1,
+        "seconds": 14.99,
+        "renderFps": 25.6,
+        "reusedFrames": 0,
+        "capture": "beginframe",
+        "encoder": "libx264",
+        "warnings": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "n": 5,
+      "workers": 1,
+      "elapsed_s": 19.192,
+      "peak_rss_mib": 515.5,
+      "samples": 82,
+      "bytes": 1933544,
+      "sha256": "b1a88978733ee9dd2521923d29e9936bbd917420d6dee268b069dd919dfa4cb5",
+      "decoded": "SHA256=c2fb470f500789d7522e3a42c95d6d3c017e1ebde3c05e5a100f82ac76a64efd",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "16.000000",
+          "nb_frames": "384"
+        }
+      ],
+      "gm_render": {
+        "workers": 1,
+        "seconds": 17.24,
+        "renderFps": 22.3,
+        "reusedFrames": 0,
+        "capture": "beginframe",
+        "encoder": "libx264",
+        "warnings": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "n": 6,
+      "workers": 2,
+      "elapsed_s": 16.166,
+      "peak_rss_mib": 1088.3,
+      "samples": 63,
+      "bytes": 1933544,
+      "sha256": "b1a88978733ee9dd2521923d29e9936bbd917420d6dee268b069dd919dfa4cb5",
+      "decoded": "SHA256=c2fb470f500789d7522e3a42c95d6d3c017e1ebde3c05e5a100f82ac76a64efd",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "16.000000",
+          "nb_frames": "384"
+        }
+      ],
+      "gm_render": {
+        "workers": 2,
+        "seconds": 14.98,
+        "renderFps": 25.6,
+        "reusedFrames": 0,
+        "capture": "beginframe",
+        "encoder": "libx264",
+        "warnings": [],
+        "pageErrors": []
+      }
+    }
+  ],
+  "workers_1": {
+    "elapsed_s": 18.668,
+    "peak_rss_mib": 515.5
+  },
+  "workers_2": {
+    "elapsed_s": 13.492,
+    "peak_rss_mib": 1086.0
+  },
+  "distinct_files": 1,
+  "distinct_decoded": 1,
+  "matches_delivered_wide": true
+}
