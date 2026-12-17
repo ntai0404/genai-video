@@ -1,0 +1,59 @@
+{
+  "model": "vais1000-medium",
+  "lines": {
+    "a1": {
+      "text": "Bố ơi, con đã đỗ rồi.",
+      "samples": 69660,
+      "duration": 1.45125,
+      "sha256": "7d79fcd9e6b772034c4620de0cb3a299bc5f8da7ecfb4c3c538b07cf8c7db38f"
+    },
+    "a2": {
+      "text": "Giá mà bố còn ở đây.",
+      "samples": 64645,
+      "duration": 1.3467708333333333,
+      "sha256": "c37712933cb842770181e37bb5f1e5f0e2db9da94f03a6f4c2f116a0d2498dc7"
+    },
+    "a3": {
+      "text": "Con sẽ đi tiếp.",
+      "samples": 33995,
+      "duration": 0.7082291666666667,
+      "sha256": "26694b6f0db8795f78dfd8c456e13f260c43d4b9ebecaa42f2c4948eb6963cb5"
+    },
+    "b1": {
+      "text": "Bốn giờ sáng, cảng cá vẫn còn ngủ.",
+      "samples": 93066,
+      "duration": 1.938875,
+      "sha256": "194935d15e903610016e2d94956db3803e6298157bba5938b48adaf1fa0df77e"
+    },
+    "b2": {
+      "text": "Chỉ có những đôi tay đã thức.",
+      "samples": 58515,
+      "duration": 1.2190625,
+      "sha256": "37ce36f71709b25964b530f5365d6ffe5301a90389ed9448f6ebded3c92c250a"
+    },
+    "b3": {
+      "text": "Và ngày mới bắt đầu.",
+      "samples": 45697,
+      "duration": 0.9520208333333333,
+      "sha256": "26d54715600024868c18ca9fb7d9b90fa8a4e0808b254e6fc08b504065419ba3"
+    },
+    "c1": {
+      "text": "Cà phê đắng quá à?",
+      "samples": 46255,
+      "duration": 0.9636458333333333,
+      "sha256": "879b21edc63b2ce350d419225aec9704489611a204dececda86ef1e29b142fff"
+    },
+    "c2": {
+      "text": "Thử một nhúm muối thật nhỏ.",
+      "samples": 55171,
+      "duration": 1.1493958333333334,
+      "sha256": "18754f7576003aa3cebbcab3a62a3063810b175f454204abe2497899a5051720"
+    },
+    "c3": {
+      "text": "Khuấy đều rồi nếm lại.",
+      "samples": 47926,
+      "duration": 0.9984583333333333,
+      "sha256": "ccae89e79d307289f76440faf9b75a6c5856457a57458b881bc38344338f80b8"
+    }
+  }
+}

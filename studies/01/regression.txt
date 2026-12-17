@@ -1,0 +1,29 @@
+﻿{ stdout: '{}', stderr: 'diagnostics', status: 1 }
+{ stdout: '{}', stderr: 'diagnostics', status: 1 }
+{ stdout: '{}', stderr: 'diagnostics', status: 1 }
+✔ runner keeps argument boundaries, separate streams, signals and limits (344.0997ms)
+✔ check rejects broken JSON, process errors and inconsistent reports (0.6131ms)
+✔ interleaved counters and last allowed edit (0.4434ms)
+✔ changed evidence or approval blocks the renderer (238.8363ms)
+✔ 50-character prompt → verified output with exact metadata (59.3378ms)
+✔ Check correction 5 succeeds, persistent sixth error halts (257.3961ms)
+✔ Snapshot retry is separate from correction, malformed reports stop (88.8331ms)
+✔ coverage reruns sampling only, then rejects stale QA after narrative change (222.1079ms)
+✔ Render error or bad verification never delivers, never retries (151.0372ms)
+✔ Feature: genai-video, Property 1, 2 — prompt and scene bounds (37.8832ms)
+✔ Feature: genai-video, Property 3, 4, 5 — normalization and continuity (8.57ms)
+✔ Feature: genai-video, Property 6, 7, 8, 9, 10, 11 — DOM and inline assets (131.3682ms)
+✔ Feature: genai-video, Property 12 — Check failure budget (10.0201ms)
+✔ Feature: genai-video, Property 13 — half-open coverage (2.8148ms)
+✔ Feature: genai-video, Property 14 — review score and mandatory gate (2.8367ms)
+✔ Feature: genai-video, Property 15 — independent persistent budgets (35.4484ms)
+✔ Feature: genai-video, Property 16 — dependency failures (7.8533ms)
+✔ Feature: genai-video, Property 17, 18, 19, 20 — ffprobe and strict endpoints (18.1763ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1609.6497

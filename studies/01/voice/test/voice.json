@@ -1,0 +1,11 @@
+{
+  "model": "vais1000-medium",
+  "lines": {
+    "piper": {
+      "text": "anh hùng ca",
+      "samples": 32880,
+      "duration": 0.685,
+      "sha256": "411b72ddf17c986d9aa143823bfb1deb1a2a2ce62d0609b3522d5c5427013757"
+    }
+  }
+}

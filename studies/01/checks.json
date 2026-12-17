@@ -1,0 +1,131 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "20.000000",
+      "nb_frames": "480",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "20.000000",
+      "nb_frames": "939"
+    }
+  ],
+  "format": {
+    "duration": "20.000000",
+    "size": "5939949"
+  },
+  "closedFrames": [
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+  ],
+  "redTopRow": 49,
+  "sha256": "8b135771e0311e7520c3bfb3f9cdd2c903a3a38dbcd9cc2fdd48a25b9704ee94",
+  "inputs": {
+    "sheet.png": "a1ca66dd4051695c5d587d7ad380305d8f1c18b78a6040c608489c65a03250a0",
+    "voice.wav": "d9320035b53fa07863eaf2a9fe26c98d797e30f27923461d3a37d573a7e9fa03",
+    "mix.wav": "2848ec47a4fcd32161935ba585dc5815dd2840b9390a629cecea4e07a4f4a97d",
+    "timeline.json": "2a74eb127c0604e61b23e58c2d931ec7dce4aecf0927e3f2e38517ccec66a717"
+  },
+  "lag_samples_confidence": [
+    [
+      0,
+      0.9876
+    ],
+    [
+      0,
+      0.9965
+    ],
+    [
+      0,
+      0.9957
+    ]
+  ],
+  "shiftedStem_samples_confidence": {
+    "-7200": [
+      [
+        -7200,
+        0.9564
+      ],
+      [
+        -7200,
+        0.965
+      ],
+      [
+        -7200,
+        0.9651
+      ]
+    ],
+    "-4000": [
+      [
+        -4000,
+        0.9515
+      ],
+      [
+        -4000,
+        0.9634
+      ],
+      [
+        -4000,
+        0.9617
+      ]
+    ],
+    "4000": [
+      [
+        4000,
+        0.9517
+      ],
+      [
+        4000,
+        0.9644
+      ],
+      [
+        4000,
+        0.9671
+      ]
+    ],
+    "7200": [
+      [
+        7200,
+        0.9562
+      ],
+      [
+        7200,
+        0.9664
+      ],
+      [
+        7200,
+        0.973
+      ]
+    ]
+  },
+  "cases": {
+    "unexpectedBlack": true,
+    "deliberateBlack": true,
+    "staticAllowed": true,
+    "silentWav": true,
+    "intentionalMute": true,
+    "wrongHash": true,
+    "missingTiming": true,
+    "encoder": true,
+    "staleSubtitle": true,
+    "falseMouth": true,
+    "earCrop": true,
+    "redEarAtCrop": true
+  }
+}

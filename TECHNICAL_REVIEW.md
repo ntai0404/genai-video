@@ -2,7 +2,7 @@
 
 17/12/2026 · Baseline [46a2c03](https://github.com/ntai0404/genai-video/tree/46a2c03cb53eb2dc28cd64d5c8bd710ff6378cc5) · Tài liệu quyết định trước SPEC V0.2
 
-**INFERRED — Đề xuất chọn workspace do Codex điều hành theo skill, chuẩn hóa đầu ra và bằng chứng.** Giữ V0.1 cho motion graphics im lặng. Dùng đường dựng riêng cho cảnh đòi hỏi diễn xuất, ảnh hay âm thanh. Chỉ trích xuất phần dùng chung sau thử nghiệm đổi cảnh và đổi lời thoại. Chưa có căn cứ đầu tư framework plugin hoặc chọn một renderer cho tất cả phim. Căn cứ ở các mục 1, 3, 5 và 6.
+**INFERRED — Đề xuất chọn Agent-agnostic, Skill-driven, Multi-engine Multimedia Production Workspace, chuẩn hóa đầu ra và bằng chứng.** Giữ V0.1 cho motion graphics im lặng. Dùng đường dựng riêng cho cảnh đòi hỏi diễn xuất, ảnh hay âm thanh. Chỉ trích xuất phần dùng chung sau thử nghiệm đổi cảnh và đổi lời thoại. Chưa có căn cứ đầu tư framework plugin hoặc chọn một renderer cho tất cả phim. Căn cứ ở các mục 1, 3, 5 và 6.
 
 **VERIFIED — Điều thay đổi quyết định.** Chính renderer của phim 36 giây chạy lại được từ source, nhưng bộ kiểm V0.1 từ chối phim. Điểm review 100 vẫn có thể nhận với nhận xét “x”. Âm thanh sau mux khớp nguồn mà miệng vẫn động qua khoảng nghỉ 0,925 giây. Xem phép thử T1–T4 bên dưới.
 
@@ -26,6 +26,8 @@
 
 ## 2. Technology Stack Matrix
 
+**VERIFIED · 01** — [Nguồn và bản dựng](studies/01/README.md) dùng ảnh native, Canvas, Playwright, FFmpeg, NumPy/SciPy. [Piper offline](studies/01/voice/README.md) vi_VN-vais1000-medium xuất chín WAV. Loại 25hours_single-low sau nghe lỗi dấu. Không yêu cầu model này để phát lại.
+
 Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi hàng. L = [integrated/lantern](integrated/lantern). Mỗi hồ sơ 01–07 dẫn đến commit upstream chính xác, có lệnh, giới hạn và artifact.
 
 | VERIFIED · Phạm vi và công nghệ | VERIFIED · Công việc thực tế và bằng chứng | INFERRED · Quyết định |
@@ -46,6 +48,8 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 
 
 ## 3. Creative Freedom và Capability Matrix
+
+**VERIFIED · 01** — [Ngày con đi](studies/01/anime.mp4) 20 s, 3 góc, 2 ánh sáng, rig chân, miệng theo năng lượng, tiếng Việt và phụ đề. [A/B ba âm tiết](studies/01/voice/README.md) với người thật CC0. [QA âm tính](studies/01/checks.json) đạt cả khi Python -O. [Cận môi](studies/01/viseme.jpg) có chuyển động nhưng không điều khiển theo âm vị. NOT_TESTED về diễn viên đọc đủ kịch bản.
 
 | Khả năng | VERIFIED · Điều thực sự chạy hoặc bị chặn | INFERRED · Đường khả thi | NOT_TESTED · Phần không cam kết |
 |---|---|---|---|
@@ -85,7 +89,9 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 | T3 và [loudness](integrated/lantern/qa/loudness.txt) −16,7 LUFS, −2,9 dBTP. Nghe được hai giọng có nhịp máy, nhạc và gió. [finish.py:28–39](integrated/lantern/finish.py) lấy tương quan mix 1 s trong ±100 ms ở sáu cue, đều 0 ms. Không có ngưỡng loại hoặc độ tin cậy. | Giữ ducking và cue, thêm stem voice/music/FX, kiểm đỉnh, im lặng bất thường, tiếng gió che lời. Đo lệch nội dung và khẩu hình riêng. Không lấy 0 ms làm chứng nhận lip-sync. |
 
 
-## 5. Codex-native, quota và tài nguyên
+## 5. Bằng chứng riêng của môi trường GPT/Codex, quota và tài nguyên
+
+**VERIFIED · Lượt mới.** Phiên này đã gọi native image_gen tạo [cel](studies/01/sheet.png), giao subagent tạo WAV, benchmark, dựng và duyệt mù, trực tiếp xem và nghe mẫu giải mã. Không thấy công cụ sinh video, TTS hoặc đọc quota trong danh mục phiên. NOT_TESTED về quyền gọi các năng lực đó ở môi trường khác. TTS ở đây chạy local. [Regression từ build sạch](studies/01/README.md) đạt 18/18 và R8.5 hai lần.
 
 | Trạng thái | Phép kiểm 17/12/2026 và giới hạn |
 |---|---|
@@ -110,9 +116,13 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 
 ## 7. Recommended Architecture
 
+**INFERRED · Theo brief mới.** Mọi agent, IDE, nhà cung cấp, model, engine và template đều có thể thay thế. Skill là hướng dẫn tác vụ có đầu vào, đầu ra, điều kiện chạy và cách kiểm tra, có thể đọc bằng văn bản hoặc thực hiện thủ công. Mỗi môi trường thử một đầu ra thật cho từng năng lực cần thiết, ghi công cụ, phiên bản nếu biết, quota nếu hiển thị, giới hạn và bằng chứng. Ưu tiên AI native và hạn mức thuê bao hiện có, kể cả tạo ảnh, âm thanh, video và agent con khi có. Không giả định quyền từ tên model. Nếu thiếu, dùng tài sản có quyền, phần mềm local hoặc điều chỉnh phương pháp có ghi nhận. Không tự mở API trả phí, không bắt buộc thêm subscription.
+
+**INFERRED · Ranh giới.** Giao tiếp qua brief, tài nguyên, timecode, media, nhật ký và bằng chứng ở dạng đọc được độc lập. Mỗi skill nêu điều kiện đạt, tình huống phải dừng và cách thay công cụ. Một agent có thể làm tuần tự. Chạy nhiều engine trong một phim là tùy chọn. Tên công cụ ở §§1–5 và các PoC chỉ mô tả phép đo tại một môi trường. Không biến danh sách ấy thành điều kiện tương thích. Căn cứ T2–T4.
+
 **INFERRED — Chuẩn hóa việc bàn giao giữa các bước.** Cơ sở là T3 thiếu timing, T4 điểm cao và lỗi miệng ở mục 4. Đây là phân công trách nhiệm đề xuất, không phải schema bắt buộc hoặc code đã có.
 
-1. **Brief và tiêu chí giao.** Codex tách nội dung bắt buộc, vùng tự do, ngôn ngữ, kênh phát, aspect, kích thước, FPS hữu tỉ, thời lượng, có/không tiếng, phụ đề, codec và ngân sách. Ghi mặc định đã chọn. Giữ ràng buộc R9 khi chọn profile V0.1. Không bắt mọi video có overlay hoặc thoại.
+1. **Brief và tiêu chí giao.** Agent hoặc người dựng tách nội dung bắt buộc, vùng tự do, ngôn ngữ, kênh phát, aspect, kích thước, FPS hữu tỉ, thời lượng, có/không tiếng, phụ đề, codec và ngân sách. Ghi mặc định đã chọn. Giữ ràng buộc R9 khi chọn profile V0.1. Không bắt mọi video có overlay hoặc thoại.
 2. **Thiết kế riêng từng phim.** Chọn phong cách, model sheet, bảng màu, chất liệu, blocking, camera, script, nhịp và nguồn media có quyền. Duyệt animatic có tiếng nháp. Với thoại dẫn nhịp, ưu tiên thu trước, dùng thời lượng đo được để chốt shot.
 3. **Một bảng mốc dựng.** Chủ dựng quản lý ID shot và revision, khoảng frame [in,out), FPS, cue theo sample, liên kết thoại, phụ đề, điểm diễn và asset. Đổi giây sang frame tại biên tuyệt đối, lấy hiệu hai biên để tránh tích lũy sai số. Cho phép overlap theo track. Ghi quy tắc khi câu dài ra, không tự ép tốc độ giọng.
 4. **Tạo cảnh độc lập.** Agent chính giao brief, mốc vào/ra, ảnh đầu/cuối và thư mục riêng cho từng agent khi có lợi. Có thể trả clip, chuỗi frame, ảnh hoặc stem kèm nguồn và thông số. Một agent duy nhất ráp master. Không mặc định cần nhiều agent. Ưu tiên GM đã có cho chữ, 04/05 cho pose và cue khi đạt thử nghiệm, Canvas L khi hình học đặc thù, kỹ thuật khác qua media xuất sẵn.
@@ -133,14 +143,14 @@ Bắt buộc trong bảng chỉ áp dụng cho đường chạy ghi ở mỗi h�
 
 ## 9. Checklist PoC trước khi chốt SPEC
 
-**NOT_TESTED — Các phép thử dưới đây chưa hoàn thành. INFERRED — Tiêu chí đề xuất dựa trên mục 3–8, chưa phải yêu cầu sản phẩm.** P0 kiểm tính khả thi kiến trúc. P1 chỉ chặn cam kết tính năng tương ứng.
+**NOT_TESTED — Các ô chưa đánh dấu còn thiếu bằng chứng đầy đủ. INFERRED — Tiêu chí đề xuất dựa trên mục 3–8, chưa phải yêu cầu sản phẩm.** P0 kiểm tính khả thi kiến trúc. P1 chỉ chặn cam kết tính năng tương ứng.
 
 - [ ] **P0 · Đổi brief và đường dựng.** Một nội dung ra bản GM 16:9 im lặng và bản 9:16 24 fps có thoại từ Canvas hoặc editor. Dùng cùng quy trình QA, không sửa lõi hay ép HTML. So vùng an toàn, chữ và mốc cắt. Căn cứ T4, 05, 07.
-- [ ] **P0 · Thay thoại.** Tăng một câu 300 ms, giữ khoảng nghỉ câu cuối. Phát hiện phụ đề cũ và miệng động khi không nói, ráp lại cue có liên quan. Cố ý lệch stem ±2 frame và 150 ms, kiểm báo lỗi thay vì trả về đỉnh tương quan sai. Căn cứ mục 4.
-- [ ] **P0 · QA âm tính.** Tiêm WAV câm, frame đen, tai bị cắt, sai hash asset, thiếu timing và lỗi encoder. Không công bố bản lỗi. Tránh đánh trượt cảnh tĩnh hoặc im lặng có chủ đích. Kiểm cả chế độ tối ưu Python. Căn cứ 03, T3 và T4.
+- [x] **P0 · Thay thoại.** Tăng một câu 300 ms, giữ các mốc sau và thử khép miệng trong khoảng nghỉ chèn mới. Khoảng nghỉ câu cuối phim cáo chỉ được dùng làm chẩn đoán ở §4, không sửa phim cũ. Phát hiện phụ đề cũ và miệng động khi không nói, ráp lại cue có liên quan. Cố ý lệch stem ±2 frame và 150 ms, kiểm báo lỗi thay vì trả về đỉnh tương quan sai. Căn cứ mục 4.
+- [x] **P0 · QA âm tính.** Tiêm WAV câm, frame đen, tai bị cắt, sai hash asset, thiếu timing và lỗi encoder. Không công bố bản lỗi. Tránh đánh trượt cảnh tĩnh hoặc im lặng có chủ đích. Kiểm cả chế độ tối ưu Python. Căn cứ 03, T3 và T4.
 - [ ] **P0 · Đổi phong cách và kỹ thuật.** Cùng nhân vật qua ba góc và hai ánh sáng. So rig với cel/ảnh tham chiếu native, xen một shot footage hoặc editor. Duyệt mù danh tính, tiếp xúc chân và chiều sâu. Căn cứ 04, L và đối chứng thuyền.
 - [ ] **P0 · Lặp trên máy sạch.** Dựng lại một job từ tệp đã pin, không mượn node_modules clone khác. Đo 3 lần với 1 và 2 worker, log peak RAM, thời gian, dung lượng, lần gọi AI và chỉ báo quota nếu có. Căn cứ mục 5.
-- [ ] **P1 · Thoại Việt.** A/B giọng thật được phép dùng với giọng offline sẵn có nếu có, so độ rõ dấu, nhịp, cảm xúc và tiếng nền, kiểm viseme ở cảnh cận. Chưa hứa giọng Việt tự động.
+- [x] **P0 · Thoại Việt.** A/B giọng thật được phép dùng với giọng offline sẵn có nếu có, so độ rõ dấu, nhịp, cảm xúc và tiếng nền, kiểm viseme ở cảnh cận. Chưa hứa giọng Việt tự động.
 - [ ] **P1 · 3D, chân thực và chuẩn phát.** Dùng cảnh camera vòng có che khuất, thử Blender/Three và montage footage thật, so với 2D. Chỉ quảng bá 3D, 4K, 60 fps hoặc nền tảng cụ thể sau test đúng đầu ra.
 - [ ] **P1 · Subagent sản xuất.** So cùng brief với một agent và hai agent dựng hai shot. Đo thời gian hợp nhất, lỗi nhận diện và số lượt sửa. Chỉ cân nhắc scheduler nếu việc điều phối lặp lại thành chi phí đo được.
 
