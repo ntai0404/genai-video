@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "errors": 0,
+  "warnings": 3,
+  "notes": 0,
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "still",
+      "time": 1,
+      "until": 5.7,
+      "ranges": [
+        [
+          1,
+          5.7
+        ]
+      ],
+      "message": "Little changes on screen from 1.0 s to 5.7 s (4.7 s). Viewers read this as the video stalling.",
+      "fix": "Cut this hold shorter, or start the next beat earlier: a camera move, the next element entering, a counter or a highlight."
+    },
+    {
+      "severity": "warning",
+      "code": "still",
+      "time": 7.27,
+      "until": 11.47,
+      "ranges": [
+        [
+          7.27,
+          11.47
+        ]
+      ],
+      "message": "Little changes on screen from 7.3 s to 11.5 s (4.2 s). Viewers read this as the video stalling.",
+      "fix": "Cut this hold shorter, or start the next beat earlier: a camera move, the next element entering, a counter or a highlight."
+    },
+    {
+      "severity": "warning",
+      "code": "still",
+      "time": 13.03,
+      "until": 18,
+      "ranges": [
+        [
+          13.03,
+          18
+        ]
+      ],
+      "message": "Little changes on screen from 13.0 s to 18.0 s (5.0 s, at the end). Viewers read this as the video stalling.",
+      "fix": "End sooner (shorter last scene), or keep a little life in the end card: a slow camera push, a shine, a looping accent."
+    }
+  ],
+  "info": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 18,
+    "frames": 540,
+    "clips": 3,
+    "media": 0
+  },
+  "motion": {
+    "every": 0.5,
+    "from": 0,
+    "values": [
+      0.06,
+      0.06,
+      0.024,
+      0.025,
+      0.024,
+      0.027,
+      0.03,
+      0.034,
+      0.036,
+      0.038,
+      0.036,
+      0.131,
+      0.06,
+      0.06,
+      0.018,
+      0.016,
+      0.018,
+      0.021,
+      0.024,
+      0.032,
+      0.03,
+      0.028,
+      0.11,
+      0.06,
+      0.06,
+      0.04,
+      0.036,
+      0.034,
+      0.032,
+      0.031,
+      0.03,
+      0.027,
+      0.024,
+      0.02
+    ]
+  },
+  "logs": [],
+  "passedAt": "2026-12-17T10:11:41.105Z"
+}

@@ -1,0 +1,33 @@
+{
+  "revision": "4cffa28dc4e47d023eb11c353de56bf36bc89321c6c373d41643677c7c72afd0",
+  "mandatoryContentPassed": true,
+  "missingConcepts": [],
+  "evidence": [
+    {
+      "scene": 1,
+      "t": 2,
+      "finding": "Một phần hiển thị đúng dấu, Mặt Trăng di chuyển che dần đĩa sáng từ 2 đến 5 s.",
+      "pass": true
+    },
+    {
+      "scene": 2,
+      "t": 9,
+      "finding": "Toàn phần rõ chữ, vành nhật hoa mở rộng từ 7 đến 11 s.",
+      "pass": true
+    },
+    {
+      "scene": 3,
+      "t": 15,
+      "finding": "Tái xuất rõ dấu và ánh sáng dần trở lại từ 13 đến 16 s.",
+      "pass": true
+    }
+  ],
+  "breakdown": {
+    "warnings": 20,
+    "snapshotCoverage": 30,
+    "timingAccuracy": 20,
+    "promptFidelity": 20
+  },
+  "reviewScore": 90,
+  "decision": "render"
+}

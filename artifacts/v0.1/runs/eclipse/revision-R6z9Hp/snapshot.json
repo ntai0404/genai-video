@@ -1,0 +1,34 @@
+{
+  "files": [
+    "runs/eclipse/revision-R6z9Hp/snapshot/t0_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t0_50s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t2_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t4_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t5_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t7_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t9_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t11_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t13_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t14_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t15_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t16_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t17_97s.png"
+  ],
+  "times": [
+    0,
+    0.5,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17.966666666666665
+  ],
+  "sheet": "runs/eclipse/revision-R6z9Hp/snapshot/sheet.png",
+  "missing": []
+}

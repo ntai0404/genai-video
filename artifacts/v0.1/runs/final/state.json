@@ -1,0 +1,57 @@
+{
+  "dir": "runs/final/revision-tjswlx",
+  "input": "757ef0225004a641cafaa94cd0eb3748a96f9e8d6985b8a04b3d63267412d43d",
+  "used": {
+    "Check": 0,
+    "Snapshot": 0,
+    "Review": 0
+  },
+  "phase": "done",
+  "revision": "fd31786a7582633cf64f41cd30a87f48d86cc6a6b4ec536f02e361f09515676a",
+  "frameTimes": [
+    [
+      0,
+      0.5,
+      2,
+      4,
+      5
+    ],
+    [
+      7,
+      9,
+      11
+    ],
+    [
+      13,
+      14,
+      15,
+      16,
+      17.966666666666665
+    ]
+  ],
+  "files": [
+    "runs/final/revision-tjswlx/index.html",
+    "runs/final/revision-tjswlx/script.md",
+    "runs/final/revision-tjswlx/storyboard.md",
+    "runs/final/revision-tjswlx/check.json",
+    "runs/final/revision-tjswlx/snapshot.json",
+    "runs/final/revision-tjswlx/snapshot/sheet.png",
+    "runs/final/revision-tjswlx/snapshot/t0_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t0_50s.png",
+    "runs/final/revision-tjswlx/snapshot/t2_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t4_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t5_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t7_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t9_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t11_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t13_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t14_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t15_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t16_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t17_97s.png"
+  ],
+  "stage": "Review",
+  "defect": [],
+  "approval": "3367864195435490a75acfd762b7c94e52b2c654d4b4fdfae3899aad7c1c55e2",
+  "outputPath": "runs/final/revision-tjswlx/output.mp4"
+}

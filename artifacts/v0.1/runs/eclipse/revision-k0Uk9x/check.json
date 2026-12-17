@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "errors": 0,
+  "warnings": 4,
+  "notes": 0,
+  "issues": [
+    {
+      "time": 0.5,
+      "severity": "warning",
+      "code": "missing-glyph",
+      "selector": "#s1 > h1",
+      "text": "Một phần",
+      "message": "The font \"Georgia\" has no \"ộ\": this character is drawn in a fallback font (another face, weight and width).",
+      "fix": "Use characters the font has (a smaller, lowered \"2\" for \"₂\"; \"->\" or an SVG arrow for \"→\"), add a font file that covers them (an @font-face with the latin-ext file, for example), or pick a font that has them.",
+      "scene": "#s1",
+      "sceneStart": 0,
+      "until": 5.93,
+      "ranges": [
+        [
+          0.5,
+          5.93
+        ]
+      ]
+    },
+    {
+      "severity": "warning",
+      "code": "still",
+      "time": 1,
+      "until": 5.7,
+      "ranges": [
+        [
+          1,
+          5.7
+        ]
+      ],
+      "message": "Little changes on screen from 1.0 s to 5.7 s (4.7 s). Viewers read this as the video stalling.",
+      "fix": "Cut this hold shorter, or start the next beat earlier: a camera move, the next element entering, a counter or a highlight."
+    },
+    {
+      "severity": "warning",
+      "code": "still",
+      "time": 7.27,
+      "until": 11.47,
+      "ranges": [
+        [
+          7.27,
+          11.47
+        ]
+      ],
+      "message": "Little changes on screen from 7.3 s to 11.5 s (4.2 s). Viewers read this as the video stalling.",
+      "fix": "Cut this hold shorter, or start the next beat earlier: a camera move, the next element entering, a counter or a highlight."
+    },
+    {
+      "severity": "warning",
+      "code": "still",
+      "time": 13.03,
+      "until": 18,
+      "ranges": [
+        [
+          13.03,
+          18
+        ]
+      ],
+      "message": "Little changes on screen from 13.0 s to 18.0 s (5.0 s, at the end). Viewers read this as the video stalling.",
+      "fix": "End sooner (shorter last scene), or keep a little life in the end card: a slow camera push, a shine, a looping accent."
+    }
+  ],
+  "info": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 18,
+    "frames": 540,
+    "clips": 3,
+    "media": 0
+  },
+  "motion": {
+    "every": 0.5,
+    "from": 0,
+    "values": [
+      0.06,
+      0.06,
+      0.019,
+      0.021,
+      0.024,
+      0.026,
+      0.027,
+      0.029,
+      0.031,
+      0.03,
+      0.027,
+      0.165,
+      0.06,
+      0.06,
+      0.013,
+      0.018,
+      0.02,
+      0.023,
+      0.025,
+      0.027,
+      0.02,
+      0.013,
+      0.122,
+      0.06,
+      0.06,
+      0.032,
+      0.033,
+      0.033,
+      0.033,
+      0.032,
+      0.027,
+      0.023,
+      0.017,
+      0.013
+    ]
+  },
+  "logs": [],
+  "passedAt": "2026-12-17T10:02:40.342Z"
+}

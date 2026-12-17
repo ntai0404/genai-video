@@ -1,0 +1,34 @@
+{
+  "files": [
+    "runs/final/revision-tjswlx/snapshot/t0_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t0_50s.png",
+    "runs/final/revision-tjswlx/snapshot/t2_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t4_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t5_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t7_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t9_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t11_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t13_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t14_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t15_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t16_00s.png",
+    "runs/final/revision-tjswlx/snapshot/t17_97s.png"
+  ],
+  "times": [
+    0,
+    0.5,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17.966666666666665
+  ],
+  "sheet": "runs/final/revision-tjswlx/snapshot/sheet.png",
+  "missing": []
+}

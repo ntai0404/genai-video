@@ -1,5 +1,17 @@
 # genai-video V0.1
 
+## Video thử nghiệm
+
+[![Ba giai đoạn nhật thực toàn phần](artifacts/v0.1/runs/eclipse/revision-R6z9Hp/final.png)](artifacts/v0.1/runs/final/revision-tjswlx/output.mp4)
+
+| Lần chạy | MP4 | Kiểm tra |
+|---|---|---|
+| Nhật thực · 18 giây | [Bản sau chỉnh sửa](artifacts/v0.1/runs/eclipse/revision-R6z9Hp/output.mp4) · [Bản chạy lại](artifacts/v0.1/runs/final/revision-tjswlx/output.mp4) | [Ảnh trước khi sửa](artifacts/v0.1/runs/eclipse/revision-k0Uk9x/snapshot/sheet.png) · [Ảnh sau khi sửa](artifacts/v0.1/runs/final/revision-tjswlx/snapshot/sheet.png) · [Thông số](artifacts/v0.1/runs/final/revision-tjswlx/verify.json) |
+| So sánh engine · 24 giây | [GiveMotion](artifacts/v0.1/poc/gm/out/gm-poc.mp4) · [HyperFrames](artifacts/v0.1/poc/hf/poc-video/out/hf-poc.mp4) | [Kết quả PoC](poc-report.md) |
+| Kiểm tra tính lặp lại · 24 giây | [Lần A](artifacts/v0.1/runs/poc-repeat-y3j56b/A/output.mp4) · [Lần B](artifacts/v0.1/runs/poc-repeat-y3j56b/B/output.mp4) | [Kịch bản kiểm thử](test/repeat.mjs) |
+
+[Thư mục bản thử nghiệm](artifacts/v0.1/) lưu cả bản nháp và kết quả QA. Các đường dẫn trong state.json và snapshot.json tính từ thư mục này. Mã kiểm chứng trong nhật ký thuộc lần chạy gốc. Tạo job mới để chạy lại.
+
 Một coding agent đọc prompt, viết nội dung và chuyển động, xem ảnh rồi sửa từng cảnh. CLI local tạo các tệp, chạy GiveMotion 0.1.9, kiểm soát lượt sửa và đo video bằng ffprobe. Kết quả là MP4 H.264 không âm thanh, 1920×1080, 30 fps, dài 15–30 giây.
 
 ## Chạy từ prompt

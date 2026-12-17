@@ -1,0 +1,57 @@
+{
+  "dir": "runs/eclipse/revision-R6z9Hp",
+  "input": "757ef0225004a641cafaa94cd0eb3748a96f9e8d6985b8a04b3d63267412d43d",
+  "used": {
+    "Check": 0,
+    "Snapshot": 0,
+    "Review": 1
+  },
+  "phase": "done",
+  "revision": "4cffa28dc4e47d023eb11c353de56bf36bc89321c6c373d41643677c7c72afd0",
+  "frameTimes": [
+    [
+      0,
+      0.5,
+      2,
+      4,
+      5
+    ],
+    [
+      7,
+      9,
+      11
+    ],
+    [
+      13,
+      14,
+      15,
+      16,
+      17.966666666666665
+    ]
+  ],
+  "files": [
+    "runs/eclipse/revision-R6z9Hp/index.html",
+    "runs/eclipse/revision-R6z9Hp/script.md",
+    "runs/eclipse/revision-R6z9Hp/storyboard.md",
+    "runs/eclipse/revision-R6z9Hp/check.json",
+    "runs/eclipse/revision-R6z9Hp/snapshot.json",
+    "runs/eclipse/revision-R6z9Hp/snapshot/sheet.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t0_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t0_50s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t2_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t4_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t5_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t7_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t9_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t11_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t13_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t14_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t15_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t16_00s.png",
+    "runs/eclipse/revision-R6z9Hp/snapshot/t17_97s.png"
+  ],
+  "stage": "Review",
+  "defect": [],
+  "approval": "b4cce9d546b46baaac3cbc566c23a03a695a7207dc7d9528a8c7915afb627c0f",
+  "outputPath": "runs/eclipse/revision-R6z9Hp/output.mp4"
+}

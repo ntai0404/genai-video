@@ -1,0 +1,25 @@
+{
+  "revision": "e6340ca56c2cc0fcc03951a35ad5117515af137b507917aa7f02f698365724ba",
+  "mandatoryContentPassed": false,
+  "missingConcepts": [],
+  "evidence": [
+    {
+      "scene": 1,
+      "t": 2,
+      "finding": "Dấu huyền tách khỏi phần",
+      "pass": false
+    },
+    {
+      "scene": 2,
+      "t": 9,
+      "finding": "Lỗi dấu ở Toàn phần",
+      "pass": false
+    },
+    {
+      "scene": 3,
+      "t": 15,
+      "finding": "Dấu sắc rời khỏi xuất",
+      "pass": false
+    }
+  ]
+}
