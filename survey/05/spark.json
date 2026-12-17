@@ -1,0 +1,29 @@
+﻿{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 720,
+            "height": 1280,
+            "avg_frame_rate": "12/1",
+            "nb_frames": "120"
+        },
+        {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "avg_frame_rate": "0/0",
+            "nb_frames": "470"
+        }
+    ],
+    "format": {
+        "duration": "10.000000",
+        "size": "1256467"
+    }
+}

@@ -1,0 +1,78 @@
+{
+  "a": {
+    "film": 48,
+    "3d": 109,
+    "motion": 35,
+    "official": 7,
+    "game": 75,
+    "comparison": 64,
+    "mv": 30
+  },
+  "samples": [
+    {
+      "id": "akokoi1-491817",
+      "title": "A 60-second one-take short on the history of human art",
+      "sourceUrl": "https://x.com/akokoi1/status/2119986791474491817"
+    },
+    {
+      "id": "rileybrown-980985",
+      "title": "The history of writing",
+      "sourceUrl": "https://x.com/rileybrown/status/2119946022767980985"
+    },
+    {
+      "id": "0kncn-543073",
+      "title": "A 90-second 2D anime short",
+      "sourceUrl": "https://x.com/0kncn/status/2119901782482543073"
+    },
+    {
+      "id": "noisyb0y1-218472",
+      "title": "An 83-second anime film",
+      "sourceUrl": "https://x.com/noisyb0y1/status/2119900528197218472"
+    },
+    {
+      "id": "yinyangyoeshi-001317",
+      "title": "\"Discovery\", a short film in Three.js",
+      "sourceUrl": "https://x.com/YinYangYoeshi/status/2119897840965001317"
+    },
+    {
+      "id": "asagilf-851832",
+      "title": "An anime MV: song by Suno, footage by MiniMax H3, edit by Fable 5.2",
+      "sourceUrl": "https://x.com/asagilf/status/2119943989654851832"
+    },
+    {
+      "id": "wesroth-934330",
+      "title": "An anime music video with timed lyrics",
+      "sourceUrl": "https://x.com/WesRoth/status/2119911161386934330"
+    },
+    {
+      "id": "wquguru-378938",
+      "title": "Still life painted in 8,584 code strokes, with a Python-composed score",
+      "sourceUrl": "https://x.com/wquguru/status/2120177800288378938"
+    },
+    {
+      "id": "kloss-xyz-255276",
+      "title": "The history of computer graphics, animated in one shot",
+      "sourceUrl": "https://x.com/kloss_xyz/status/2120644881790255276"
+    },
+    {
+      "id": "studio-oneroom-069982",
+      "title": "Momotaro, an anime short directed by Fable 5.2",
+      "sourceUrl": "https://x.com/studio_oneroom/status/2120459329187069982"
+    },
+    {
+      "id": "zodchiii-478599",
+      "title": "An anime short with a boy sailing through 7 worlds, pure Three.js",
+      "sourceUrl": "https://x.com/zodchiii/status/2121231703767478599"
+    },
+    {
+      "id": "0xmovez-983906",
+      "title": "A cinematic dragon fight among stone pillars, 20 shots in pure Three.js",
+      "sourceUrl": "https://x.com/0xMovez/status/2121721290687983906"
+    },
+    {
+      "id": "noisyb0y1-123126",
+      "title": "A climber's anime-style journey up a snowy peak",
+      "sourceUrl": "https://x.com/noisyb0y1/status/2121580930389123126"
+    }
+  ]
+}

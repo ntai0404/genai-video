@@ -1,0 +1,15 @@
+<!doctype html><html data-width="1280" data-height="720" data-duration="8" data-fps="24"><head><meta charset="utf-8"><style>
+body{margin:0;background:#131a29;color:#fff8da}section{position:absolute;inset:0;overflow:hidden;background:linear-gradient(transparent 62%,#0b1226ee),url(station.png) center/cover}
+p{position:absolute;bottom:30px;width:100%;text-align:center;font:600 38px "Segoe UI";text-shadow:0 2px 8px #12111b}
+svg{position:absolute;top:210px;left:-150px;width:132px;filter:drop-shadow(2px 4px 3px #77331166)}
+</style></head><body>
+<section id="s1" class="scene" data-start="0" data-duration="8">
+<svg viewBox="0 0 132 70"><path fill="#fff9de" d="M0 0L132 18 20 38Z"/><path fill="#c37b5e" d="M20 38L132 18 36 68Z"/><path fill="#ffe6ac" d="M32 40L132 18 12 62Z"/></svg>
+<p id="a">Chuyến tàu cuối đã đi rồi.</p><p id="b">Nhưng thư của mẹ vẫn kịp về.</p>
+</section><script>
+gm.timeline('#s1').from('#a',{opacity:0,y:12,duration:.55},.1).to('#a',{opacity:0,duration:.35},3)
+.from('#b',{opacity:0,y:12,duration:.6},4.2).to('#b',{opacity:0,duration:.45},7.5)
+.to('svg',{x:530,y:-130,rotation:-12,duration:2.2,ease:'power1.inOut'},1)
+.to('svg',{x:980,y:33,rotation:16,duration:1.8,ease:'sine.inOut'},3.2)
+.to('svg',{x:1500,y:-190,rotation:-32,duration:2.2,ease:'power1.in'},5)
+</script></body></html>

@@ -1,0 +1,4 @@
+offline fallback peak 0.0
+line1.wav offset 0.25 delta_ms 0.0
+line2.wav offset 3.7 delta_ms 0.0
+BGM gap 3.0 to 3.4 s, RMS dBFS -38.464680005080325

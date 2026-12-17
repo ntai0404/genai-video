@@ -1,0 +1,20 @@
+[
+  {
+    "t": 0.05,
+    "sfx": "chime",
+    "gain": 0.3,
+    "pan": 0
+  },
+  {
+    "t": 3.7,
+    "sfx": "click",
+    "gain": 0.65,
+    "pan": 0
+  },
+  {
+    "t": 6.8,
+    "sfx": "radar_ping",
+    "gain": 0.35,
+    "pan": 0
+  }
+]

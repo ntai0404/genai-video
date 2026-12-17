@@ -1,0 +1,46 @@
+{
+  "grammar": "y5_kinetic_type",
+  "duration": 5,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "theme": "poster",
+  "cues": [
+    {
+      "at": 0.25,
+      "kind": "number",
+      "text": "FRAMES",
+      "data": {
+        "value": 120,
+        "suffix": " FRAMES"
+      }
+    },
+    {
+      "at": 1.8,
+      "kind": "point",
+      "text": "MOTION",
+      "sub": "24 frames per second",
+      "data": {
+        "label": "01",
+        "key": "24 FPS"
+      }
+    },
+    {
+      "at": 3.2,
+      "kind": "point",
+      "text": "STORY",
+      "sub": "Five seconds of motion",
+      "data": {
+        "label": "02",
+        "key": "5 SEC"
+      }
+    },
+    {
+      "at": 4.2,
+      "kind": "highlight",
+      "data": {
+        "word": "STORY"
+      }
+    }
+  ]
+}

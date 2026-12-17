@@ -1,0 +1,15 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "png",
+            "width": 1672,
+            "height": 941
+        }
+    ]
+}
