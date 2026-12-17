@@ -1,0 +1,50 @@
+[
+  {
+    "speaker": "David",
+    "line": "I fell out of the sky.",
+    "start": 3,
+    "end": 4.1831,
+    "duration": 1.1831,
+    "samples": 56789
+  },
+  {
+    "speaker": "Zira",
+    "line": "Then hold on to my tail.",
+    "start": 7.5,
+    "end": 8.9565,
+    "duration": 1.4565,
+    "samples": 69912
+  },
+  {
+    "speaker": "David",
+    "line": "But you can't fly.",
+    "start": 13,
+    "end": 13.9507,
+    "duration": 0.9507,
+    "samples": 45632
+  },
+  {
+    "speaker": "Zira",
+    "line": "I only need the wind.",
+    "start": 16,
+    "end": 17.1869,
+    "duration": 1.1869,
+    "samples": 56972
+  },
+  {
+    "speaker": "David",
+    "line": "I can see my sisters!",
+    "start": 25,
+    "end": 26.4075,
+    "duration": 1.4075,
+    "samples": 67562
+  },
+  {
+    "speaker": "Zira",
+    "line": "Go on. They're waiting.",
+    "start": 30.5,
+    "end": 32.6914,
+    "duration": 2.1914,
+    "samples": 105188
+  }
+]

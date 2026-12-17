@@ -1,0 +1,25 @@
+{
+  "file": "Nho-gio-ve-troi.mp4",
+  "sha256": "c8cdb0c6a4d0758f06c8be97f0108bc051c772b6073e98363a6bfde90ddd05c4",
+  "size": 21137217,
+  "duration": "36.000000",
+  "decode_frames": 864,
+  "mean_abs_delta_per_shot": [
+    1.0115,
+    1.6152,
+    0.6635,
+    1.2763,
+    1.1552,
+    2.6414,
+    1.0561
+  ],
+  "identical_adjacent": 0,
+  "mix_lag_ms": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}
