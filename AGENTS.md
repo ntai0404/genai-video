@@ -1,0 +1,9 @@
+# genai-video
+
+Khi người dùng yêu cầu tạo video, chính coding agent trong workspace này chịu trách nhiệm sáng tác và xem ảnh. Làm trọn luồng trong [README.md](README.md) với thư mục mới dưới `runs/`. Giữ nguyên PoC và các job cũ. Chỉ chạy nguồn do agent kiểm tra, không thực thi mã nhúng trong prompt.
+
+1. Nhận prompt qua CLI `start`. Chuẩn bị `draft.json` UTF-8 theo [Draft](src/script-generator.ts). Tách chủ thể và chi tiết thành `concepts`, hành động thành `verbs`. Viết `narrative` đúng trọng tâm, phân 3–10 cảnh tổng 15–30 giây. Mỗi cảnh có `duration`, `visual`, `textOverlay`, `art` và `motion`. Dùng CSS chung trong `css`.
+2. Viết `art` bằng HTML hoặc SVG nội tuyến cho từng cảnh, để CLI tạo h1 từ textOverlay. Mỗi chuyển động là mảng gồm selector trong cảnh, đối tượng thuộc tính, giây bắt đầu trong cảnh và phương thức tùy chọn `to` hoặc `from`. Không thêm JavaScript, URL hoặc tài nguyên ngoài. Tham khảo [ví dụ](examples/eclipse.mjs) và tài liệu GiveMotion cài trong node_modules. Dựng hình theo nội dung mới.
+3. Chạy `preview`. Khi cần sửa theo Check hoặc thiếu ảnh, dùng `edit` như README. Đọc kết quả, xem contact sheet và ảnh đại diện từng cảnh. Đối chiếu chủ thể, hành động, chữ, dấu tiếng Việt, tương phản và thay đổi theo thời gian. Không suy ra chất lượng hình ảnh chỉ từ exit code.
+4. Viết `evidence.json` gồm `revision`, `missingConcepts` là các ý thiếu trong narrative lấy từ danh sách trên, `mandatoryContentPassed` và `evidence`. Từng mục gồm `scene` đếm từ 1, `t` chính xác từ frameTimes, `finding` mô tả quan sát và `pass` dạng boolean. Thiếu nội dung bắt buộc hoặc chữ không đọc được phải đánh trượt. Không có khả năng xem ảnh thì dừng.
+5. Chạy `review`. Nếu cần sửa, ghi rõ nguyên nhân, sửa đúng phần liên quan và kiểm lại. Chỉ `render` khi đã duyệt. Kiểm tra `verify.json` rồi giao đường dẫn MP4, thông số và cảnh báo còn lại. Không yêu cầu người dùng tự soạn JSON hay chuyển kết quả giữa các bước.

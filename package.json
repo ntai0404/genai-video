@@ -1,0 +1,27 @@
+{
+  "name": "genai-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "video": "node dist/src/cli.js",
+    "test": "npm run build && node --test dist/test/properties.test.js dist/test/pipeline.test.js",
+    "test:render": "npm run build && node test/repeat.mjs"
+  },
+  "dependencies": {
+    "givemotion": "0.1.9",
+    "parse5": "^7.3.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/pngjs": "^6.0.5",
+    "fast-check": "^4.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3"
+  }
+}
