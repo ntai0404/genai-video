@@ -73,7 +73,7 @@ def preview():
     b=config_docs(x); p=b['profile']; start=time.monotonic()
     save('brief.json',b)
     rows=assets(x)
-    for a in rows:need('internal' in a['scope'] and a['license'] not in ('rights-unknown','UNKNOWN'),'rights')
+    for a in rows:permitted(a,'internal')
     save('asset-manifest.json',dict(**common(x),assets=rows))
     n=tick(p['seconds'],p['fps'])
     cuts=x.get('cuts',[0,n])

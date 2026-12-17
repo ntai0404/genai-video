@@ -1,0 +1,9 @@
+test_no_external (__main__.Rights.test_no_external) ... ok
+test_use (__main__.Rights.test_use) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK
+paid / forbidden transfer rejected before invocation. Calls 0
+CC0 5e094e3fb5d3739d5044178402d7223495c7b0b5b9636ac6899c9e6d118a07fb internal generated and system font restricted, unknown blocked

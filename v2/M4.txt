@@ -1,0 +1,51 @@
+('77913bcbc9bb2ae089a24da4159621358f89c724', 355, 'a33c1bcf436577c584b29ae06b4cfb94f9d340ed3b2968acba5fbb0a6490c487')
+('export', '05ae2885c20d74aac53f111c0f96b89867245166ebeed3650b33e49f4839faeb')
+(['ci', '--no-audit', '--no-fund', '--prefer-offline'], 0)
+added 11 packages in 3s
+(['test'], 0)
+> genai-video@0.1.0 test
+> npm run build && node --test dist/test/properties.test.js dist/test/pipeline.test.js
+> genai-video@0.1.0 build
+> tsc
+{ stdout: '{}', stderr: 'diagnostics', status: 1 }
+{ stdout: '{}', stderr: 'diagnostics', status: 1 }
+{ stdout: '{}', stderr: 'diagnostics', status: 1 }
+✔ runner keeps argument boundaries, separate streams, signals and limits (325.9649ms)
+✔ check rejects broken JSON, process errors and inconsistent reports (0.5081ms)
+✔ interleaved counters and last allowed edit (0.4169ms)
+✔ changed evidence or approval blocks the renderer (223.4452ms)
+✔ 50-character prompt → verified output with exact metadata (52.7015ms)
+✔ Check correction 5 succeeds, persistent sixth error halts (231.9571ms)
+✔ Snapshot retry is separate from correction, malformed reports stop (75.8806ms)
+✔ coverage reruns sampling only, then rejects stale QA after narrative change (175.2211ms)
+✔ Render error or bad verification never delivers, never retries (204.4107ms)
+✔ Feature: genai-video, Property 1, 2 — prompt and scene bounds (41.5632ms)
+✔ Feature: genai-video, Property 3, 4, 5 — normalization and continuity (9.0914ms)
+✔ Feature: genai-video, Property 6, 7, 8, 9, 10, 11 — DOM and inline assets (117.4535ms)
+✔ Feature: genai-video, Property 12 — Check failure budget (13.2588ms)
+✔ Feature: genai-video, Property 13 — half-open coverage (3.7181ms)
+✔ Feature: genai-video, Property 14 — review score and mandatory gate (3.098ms)
+✔ Feature: genai-video, Property 15 — independent persistent budgets (33.9853ms)
+✔ Feature: genai-video, Property 16 — dependency failures (6.9407ms)
+✔ Feature: genai-video, Property 17, 18, 19, 20 — ffprobe and strict endpoints (15.1151ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1554.4504
+(['run', 'test:render'], 0)
+> genai-video@0.1.0 test:render
+> npm run build && node test/repeat.mjs
+> genai-video@0.1.0 build
+> tsc
+Check warnings 5 frames 13
+<test>/baseline/runs/poc-repeat-Vfxyvb/A/output.mp4
+<test>/baseline/runs/poc-repeat-Vfxyvb/B/output.mp4
+PASS R8.5 [
+  { duration_s: 24, resolution: '1920×1080', fps: 30 },
+  { duration_s: 24, resolution: '1920×1080', fps: 30 }
+]
+PASS baseline and exported files unchanged

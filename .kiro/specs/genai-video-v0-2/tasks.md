@@ -104,7 +104,9 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
 ## M4 · Quyền và hồi quy V0.1
 
-- [ ] **T12 · Quyền tài sản và chặn phân phối**
+[Bằng chứng M4](../../../v2/M4.txt)
+
+- [x] **T12 · Quyền tài sản và chặn phân phối**
 
   _Phụ thuộc T08 · D2, D4 · R5.1, R5.2, R5.3, R2.2_
 
@@ -112,7 +114,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Manifest ghi nguồn, hash, ghi công và phạm vi. Chặn ngay trước sử dụng ngoài quyền, kể cả khi có xác nhận thiếu chứng cứ. Không mặc định quyền thương mại. Nhật ký cho thấy không gọi dịch vụ ngoài và có lựa chọn hợp lệ hoặc BLOCKED.
 
-- [ ] **T13 · V0.1 cô lập và regression đầy đủ**
+- [x] **T13 · V0.1 cô lập và regression đầy đủ**
 
   _Phụ thuộc T08 · D1, D8 · R3.4, R10.2, R10.3, R10.4_
 

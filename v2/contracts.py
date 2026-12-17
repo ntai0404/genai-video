@@ -29,6 +29,12 @@ def route(options,required):
             and o['evidenceLevel']=='VERIFIED'):
             return o['name']
     raise ValueError('BLOCKED')
+def permitted(asset,scope):
+    fields(asset,'source license scope credit session-generated')
+    need(isinstance(asset['scope'],list) and scope in asset['scope'],'rights scope')
+    need(str(asset['license']).strip().lower() not in ('','unknown','rights-unknown','none'),'rights unknown')
+    if asset['session-generated'] and scope!='internal':
+        need(asset.get('clearance'),'rights clearance')
 def validate(root,docs,scope='internal'):
     b,t,a,c=[docs[k] for k in names]
     for d in docs.values():
@@ -49,7 +55,7 @@ def validate(root,docs,scope='internal'):
     ids=unique(a['assets'])
     for r in a['assets']:
         fields(r,'source path sha256 license scope credit session-generated')
-        need(r['license'] not in ('UNKNOWN','rights-unknown') and scope in r['scope'],'rights')
+        permitted(r,scope)
         need(sha(local(root,r['path']))==r['sha256'],'hash')
     need(c['attempts'],'attempts')
     for r in c['attempts']:
@@ -94,4 +100,3 @@ def revision(history,limit,reason,affected):
 def inside(rect,window):
     x,y,u,v=rect;a,b,c,d=window
     need(a<=x<u<=c and b<=y<v<=d,'crop')
-
