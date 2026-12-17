@@ -1,0 +1,3 @@
+# Preserve recorded input hashes for the two measured timelines.
+01/timeline.json -text whitespace=cr-at-eol
+02/timeline.json -text whitespace=cr-at-eol
