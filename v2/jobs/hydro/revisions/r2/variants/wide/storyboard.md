@@ -1,0 +1,1 @@
+s1 · Cận giọt nước xanh rơi vào vòng sóng vàng. s2 · Guồng quay theo dòng nước, đường dây sáng từ trái sang phải sau dấu ngắt đầu câu. s3 · Cận bóng đèn nhận điện rồi phát sáng. Lớp montage vòng xung xuyên điểm cắt đầu tiên. Giữ trục giữa khi đổi tỷ lệ.

@@ -1,0 +1,185 @@
+{
+  "prompt": "Giải thích thủy điện trong ba nhịp, giọt nước, guồng quay, bóng đèn. Hai bản ngang và dọc có lời Việt, nhạc, hiệu ứng và phụ đề.",
+  "goal": "Bản cắt giải thích cơ chế",
+  "required": [
+    "giọt",
+    "bánh xe",
+    "đèn"
+  ],
+  "width": 486,
+  "height": 864,
+  "fps": "30",
+  "seconds": "8",
+  "job": "hydro",
+  "revision": "r2",
+  "variants": [
+    "wide",
+    "tall"
+  ],
+  "variant": "tall",
+  "visual": [
+    "scene.py",
+    "wheel.py",
+    "speech.wav",
+    "vi.srt",
+    "font.json"
+  ],
+  "engine": "Pillow",
+  "engines": {
+    "s2": "OpenCV"
+  },
+  "sources": {
+    "s2": "wheel.py"
+  },
+  "choice": "Pillow shape layers and native code for lamp and droplet. OpenCV rasterizer for wheel geometry. Still images cannot time the wheel to a measured take.",
+  "seed": 23,
+  "crf": 20,
+  "cuts": [
+    0,
+    60,
+    150,
+    240
+  ],
+  "inspect": [
+    42,
+    54,
+    66,
+    81,
+    92,
+    103,
+    114,
+    171,
+    183
+  ],
+  "layers": [
+    {
+      "id": "pulse",
+      "track": "overlay",
+      "assets": [
+        "scene.py"
+      ],
+      "cues": [],
+      "in": 45,
+      "out": 75
+    }
+  ],
+  "rights": {
+    "turn.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    "light.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    }
+  },
+  "cues": [
+    {
+      "id": "turn",
+      "speaker": "VO",
+      "at": 2.25,
+      "text": "Nước chảy, bánh xe quay.",
+      "start": 108000,
+      "end": 185373,
+      "rate": 48000,
+      "take": "turn.wav"
+    },
+    {
+      "id": "light",
+      "speaker": "VO",
+      "at": 5.35,
+      "text": "Đèn sáng rồi.",
+      "start": 256800,
+      "end": 293581,
+      "rate": 48000,
+      "take": "light.wav"
+    },
+    {
+      "id": "music",
+      "start": 0,
+      "end": 384000,
+      "rate": 48000
+    },
+    {
+      "id": "strike0",
+      "start": 59520,
+      "end": 78720,
+      "rate": 48000
+    },
+    {
+      "id": "strike1",
+      "start": 96000,
+      "end": 115200,
+      "rate": 48000
+    },
+    {
+      "id": "strike2",
+      "start": 247200,
+      "end": 266400,
+      "rate": 48000
+    }
+  ],
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 1,
+    "stems": [
+      "speech",
+      "bgm",
+      "sfx"
+    ],
+    "syncMs": 20,
+    "lufs": [
+      -30,
+      -12
+    ],
+    "truePeakMax": -1,
+    "language": "vi",
+    "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+    "takeReview": "VO nghe rõ Nước chảy, bánh xe quay và Đèn sáng rồi. Chèn 300 ms sau chảy, giữ câu hai."
+  },
+  "subtitles": "vi.srt + burned",
+  "additional": [
+    "lines.json",
+    "voice.json",
+    "score.py",
+    "mix.wav",
+    "sfx.wav",
+    "bgm.wav",
+    "turn.wav",
+    "light.wav"
+  ],
+  "attempts": [
+    {
+      "kind": "local Vietnamese TTS",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Piper 1.9.2 vais1000-medium",
+      "at": "2026-12-17T15:11:24.351443+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "no native speech interface observed, use pinned local voice and review takes",
+      "calls": 2,
+      "elapsed": 2.625,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "turn.wav",
+      "model": {
+        "vi_VN-vais1000-medium.onnx": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+        "vi_VN-vais1000-medium.onnx.json": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "jobId": "hydro",
+  "revision": "r2",
+  "variantId": "tall",
+  "schemaVersion": 1,
+  "prompt": "Giải thích thủy điện trong ba nhịp, giọt nước, guồng quay, bóng đèn. Hai bản ngang và dọc có lời Việt, nhạc, hiệu ứng và phụ đề.",
+  "goal": "Bản cắt giải thích cơ chế",
+  "audience": "người xem thử",
+  "language": "vi",
+  "channel": "screen",
+  "required": [
+    "giọt",
+    "bánh xe",
+    "đèn"
+  ],
+  "freedom": "bố cục, chất liệu và đường dựng",
+  "usage": "internal",
+  "budget": {
+    "edit": 3,
+    "external": 0,
+    "native": "available subscription only"
+  },
+  "defaults": "H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.",
+  "profile": {
+    "width": 486,
+    "height": 864,
+    "aspect": "9/16",
+    "fps": "30",
+    "seconds": "8",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 20,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO nghe rõ Nước chảy, bánh xe quay và Đèn sáng rồi. Chèn 300 ms sau chảy, giữ câu hai."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "acceptance": [
+    "giọt",
+    "bánh xe",
+    "đèn"
+  ]
+}

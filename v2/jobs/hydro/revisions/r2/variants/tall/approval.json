@@ -1,0 +1,9 @@
+{
+  "jobId": "hydro",
+  "variantId": "tall",
+  "revision": "r2",
+  "master": "32cce64535a2d70fb6ce913ed26c0d345e311a0d6fd40be4edba23615f4579a0",
+  "before": "932d45c9a814f4a784e6e2f8d18e0bc1d15c698f03876461cbba2f092a87e7a6",
+  "technical": "42c52d2a3d2749b0554d4dc87ab0386a7d254e17dd039d731c0f77e3857f425f",
+  "artistic": "7a2ee069564b552532b11c09858bd54dcb9cbdec68b089f5b3a2318cd5255ac1"
+}

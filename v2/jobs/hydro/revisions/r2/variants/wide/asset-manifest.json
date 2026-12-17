@@ -1,0 +1,177 @@
+{
+  "jobId": "hydro",
+  "revision": "r2",
+  "variantId": "wide",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "scene.py",
+      "path": "scene.py",
+      "sha256": "72d992759d705f537079b468e5174ec3af4916b166669d4528b359a01ab3caa3",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "wheel.py",
+      "path": "wheel.py",
+      "sha256": "84f9eee9cd6df94f0a3530b19db17adf9aba0df8d9c3a6e5a00d9e16d9773ccb",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "speech.wav",
+      "path": "speech.wav",
+      "sha256": "ab5763d7122d4701a55686dbca4ad0f9266f9117b7bbcf6925269d8e9a760100",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "vi.srt",
+      "path": "vi.srt",
+      "sha256": "593de7c1194b3b472e48a7bd3490c59110eb2c965b32d97c6b74a6ac5a6675e5",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "font.json",
+      "path": "font.json",
+      "sha256": "8f60651c3d33fbbecd7c680172f68480aea54d8585c34a6c4214fa70a0294569",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "lines.json",
+      "path": "lines.json",
+      "sha256": "08b47bfcb674ee68f502ede9e39b39a504c6d5e066e993e2d088430f89f91fd2",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "voice.json",
+      "path": "voice.json",
+      "sha256": "d116fd8795cd7329259a97a156c3cc8fcb319af73134f70c39e9ada6642daa81",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "score.py",
+      "path": "score.py",
+      "sha256": "e1ee26006ea65bc6e6a225513b7f060b6568ac0630d81efe4453a32dcfdd8ae5",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "mix.wav",
+      "path": "mix.wav",
+      "sha256": "70d665619a1376d9936d373922a7e33ce540cd7be2032ed67aa82e8bd535eda8",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "sfx.wav",
+      "path": "sfx.wav",
+      "sha256": "82a8e3552496d0aa73124ddc52d5afa41ddaca8bb02a381043652a73bc97d800",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "bgm.wav",
+      "path": "bgm.wav",
+      "sha256": "91af1e258c89c2e0025f51d8a780cd2a14fbf51a765007fd4e7f8a06e48c21ef",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "turn.wav",
+      "path": "turn.wav",
+      "sha256": "10759c7b193d94b3ba1a53c4891147be9c6161fdb8515ddb7e4c926b52fc8143",
+      "visual": false,
+      "session-generated": true,
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    {
+      "id": "light.wav",
+      "path": "light.wav",
+      "sha256": "5929fec7243d8b5ba0fb2fe0419ba0ecafe50d9b73ec9c14ec3fa2e887ee8326",
+      "visual": false,
+      "session-generated": true,
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    }
+  ]
+}

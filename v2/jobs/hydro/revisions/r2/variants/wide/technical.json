@@ -1,0 +1,98 @@
+{
+  "jobId": "hydro",
+  "variantId": "wide",
+  "revision": "r2",
+  "master": "58a93be4457844896ab8f9be704cc43f7c71fecfac76752cde3da80ba07344b6",
+  "before": "987a9690ae5b4fc81af4b44cd8a2b254295c816e73f27bedd321d2dcf502b1eb",
+  "evidenceLevel": "VERIFIED",
+  "verdict": "PASS",
+  "at": "2026-12-17T15:12:52.384041+00:00",
+  "role": "decode and measure",
+  "source": "master.mp4",
+  "expected": {
+    "width": 864,
+    "height": 486,
+    "aspect": "16/9",
+    "fps": "25",
+    "seconds": "7",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO nghe rõ Nước chảy, bánh xe quay và Đèn sáng rồi. Chèn 300 ms sau chảy, giữ câu hai."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "observed": {
+    "black": [],
+    "longestStill": 7,
+    "meanChange": 2.7265,
+    "captions": [
+      "turn",
+      "light"
+    ],
+    "LUFS": -22.59,
+    "dBTP": -4.5,
+    "audioSamples": 336896,
+    "lagSamples": 0,
+    "speechPeak": 0.7324,
+    "speechOffsetSamples": 0,
+    "bgmPeak": 0.0831,
+    "bgmOffsetSamples": -2,
+    "sfxPeak": 0.1396,
+    "sfxOffsetSamples": 0,
+    "seconds": "7.000000",
+    "pixels": [
+      864,
+      486
+    ],
+    "fps": "25/1",
+    "codec": "h264",
+    "bitrate_bps": "1005058",
+    "frames": 175,
+    "samples": [
+      0,
+      25,
+      35,
+      37,
+      45,
+      49,
+      50,
+      55,
+      61,
+      67,
+      77,
+      86,
+      87,
+      95,
+      124,
+      125,
+      142,
+      150,
+      152,
+      174
+    ],
+    "decode": "full"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "addedSamples": 14400,
+  "expected": [
+    "s2",
+    "turn.wav",
+    "speech.wav",
+    "mix.wav",
+    "vi.srt"
+  ],
+  "actual": [
+    "s2",
+    "turn.wav",
+    "speech.wav",
+    "mix.wav",
+    "vi.srt"
+  ],
+  "frameProbes": [
+    24,
+    78,
+    144
+  ],
+  "before": "hydro-before.json",
+  "after": "jobs/hydro/revisions/r2/variants/wide/timeline.json",
+  "authority": "single assembler; isolated OpenCV shot from subagent, SHA verified against wheel.py; Pillow for s1,s3 and transparent pulse.",
+  "cases": {
+    "hydro": {
+      "s1": "84fd7d24d8bb6c756a77648dd7763c0509c47374a99c59a391503240938c7545",
+      "s2": "400b68c0f6bb3d98f0c1d9bd0d473c23c4319a94cbc91ec977282262f4c1aa31",
+      "s3": "1cc91226fdfed2202a434fdf0bf341c666554b1bc811209edbef0f6f9b2730ed",
+      "turn.wav": "cda10863b0775b7a482f966f65d6b4cf6a71a15ca7171ecbd63a0e6e8f1c3ad7",
+      "speech.wav": "d50494ad380c873e3d449cd2a9d4e97f7ed8b65da14f141b4420b5e0f517895a",
+      "mix.wav": "2efe051b30f92b17ddac11699e4c113da16352dfc6ce2aa1a82769ade7dce1d5",
+      "vi.srt": "72e05e740030cec33064f2db9e2f8e858e99d3862e3bdd9a7da03babd029e002",
+      "light.wav": "5929fec7243d8b5ba0fb2fe0419ba0ecafe50d9b73ec9c14ec3fa2e887ee8326",
+      "sfx.wav": "82a8e3552496d0aa73124ddc52d5afa41ddaca8bb02a381043652a73bc97d800",
+      "bgm.wav": "91af1e258c89c2e0025f51d8a780cd2a14fbf51a765007fd4e7f8a06e48c21ef",
+      "wheel.py": "84f9eee9cd6df94f0a3530b19db17adf9aba0df8d9c3a6e5a00d9e16d9773ccb"
+    },
+    "wide": {
+      "s1": "84fd7d24d8bb6c756a77648dd7763c0509c47374a99c59a391503240938c7545",
+      "s2": "95c0c9faadc91dda7fb3711d3d0fca5576571237bb20dd03ff1e2fd15a309bc6",
+      "s3": "1cc91226fdfed2202a434fdf0bf341c666554b1bc811209edbef0f6f9b2730ed",
+      "turn.wav": "10759c7b193d94b3ba1a53c4891147be9c6161fdb8515ddb7e4c926b52fc8143",
+      "speech.wav": "ab5763d7122d4701a55686dbca4ad0f9266f9117b7bbcf6925269d8e9a760100",
+      "mix.wav": "70d665619a1376d9936d373922a7e33ce540cd7be2032ed67aa82e8bd535eda8",
+      "vi.srt": "593de7c1194b3b472e48a7bd3490c59110eb2c965b32d97c6b74a6ac5a6675e5",
+      "light.wav": "5929fec7243d8b5ba0fb2fe0419ba0ecafe50d9b73ec9c14ec3fa2e887ee8326",
+      "sfx.wav": "82a8e3552496d0aa73124ddc52d5afa41ddaca8bb02a381043652a73bc97d800",
+      "bgm.wav": "91af1e258c89c2e0025f51d8a780cd2a14fbf51a765007fd4e7f8a06e48c21ef",
+      "wheel.py": "84f9eee9cd6df94f0a3530b19db17adf9aba0df8d9c3a6e5a00d9e16d9773ccb"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "jobId": "hydro",
+  "variantId": "wide",
+  "revision": "r2",
+  "master": "58a93be4457844896ab8f9be704cc43f7c71fecfac76752cde3da80ba07344b6",
+  "before": "987a9690ae5b4fc81af4b44cd8a2b254295c816e73f27bedd321d2dcf502b1eb",
+  "technical": "ef2332c675202ed219753917e47fcfd5086fac72a8db32897d0dc11bd68af80d",
+  "artistic": "8c61a32fcde7c05c99080b036a2e32e603d8569aaf0f1ce80cbe39e5b73f7d76"
+}

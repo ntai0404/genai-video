@@ -1,0 +1,98 @@
+{
+  "jobId": "hydro",
+  "variantId": "tall",
+  "revision": "r2",
+  "master": "32cce64535a2d70fb6ce913ed26c0d345e311a0d6fd40be4edba23615f4579a0",
+  "before": "932d45c9a814f4a784e6e2f8d18e0bc1d15c698f03876461cbba2f092a87e7a6",
+  "evidenceLevel": "VERIFIED",
+  "verdict": "PASS",
+  "at": "2026-12-17T15:12:53.112584+00:00",
+  "role": "decode and measure",
+  "source": "master.mp4",
+  "expected": {
+    "width": 486,
+    "height": 864,
+    "aspect": "9/16",
+    "fps": "30",
+    "seconds": "8",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 20,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO nghe rõ Nước chảy, bánh xe quay và Đèn sáng rồi. Chèn 300 ms sau chảy, giữ câu hai."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "observed": {
+    "black": [],
+    "longestStill": 9,
+    "meanChange": 1.9799,
+    "captions": [
+      "turn",
+      "light"
+    ],
+    "LUFS": -23.12,
+    "dBTP": -4.5,
+    "audioSamples": 384000,
+    "lagSamples": 0,
+    "speechPeak": 0.7324,
+    "speechOffsetSamples": 0,
+    "bgmPeak": 0.0831,
+    "bgmOffsetSamples": -1,
+    "sfxPeak": 0.1396,
+    "sfxOffsetSamples": 0,
+    "seconds": "8.000000",
+    "pixels": [
+      486,
+      864
+    ],
+    "fps": "30/1",
+    "codec": "h264",
+    "bitrate_bps": "676575",
+    "frames": 240,
+    "samples": [
+      0,
+      30,
+      42,
+      45,
+      54,
+      59,
+      60,
+      66,
+      74,
+      81,
+      92,
+      103,
+      105,
+      114,
+      149,
+      150,
+      171,
+      183,
+      195,
+      239
+    ],
+    "decode": "full"
+  }
+}

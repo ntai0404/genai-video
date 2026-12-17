@@ -1,0 +1,142 @@
+{
+  "jobId": "hydro",
+  "revision": "r2",
+  "variantId": "tall",
+  "schemaVersion": 1,
+  "primary": "main",
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "wheel.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "turn.wav",
+        "light.wav"
+      ],
+      "cues": [
+        "music",
+        "strike0"
+      ],
+      "in": 0,
+      "out": 60
+    },
+    {
+      "id": "s2",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "wheel.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "turn.wav",
+        "light.wav"
+      ],
+      "cues": [
+        "turn",
+        "music",
+        "strike1"
+      ],
+      "in": 60,
+      "out": 150
+    },
+    {
+      "id": "s3",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "wheel.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "turn.wav",
+        "light.wav"
+      ],
+      "cues": [
+        "light",
+        "music",
+        "strike2"
+      ],
+      "in": 150,
+      "out": 240
+    },
+    {
+      "id": "pulse",
+      "track": "overlay",
+      "assets": [
+        "scene.py"
+      ],
+      "cues": [],
+      "in": 45,
+      "out": 75
+    }
+  ],
+  "cues": [
+    {
+      "id": "turn",
+      "speaker": "VO",
+      "at": 2.25,
+      "text": "Nước chảy, bánh xe quay.",
+      "start": 108000,
+      "end": 185373,
+      "rate": 48000,
+      "take": "turn.wav"
+    },
+    {
+      "id": "light",
+      "speaker": "VO",
+      "at": 5.35,
+      "text": "Đèn sáng rồi.",
+      "start": 256800,
+      "end": 293581,
+      "rate": 48000,
+      "take": "light.wav"
+    },
+    {
+      "id": "music",
+      "start": 0,
+      "end": 384000,
+      "rate": 48000
+    },
+    {
+      "id": "strike0",
+      "start": 59520,
+      "end": 78720,
+      "rate": 48000
+    },
+    {
+      "id": "strike1",
+      "start": 96000,
+      "end": 115200,
+      "rate": 48000
+    },
+    {
+      "id": "strike2",
+      "start": 247200,
+      "end": 266400,
+      "rate": 48000
+    }
+  ]
+}

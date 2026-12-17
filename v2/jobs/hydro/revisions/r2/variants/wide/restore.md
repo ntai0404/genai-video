@@ -1,0 +1,5 @@
+# Rebuild · internal review
+
+Verify first with Python 3.11 from this directory, using `python -B tools/studio.py verify`. Copy to an empty working directory without manifest.json and without previous approval reports. Never execute unreviewed source. Install the Python libraries recorded in capability-log.json (OpenCV via opencv-python), ffmpeg and ffprobe on PATH. Audio checks use scipy 1.15.3. The recorded takes, stems and mix are the pinned source of truth. No voice model is needed for replay.
+
+Run `python -B tools/studio.py preview`, view preview.jpg and listen to draft if applicable. Run `python -B tools/studio.py approve "timecodes and specific findings"`, then render and qa using the same command prefix. Inspect the new frames, play the new audio and repeat both approvals even if only the encoder changed. New reports are separate. See asset-manifest.json for rights. No permission for commercial redistribution implied. Software versions, fonts and local media must match. Cross-platform reproduction is untested.

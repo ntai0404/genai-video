@@ -100,6 +100,10 @@ def preview():
         (root/'tools').mkdir(exist_ok=True)
         if f=='skills':shutil.copytree(here/f,root/'tools'/f,dirs_exist_ok=True)
         else:shutil.copyfile(here/f,root/f if f=='restore.md' else root/'tools'/f)
+    for s in shots:
+        s['engine']=x.get('engines',{}).get(s['id'],x.get('engine','Pillow'))
+        s['source']=x.get('sources',{}).get(s['id'],'scene.py')
+        need(s['source'] in [a['path'] for a in rows],'shot source')
     save('shot.json',dict(shots=shots,source='scene.py',output='master.mp4',version=versions,engine=x.get('engine','Pillow'),command='python -B tools/studio.py render',seed=x.get('seed','deterministic'),profile=p,previewFrames=ids))
     save('preview.json',dict(frames=ids,revision=common(x)['revision'],hash=sha('preview.jpg'),status='PENDING',snapshot=snapshot()))
     print(ids)
@@ -233,17 +237,25 @@ def verify(directory):
     validate(directory,load(directory))
     return m
 def deliver(paths,dest):
-    match_tools()
+    global root
+    prior=root
+    need(dest.name not in ("..",".","") and dest.parent==here/"jobs","output path")
     previous=Path.cwd()
     need(not dest.exists(),'existing package')
     temp=dest.with_name(dest.name+'.pending')
     temp.mkdir(parents=True)
     try:
-        variants=set()
+        variants=set(); identity=None
         for path in paths:
             os.chdir(path)
-            need(root==path.resolve(),'use pack.py for multiple working directories')
+            root=Path.cwd()
+            match_tools()
             d=gate()
+            required=set(read('settings.json').get('variants',[d['variantId']]))
+            if identity is None:identity=(d['jobId'],d['revision'],required)
+            need(identity==(d['jobId'],d['revision'],required) and d['variantId'] not in variants,'variant conflict')
+            for key in ('revision','variantId'):
+                need(Path(d[key]).name==d[key] and d[key] not in ('.','..',''),'invalid id')
             variants.add(d['variantId'])
             target=temp/'revisions'/d['revision']/'variants'/d['variantId']
             target.mkdir(parents=True)
@@ -254,13 +266,15 @@ def deliver(paths,dest):
             verify(target)
         need(variants==set(read('settings.json').get('variants',[d['variantId']])),'missing variant')
         temp.rename(dest)
-    finally:os.chdir(previous)
+    finally:
+        os.chdir(previous);root=prior
+        if temp.exists():print('not published:',temp)
 if __name__=='__main__':
     action=sys.argv[1]
     if action=='approve':approve(sys.argv[2])
     elif action=='review':
         notes=read('observations.json')
         judge(notes['shots'],notes.get('audio',''))
-    elif action=='deliver':deliver([root],here/'jobs'/sys.argv[2])
+    elif action=='deliver':deliver([root]+[Path(p).resolve() for p in sys.argv[3:]],here/'jobs'/sys.argv[2])
     elif action=='verify':print(verify(root)['master'])
     else:{'preview':preview,'render':render,'qa':qa}[action]()

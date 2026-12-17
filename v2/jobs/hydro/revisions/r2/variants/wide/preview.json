@@ -1,0 +1,31 @@
+{
+  "frames": [
+    0,
+    25,
+    35,
+    37,
+    45,
+    49,
+    50,
+    55,
+    61,
+    67,
+    77,
+    86,
+    87,
+    95,
+    124,
+    125,
+    142,
+    150,
+    152,
+    174
+  ],
+  "revision": "r2",
+  "hash": "959084b20537dc00701cbcf8ed5c576c1fd99830684b6c7b20514eb6821a5366",
+  "status": "PASS",
+  "snapshot": "a437acce8f0374c1d0abe36cac45ca125f7b3f3c992a3e4dfdd192699b349584",
+  "role": "director",
+  "finding": "0–2 giọt vào sóng, 2–5 guồng quay, sau 5 đèn bật. Lời dẫn ngắt đúng giữa chảy và bánh xe quay, tiếng rõ.",
+  "at": "2026-12-17T15:12:43.333709+00:00"
+}

@@ -1,0 +1,162 @@
+{
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "wheel.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "turn.wav",
+        "light.wav"
+      ],
+      "cues": [
+        "music",
+        "strike0"
+      ],
+      "in": 0,
+      "out": 60,
+      "engine": "Pillow",
+      "source": "scene.py"
+    },
+    {
+      "id": "s2",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "wheel.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "turn.wav",
+        "light.wav"
+      ],
+      "cues": [
+        "turn",
+        "music",
+        "strike1"
+      ],
+      "in": 60,
+      "out": 150,
+      "engine": "OpenCV",
+      "source": "wheel.py"
+    },
+    {
+      "id": "s3",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "wheel.py",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "turn.wav",
+        "light.wav"
+      ],
+      "cues": [
+        "light",
+        "music",
+        "strike2"
+      ],
+      "in": 150,
+      "out": 240,
+      "engine": "Pillow",
+      "source": "scene.py"
+    },
+    {
+      "id": "pulse",
+      "track": "overlay",
+      "assets": [
+        "scene.py"
+      ],
+      "cues": [],
+      "in": 45,
+      "out": 75,
+      "engine": "Pillow",
+      "source": "scene.py"
+    }
+  ],
+  "source": "scene.py",
+  "output": "master.mp4",
+  "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+  "engine": "Pillow",
+  "command": "python -B tools/studio.py render",
+  "seed": 23,
+  "profile": {
+    "width": 486,
+    "height": 864,
+    "aspect": "9/16",
+    "fps": "30",
+    "seconds": "8",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 20,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "VO nghe rõ Nước chảy, bánh xe quay và Đèn sáng rồi. Chèn 300 ms sau chảy, giữ câu hai."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "previewFrames": [
+    0,
+    30,
+    42,
+    45,
+    54,
+    59,
+    60,
+    66,
+    74,
+    81,
+    92,
+    103,
+    105,
+    114,
+    149,
+    150,
+    171,
+    183,
+    195,
+    239
+  ]
+}
