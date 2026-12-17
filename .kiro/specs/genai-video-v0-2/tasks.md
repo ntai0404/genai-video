@@ -136,7 +136,9 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
 ## M6 · Nghiệm thu bằng prompt mới
 
-- [ ] **T15 · Chốt workflow và chuẩn bị E2E**
+[Bằng chứng M6](../../../v2/ACCEPTANCE.md)
+
+- [x] **T15 · Chốt workflow và chuẩn bị E2E**
 
   _Phụ thuộc T11, T13, T14 · D9 · R12.1, R12.2, R12.3_
 
@@ -144,7 +146,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Đối chiếu cả hai với nhau, survey, Integrated PoC và job thử bằng hash và xem xét ý tưởng, kịch bản, bố cục, timeline, tài sản chủ đạo và master. Loại cả mẫu chỉ thay tên. Chỉ dùng lại kỹ thuật và tiện ích chung. Nếu sửa workflow, đóng băng lại và chọn cặp mới.
 
-- [ ] **T16 · E2E prompt mới thứ nhất**
+- [x] **T16 · E2E prompt mới thứ nhất**
 
   _Phụ thuộc T15 · D4, D7, D8, D9 · R12.3, R12.4, R9.5, R10.1, R6.1, R6.2, R6.3, R4.3, R8.2_
 
@@ -152,7 +154,7 @@ Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vế
 
   **Nghiệm thu** — Gói D8 kèm bằng chứng tính mới, nhật ký từng bước, lượt gọi, nghe và xem thực tế. Duyệt cũ không mở được cổng giao. Bản sửa đạt VERIFIED + PASS cả hai lớp đúng revision và SHA-256.
 
-- [ ] **T17 · E2E prompt mới thứ hai và cổng cuối**
+- [x] **T17 · E2E prompt mới thứ hai và cổng cuối**
 
   _Phụ thuộc T16 · D4, D7, D8, D9 · R12.3, R12.4, R9.5, R10.1, R10.4, R11.4, R2.5, R6.4_
 

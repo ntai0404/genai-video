@@ -1,0 +1,9 @@
+{
+  "jobId": "moon",
+  "variantId": "main",
+  "revision": "r2",
+  "master": "f809c24236fd23de4f1de8e2ab597d02ab4a8a2891b60cdc1f5bbfb23c08d20a",
+  "before": "bc76c438649f5ec6a4df0f6fde50b6db2e2b3d2fc0162479f00b56926052272b",
+  "technical": "97639e898ba7371cbc38254631ac4dccb5cf1d4a110c2f2656d81a906917dd80",
+  "artistic": "1c33057d26b8a4eb58ef499879318e66cd1ea3055a88b3e99b1d5fe9cbb86c52"
+}

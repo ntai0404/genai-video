@@ -1,0 +1,65 @@
+{
+  "jobId": "gap",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "kind": "local encode/decode",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "ffmpeg version 8.0.1-full_build-www.gyan.dev",
+      "at": "2026-12-17T15:20:52.149415+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "offline, available, no external transfer",
+      "calls": 1,
+      "elapsed": 0.203,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "probe.mp4"
+    },
+    {
+      "kind": "Pillow ink silhouettes",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+      "at": "2026-12-17T15:20:52.512997+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "Native coding with articulated bones and analytic trajectories keeps wall contacts and three inks under direct control. A static plate cannot time the flip. No speech or image calls required.",
+      "calls": 1,
+      "elapsed": 0.562,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "preview.jpg"
+    },
+    {
+      "kind": "native authoring",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "UNKNOWN",
+      "at": "2026-12-17T15:20:52.512997+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "native planning and drawing source, count of internal model calls unavailable",
+      "calls": "UNKNOWN",
+      "elapsed": 0.562,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "scene.py"
+    }
+  ]
+}

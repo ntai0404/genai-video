@@ -1,0 +1,78 @@
+{
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py"
+      ],
+      "cues": [],
+      "in": 0,
+      "out": 450,
+      "engine": "Pillow ink silhouettes",
+      "source": "scene.py"
+    }
+  ],
+  "source": "scene.py",
+  "output": "master.mp4",
+  "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+  "engine": "Pillow ink silhouettes",
+  "command": "python -B tools/studio.py render",
+  "seed": 68,
+  "profile": {
+    "width": 720,
+    "height": 1280,
+    "aspect": "9/16",
+    "fps": "30",
+    "seconds": "15",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 14,
+      "minimumKbps": 10
+    },
+    "audio": false,
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "previewFrames": [
+    0,
+    4,
+    16,
+    28,
+    36,
+    43,
+    54,
+    72,
+    90,
+    108,
+    126,
+    144,
+    162,
+    180,
+    198,
+    216,
+    225,
+    234,
+    252,
+    270,
+    288,
+    306,
+    317,
+    324,
+    328,
+    334,
+    341,
+    348,
+    355,
+    362,
+    369,
+    376,
+    382,
+    390,
+    401,
+    426,
+    449
+  ]
+}

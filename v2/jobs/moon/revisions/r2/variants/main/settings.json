@@ -1,0 +1,280 @@
+{
+  "prompt": "Miếng vá trên trăng. Phim hoạt hình giấy cắt lớp, khung ngang 16:9, 18 giây. Trên mái nhà khu tập thể, vầng trăng vàng mắc vào ăng-ten, rách một góc. Giọng kể nữ ấm áp cất lên “Đêm ấy, trăng bị rách ngay trên mái nhà bà.” Bé gái reo “Để con vá!” rồi tung một miếng vải hoa lên trời. Miếng vá khâu liền vào trăng bằng đường chỉ đỏ, cong thành nụ cười. Nhạc đàn tranh tinh nghịch, tiếng giấy rách, kim khâu lách tách và tiếng bé cười. Hiển thị phụ đề tiếng Việt đồng bộ lời kể và lời thoại.",
+  "goal": "Một chuyện kể trước giờ ngủ bằng giấy cắt lớp",
+  "required": [
+    "ăng-ten làm rách trăng",
+    "bé vá bằng vải hoa",
+    "nụ cười chỉ đỏ",
+    "lời Việt và phụ đề",
+    "nhạc gảy, tiếng rách, kim, cười"
+  ],
+  "width": 1280,
+  "height": 720,
+  "fps": "24",
+  "seconds": "18",
+  "job": "moon",
+  "revision": "r2",
+  "audience": "gia đình",
+  "visual": [
+    "scene.py",
+    "sky.png",
+    "speech.wav",
+    "vi.srt",
+    "font.json"
+  ],
+  "choice": "Native image for textured apartment art, articulated paper props and local synthesis for timing. Still-only montage cannot locate the tear and follow the needle. No native video or speech interface observed.",
+  "cuts": [
+    0,
+    108,
+    180,
+    240,
+    336,
+    432
+  ],
+  "inspect": [
+    36,
+    60,
+    86,
+    133,
+    141,
+    146,
+    153,
+    173,
+    195,
+    209,
+    225,
+    254,
+    286,
+    322,
+    370,
+    400,
+    148,
+    150,
+    156,
+    160,
+    166
+  ],
+  "mouthPixel": [
+    509,
+    376
+  ],
+  "seed": 718,
+  "rights": {
+    "sky.png": {
+      "license": "session asset, internal evaluation only",
+      "source": "native imagegen, Hanoi paper apartment rooftops under empty indigo sky",
+      "scope": [
+        "internal"
+      ],
+      "credit": "generated for Miếng vá trên trăng"
+    },
+    "story.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    "child.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    "giggle.wav": {
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    }
+  },
+  "attempts": [
+    {
+      "kind": "local Vietnamese TTS",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Piper 1.9.2 vais1000-medium",
+      "at": "2026-12-17T15:15:22.287629+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "no native speech interface observed, use pinned local voice and review takes",
+      "calls": 3,
+      "elapsed": 2.688,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "story.wav",
+      "model": {
+        "vi_VN-vais1000-medium.onnx": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+        "vi_VN-vais1000-medium.onnx.json": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+      }
+    }
+  ],
+  "cues": [
+    {
+      "id": "story",
+      "speaker": "bà",
+      "at": 1.55,
+      "text": "Đêm ấy, trăng bị rách ngay trên mái nhà bà.",
+      "speed": 0.89,
+      "start": 74400,
+      "end": 188364,
+      "rate": 48000,
+      "take": "story.wav"
+    },
+    {
+      "id": "child",
+      "speaker": "bé",
+      "at": 6.1,
+      "text": "Để con vá!",
+      "speed": 1.21,
+      "mouth": true,
+      "start": 292800,
+      "end": 319514,
+      "rate": 48000,
+      "take": "child.wav"
+    },
+    {
+      "id": "music",
+      "start": 0,
+      "end": 864000,
+      "rate": 48000
+    },
+    {
+      "id": "rip",
+      "start": 116160,
+      "end": 137280,
+      "rate": 48000
+    },
+    {
+      "id": "toss",
+      "start": 347040,
+      "end": 368160,
+      "rate": 48000
+    },
+    {
+      "id": "stitch0",
+      "start": 492000,
+      "end": 499200,
+      "rate": 48000
+    },
+    {
+      "id": "stitch1",
+      "start": 504960,
+      "end": 512160,
+      "rate": 48000
+    },
+    {
+      "id": "stitch2",
+      "start": 517920,
+      "end": 525120,
+      "rate": 48000
+    },
+    {
+      "id": "stitch3",
+      "start": 530880,
+      "end": 538080,
+      "rate": 48000
+    },
+    {
+      "id": "stitch4",
+      "start": 543840,
+      "end": 551040,
+      "rate": 48000
+    },
+    {
+      "id": "stitch5",
+      "start": 556800,
+      "end": 564000,
+      "rate": 48000
+    },
+    {
+      "id": "stitch6",
+      "start": 569760,
+      "end": 576960,
+      "rate": 48000
+    },
+    {
+      "id": "stitch7",
+      "start": 582720,
+      "end": 589920,
+      "rate": 48000
+    },
+    {
+      "id": "stitch8",
+      "start": 595680,
+      "end": 602880,
+      "rate": 48000
+    },
+    {
+      "id": "stitch9",
+      "start": 608640,
+      "end": 615840,
+      "rate": 48000
+    },
+    {
+      "id": "stitch10",
+      "start": 621600,
+      "end": 628800,
+      "rate": 48000
+    },
+    {
+      "id": "stitch11",
+      "start": 634560,
+      "end": 641760,
+      "rate": 48000
+    },
+    {
+      "id": "laugh",
+      "start": 741600,
+      "end": 760030,
+      "rate": 48000
+    },
+    {
+      "id": "laughEcho",
+      "start": 765120,
+      "end": 785153,
+      "rate": 48000
+    }
+  ],
+  "audio": {
+    "codec": "aac",
+    "rate": 48000,
+    "channels": 1,
+    "stems": [
+      "speech",
+      "bgm",
+      "sfx"
+    ],
+    "syncMs": 20,
+    "lufs": [
+      -30,
+      -12
+    ],
+    "truePeakMax": -1,
+    "language": "vi",
+    "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+    "takeReview": "Đã nghe trọn bản thu. Nữ nhẹ và chậm, Để con vá nhanh, cao. Tiếng cười cách điệu Hi hi hi từ cùng giọng, không phải thu trẻ thật."
+  },
+  "subtitles": "vi.srt + burned",
+  "additional": [
+    "lines.json",
+    "voice.json",
+    "score.py",
+    "mix.wav",
+    "sfx.wav",
+    "bgm.wav",
+    "story.wav",
+    "child.wav",
+    "giggle.wav",
+    "plan.json"
+  ]
+}

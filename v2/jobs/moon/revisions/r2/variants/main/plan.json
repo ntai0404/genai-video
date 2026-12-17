@@ -1,0 +1,86 @@
+{
+  "prompt": "Miếng vá trên trăng. Phim hoạt hình giấy cắt lớp, khung ngang 16:9, 18 giây. Trên mái nhà khu tập thể, vầng trăng vàng mắc vào ăng-ten, rách một góc. Giọng kể nữ ấm áp cất lên “Đêm ấy, trăng bị rách ngay trên mái nhà bà.” Bé gái reo “Để con vá!” rồi tung một miếng vải hoa lên trời. Miếng vá khâu liền vào trăng bằng đường chỉ đỏ, cong thành nụ cười. Nhạc đàn tranh tinh nghịch, tiếng giấy rách, kim khâu lách tách và tiếng bé cười. Hiển thị phụ đề tiếng Việt đồng bộ lời kể và lời thoại.",
+  "goal": "Một chuyện kể trước giờ ngủ bằng giấy cắt lớp",
+  "required": [
+    "ăng-ten làm rách trăng",
+    "bé vá bằng vải hoa",
+    "nụ cười chỉ đỏ",
+    "lời Việt và phụ đề",
+    "nhạc gảy, tiếng rách, kim, cười"
+  ],
+  "width": 1280,
+  "height": 720,
+  "fps": "24",
+  "seconds": "18",
+  "job": "moon",
+  "revision": "r2",
+  "audience": "gia đình",
+  "visual": [
+    "scene.py",
+    "sky.png"
+  ],
+  "choice": "Native image for textured apartment art, articulated paper props and local synthesis for timing. Still-only montage cannot locate the tear and follow the needle. No native video or speech interface observed.",
+  "cuts": [
+    0,
+    108,
+    180,
+    240,
+    336,
+    432
+  ],
+  "inspect": [
+    36,
+    60,
+    86,
+    133,
+    141,
+    146,
+    153,
+    173,
+    195,
+    209,
+    225,
+    254,
+    286,
+    322,
+    370,
+    400,
+    148,
+    150,
+    156,
+    160,
+    166
+  ],
+  "mouthPixel": [
+    509,
+    376
+  ],
+  "seed": 718,
+  "rights": {
+    "sky.png": {
+      "license": "session asset, internal evaluation only",
+      "source": "native imagegen, Hanoi paper apartment rooftops under empty indigo sky",
+      "scope": [
+        "internal"
+      ],
+      "credit": "generated for Miếng vá trên trăng"
+    }
+  },
+  "attempts": [
+    {
+      "kind": "native image",
+      "version": "UNKNOWN",
+      "at": "2026-12-17T15:15Z",
+      "scope": "new background, internal",
+      "environment": "current agent workspace",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "calls": 1,
+      "reason": "tactile mixed-media detail",
+      "sample": "sky.png",
+      "elapsed": "UNKNOWN",
+      "resources": "UNKNOWN",
+      "quota": "UNKNOWN"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "jobId": "gap",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "scene.py",
+      "path": "scene.py",
+      "sha256": "ab73efb6bef1d04082430053999d463808d935fd24b03fd00f882b24ffb3b18e",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    }
+  ]
+}

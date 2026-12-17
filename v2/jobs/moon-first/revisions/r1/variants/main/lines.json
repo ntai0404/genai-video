@@ -1,0 +1,23 @@
+[
+  {
+    "id": "story",
+    "speaker": "bà",
+    "at": 1.55,
+    "text": "Đêm ấy, trăng bị rách ngay trên mái nhà bà.",
+    "speed": 0.89
+  },
+  {
+    "id": "child",
+    "speaker": "bé",
+    "at": 5.75,
+    "text": "Để con vá!",
+    "speed": 1.21
+  },
+  {
+    "id": "giggle",
+    "speaker": "bé",
+    "at": 15.45,
+    "text": "Hi hi hi!",
+    "speed": 1.27
+  }
+]

@@ -1,0 +1,1 @@
+s1 · Cú máy dọc duy nhất. Điểm chạm đổi trái phải mỗi 36 frame, đá rơi ngược chuyển động máy. Trục nhìn dâng qua hai vách mực đen. Từ frame 324 bật khỏi mép, co chân xoay đủ 360 độ rồi hạ, nhún gối. Khoảng trắng mở rộng khi máy lùi. Áo đỏ là điểm màu duy nhất.

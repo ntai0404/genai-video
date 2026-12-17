@@ -1,0 +1,20 @@
+{
+  "jobId": "gap",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "primary": "main",
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py"
+      ],
+      "cues": [],
+      "in": 0,
+      "out": 450
+    }
+  ],
+  "cues": []
+}

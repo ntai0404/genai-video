@@ -1,0 +1,285 @@
+{
+  "jobId": "moon",
+  "revision": "r2",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "primary": "main",
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "story",
+        "music",
+        "rip"
+      ],
+      "in": 0,
+      "out": 108
+    },
+    {
+      "id": "s2",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "child",
+        "music",
+        "toss"
+      ],
+      "in": 108,
+      "out": 180
+    },
+    {
+      "id": "s3",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "music",
+        "toss"
+      ],
+      "in": 180,
+      "out": 240
+    },
+    {
+      "id": "s4",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "music",
+        "stitch0",
+        "stitch1",
+        "stitch2",
+        "stitch3",
+        "stitch4",
+        "stitch5",
+        "stitch6",
+        "stitch7",
+        "stitch8",
+        "stitch9",
+        "stitch10",
+        "stitch11"
+      ],
+      "in": 240,
+      "out": 336
+    },
+    {
+      "id": "s5",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "music",
+        "laugh",
+        "laughEcho"
+      ],
+      "in": 336,
+      "out": 432
+    }
+  ],
+  "cues": [
+    {
+      "id": "story",
+      "speaker": "bà",
+      "at": 1.55,
+      "text": "Đêm ấy, trăng bị rách ngay trên mái nhà bà.",
+      "speed": 0.89,
+      "start": 74400,
+      "end": 188364,
+      "rate": 48000,
+      "take": "story.wav"
+    },
+    {
+      "id": "child",
+      "speaker": "bé",
+      "at": 6.1,
+      "text": "Để con vá!",
+      "speed": 1.21,
+      "mouth": true,
+      "start": 292800,
+      "end": 319514,
+      "rate": 48000,
+      "take": "child.wav"
+    },
+    {
+      "id": "music",
+      "start": 0,
+      "end": 864000,
+      "rate": 48000
+    },
+    {
+      "id": "rip",
+      "start": 116160,
+      "end": 137280,
+      "rate": 48000
+    },
+    {
+      "id": "toss",
+      "start": 347040,
+      "end": 368160,
+      "rate": 48000
+    },
+    {
+      "id": "stitch0",
+      "start": 492000,
+      "end": 499200,
+      "rate": 48000
+    },
+    {
+      "id": "stitch1",
+      "start": 504960,
+      "end": 512160,
+      "rate": 48000
+    },
+    {
+      "id": "stitch2",
+      "start": 517920,
+      "end": 525120,
+      "rate": 48000
+    },
+    {
+      "id": "stitch3",
+      "start": 530880,
+      "end": 538080,
+      "rate": 48000
+    },
+    {
+      "id": "stitch4",
+      "start": 543840,
+      "end": 551040,
+      "rate": 48000
+    },
+    {
+      "id": "stitch5",
+      "start": 556800,
+      "end": 564000,
+      "rate": 48000
+    },
+    {
+      "id": "stitch6",
+      "start": 569760,
+      "end": 576960,
+      "rate": 48000
+    },
+    {
+      "id": "stitch7",
+      "start": 582720,
+      "end": 589920,
+      "rate": 48000
+    },
+    {
+      "id": "stitch8",
+      "start": 595680,
+      "end": 602880,
+      "rate": 48000
+    },
+    {
+      "id": "stitch9",
+      "start": 608640,
+      "end": 615840,
+      "rate": 48000
+    },
+    {
+      "id": "stitch10",
+      "start": 621600,
+      "end": 628800,
+      "rate": 48000
+    },
+    {
+      "id": "stitch11",
+      "start": 634560,
+      "end": 641760,
+      "rate": 48000
+    },
+    {
+      "id": "laugh",
+      "start": 741600,
+      "end": 760030,
+      "rate": 48000
+    },
+    {
+      "id": "laughEcho",
+      "start": 765120,
+      "end": 785153,
+      "rate": 48000
+    }
+  ]
+}

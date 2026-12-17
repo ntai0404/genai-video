@@ -1,0 +1,20 @@
+[
+  {
+    "reason": "Reduce gap between response and throw, 5.75 → 6.10 s",
+    "affected": [
+      "child",
+      "mouth",
+      "speech",
+      "vi.srt",
+      "mix",
+      "master",
+      "QA"
+    ],
+    "cost": 1,
+    "decision": "NEEDS_EDIT",
+    "previous": "92c1ca346050f47206b8927c95ab1decd9ad581eafe849c5952e432cba900323",
+    "current": "f809c24236fd23de4f1de8e2ab597d02ab4a8a2891b60cdc1f5bbfb23c08d20a",
+    "r1_approval": "BLOCKED review identity",
+    "result": "r2 VERIFIED PASS"
+  }
+]

@@ -1,0 +1,203 @@
+{
+  "jobId": "moon",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "scene.py",
+      "path": "scene.py",
+      "sha256": "e828de8d6c5dd4e443c1168f0f0a1c6e08a5dd1263241c19e40545a605bb9344",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "sky.png",
+      "path": "sky.png",
+      "sha256": "4eb06e4dfe7c91b5c24815c10266567c7d81ddbbf8a520eb2dbc37864e91190e",
+      "visual": true,
+      "session-generated": true,
+      "license": "session asset, internal evaluation only",
+      "source": "native imagegen, Hanoi paper apartment rooftops under empty indigo sky",
+      "scope": [
+        "internal"
+      ],
+      "credit": "generated for Miếng vá trên trăng"
+    },
+    {
+      "id": "speech.wav",
+      "path": "speech.wav",
+      "sha256": "1550faa8c6ff93c54098c7bea52df096aa50d729bcdd4246db6f4721448bcec1",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "vi.srt",
+      "path": "vi.srt",
+      "sha256": "7916045d9db35f45a402bc279fd4f372f4410a2f1c3f1a702c781db9286929ac",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "font.json",
+      "path": "font.json",
+      "sha256": "8f60651c3d33fbbecd7c680172f68480aea54d8585c34a6c4214fa70a0294569",
+      "visual": true,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "lines.json",
+      "path": "lines.json",
+      "sha256": "935245c38d8054659a081471f41db8d996ad9cc484e825bed1ffafb360835b44",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "voice.json",
+      "path": "voice.json",
+      "sha256": "c68332cb1fb1f360e0d119be4e653ad26c7c2e6ee4ab9e01ae7514752f74d3aa",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "score.py",
+      "path": "score.py",
+      "sha256": "88f177ea4c50305048df0b54712d5dd7fbdf082f8ba7a307128a8d9482471aa4",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "mix.wav",
+      "path": "mix.wav",
+      "sha256": "5ae594928041f6c0855ca4c131138514757dff3fca7026f27183a2dc47a42f2c",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "sfx.wav",
+      "path": "sfx.wav",
+      "sha256": "6025d3b97648740c42f48089af662f7416b2a15fbd518c381df46a8e2007d9c6",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "bgm.wav",
+      "path": "bgm.wav",
+      "sha256": "d0efa2c3949edc972ff1ae925e29c016590d3295d67fa7132640fe5c192d3475",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    },
+    {
+      "id": "story.wav",
+      "path": "story.wav",
+      "sha256": "f57589ec436abe970f39e8f2ee2cd6b2c58a94bdb940ca08acc962fbd7f5f7b6",
+      "visual": false,
+      "session-generated": true,
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    {
+      "id": "child.wav",
+      "path": "child.wav",
+      "sha256": "0f8543260594eaaecbba8ec23a374a05d4d59f0fe1f1d3b5ba5d1a0393ae8d9f",
+      "visual": false,
+      "session-generated": true,
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    {
+      "id": "giggle.wav",
+      "path": "giggle.wav",
+      "sha256": "8574f9aa224db5d1b5e835d535365c992b54c2890feb7208a499c504c3c82518",
+      "visual": false,
+      "session-generated": true,
+      "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "credit": "VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.",
+      "scope": [
+        "internal"
+      ],
+      "license": "internal test only, no commercial clearance"
+    },
+    {
+      "id": "plan.json",
+      "path": "plan.json",
+      "sha256": "94ba490362ee124ac675276bc2f4887ea12a02f082c837773a4c076398f9fb1d",
+      "visual": false,
+      "session-generated": true,
+      "license": "original project work",
+      "source": "authored for this production",
+      "credit": "genai-video",
+      "scope": [
+        "internal"
+      ]
+    }
+  ]
+}

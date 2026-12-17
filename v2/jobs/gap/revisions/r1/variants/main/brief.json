@@ -1,0 +1,52 @@
+{
+  "jobId": "gap",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "prompt": "Khe hẹp. Hoạt hình 2D tối giản, khung dọc 9:16, 15 giây, một cú máy liên tục. Một vận động viên áo đỏ bật nhảy qua lại giữa hai vách đá đen đang từ từ khép lại. Máy quay bám theo từng cú đạp chân hướng lên cao, những mảnh đá nhỏ rơi ngược xuống đáy khung hình. Ngay trước khi hai vách chạm nhau, nhân vật tung người vượt khỏi khe, lộn một vòng rồi tiếp đất giữa khoảng trắng mênh mông. Chỉ dùng ba màu đen, trắng và đỏ. Hoàn toàn im lặng, không chữ.",
+  "goal": "Đẩy nhịp căng tới cú lộn rồi nhả vào khoảng trắng",
+  "audience": "người xem thử",
+  "language": "vi",
+  "channel": "vertical",
+  "required": [
+    "vận động viên đỏ",
+    "hai vách khép",
+    "đá văng",
+    "lộn một vòng",
+    "tiếp đất trong khoảng trắng",
+    "im lặng không chữ"
+  ],
+  "freedom": "bố cục, chất liệu và đường dựng",
+  "usage": "internal",
+  "budget": {
+    "edit": 3,
+    "external": 0,
+    "native": "available subscription only"
+  },
+  "defaults": "H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.",
+  "profile": {
+    "width": 720,
+    "height": 1280,
+    "aspect": "9/16",
+    "fps": "30",
+    "seconds": "15",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 14,
+      "minimumKbps": 10
+    },
+    "audio": false,
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "acceptance": [
+    "vận động viên đỏ",
+    "hai vách khép",
+    "đá văng",
+    "lộn một vòng",
+    "tiếp đất trong khoảng trắng",
+    "im lặng không chữ"
+  ]
+}

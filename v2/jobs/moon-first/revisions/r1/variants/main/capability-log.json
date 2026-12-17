@@ -1,0 +1,88 @@
+{
+  "jobId": "moon",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "attempts": [
+    {
+      "kind": "local encode/decode",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "ffmpeg version 8.0.1-full_build-www.gyan.dev",
+      "at": "2026-12-17T15:17:40.256239+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "offline, available, no external transfer",
+      "calls": 1,
+      "elapsed": 0.234,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "probe.mp4"
+    },
+    {
+      "kind": "Pillow",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+      "at": "2026-12-17T15:17:42.349954+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "Native image for textured apartment art, articulated paper props and local synthesis for timing. Still-only montage cannot locate the tear and follow the needle. No native video or speech interface observed.",
+      "calls": 1,
+      "elapsed": 2.328,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "preview.jpg"
+    },
+    {
+      "kind": "native authoring",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "UNKNOWN",
+      "at": "2026-12-17T15:17:42.349954+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "native planning and drawing source, count of internal model calls unavailable",
+      "calls": "UNKNOWN",
+      "elapsed": 2.328,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "scene.py"
+    },
+    {
+      "kind": "local Vietnamese TTS",
+      "environment": "Windows-10-10.0.26300-SP0",
+      "version": "Piper 1.9.2 vais1000-medium",
+      "at": "2026-12-17T15:15:22.287629+00:00",
+      "scope": "internal test, this profile",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "no native speech interface observed, use pinned local voice and review takes",
+      "calls": 3,
+      "elapsed": 2.688,
+      "resources": {
+        "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+        "threads": 8,
+        "ram": "UNKNOWN"
+      },
+      "quota": "UNKNOWN",
+      "sample": "story.wav",
+      "model": {
+        "vi_VN-vais1000-medium.onnx": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+        "vi_VN-vais1000-medium.onnx.json": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a"
+      }
+    }
+  ]
+}

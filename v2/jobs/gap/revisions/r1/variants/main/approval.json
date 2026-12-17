@@ -1,0 +1,9 @@
+{
+  "jobId": "gap",
+  "variantId": "main",
+  "revision": "r1",
+  "master": "2de2c5908bfa639d6e9d964d3946fb75bb783119207c66b5eec8e79b1b8c8c5a",
+  "before": "bac806f511e594ff0d2276ed29aaf5a02e149777cbf0748361ef84e4830361a0",
+  "technical": "8c940d2c7e2cf66fb9f20751726b910e41429d3acb161edf4b8129547bcd4fec",
+  "artistic": "94136e459ba885c95f39808d8f88de7a15f26e28774c47b0591e99ab1993de3a"
+}

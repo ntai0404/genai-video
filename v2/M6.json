@@ -1,0 +1,52 @@
+{
+  "checkedAgainst": "47c8638b7e2cb2d5a5bfd21f20b0bae481410f88",
+  "priorFiles": 587,
+  "results": {
+    "A": {
+      "primary": {
+        "scene.py": "e828de8d6c5dd4e443c1168f0f0a1c6e08a5dd1263241c19e40545a605bb9344",
+        "storyboard.md": "235027ee92800f9b5b7c73ec7a7fa04622f877e66d23cfd5b28c0193244ca518",
+        "master.mp4": "f809c24236fd23de4f1de8e2ab597d02ab4a8a2891b60cdc1f5bbfb23c08d20a",
+        "timeline.json": "9d61143f481e89bdeee7a151b2c431fe5e0c779c22df2b412b49f878c85a95d1",
+        "sky.png": "4eb06e4dfe7c91b5c24815c10266567c7d81ddbbf8a520eb2dbc37864e91190e",
+        "child.wav": "0f8543260594eaaecbba8ec23a374a05d4d59f0fe1f1d3b5ba5d1a0393ae8d9f",
+        "story.wav": "f57589ec436abe970f39e8f2ee2cd6b2c58a94bdb940ca08acc962fbd7f5f7b6",
+        "score.py": "88f177ea4c50305048df0b54712d5dd7fbdf082f8ba7a307128a8d9482471aa4",
+        "mix.wav": "8cbbd90c30fa72d588ec02bff58854b505daafe5be8e3ed4417c9453b1c102fc",
+        "vi.srt": "8cfc298cfbde9819e8ed284dbaab89fc4ab80d8b056cb7badf41821bd8ad21a7"
+      },
+      "approval": {
+        "jobId": "moon",
+        "variantId": "main",
+        "revision": "r2",
+        "master": "f809c24236fd23de4f1de8e2ab597d02ab4a8a2891b60cdc1f5bbfb23c08d20a",
+        "before": "bc76c438649f5ec6a4df0f6fde50b6db2e2b3d2fc0162479f00b56926052272b",
+        "technical": "97639e898ba7371cbc38254631ac4dccb5cf1d4a110c2f2656d81a906917dd80",
+        "artistic": "1c33057d26b8a4eb58ef499879318e66cd1ea3055a88b3e99b1d5fe9cbb86c52"
+      },
+      "technical": "PASS",
+      "artistic": "PASS",
+      "files": 43
+    },
+    "B": {
+      "primary": {
+        "scene.py": "ab73efb6bef1d04082430053999d463808d935fd24b03fd00f882b24ffb3b18e",
+        "storyboard.md": "20f8eeb27cafc2bfefb0706210a0f71109877fe9b7b61cf3bbe6df172328cdf5",
+        "master.mp4": "2de2c5908bfa639d6e9d964d3946fb75bb783119207c66b5eec8e79b1b8c8c5a",
+        "timeline.json": "5a16ee7d1fa3d54319df7f6507ab95255e45732e8b1cf059c00412ede0e99211"
+      },
+      "approval": {
+        "jobId": "gap",
+        "variantId": "main",
+        "revision": "r1",
+        "master": "2de2c5908bfa639d6e9d964d3946fb75bb783119207c66b5eec8e79b1b8c8c5a",
+        "before": "bac806f511e594ff0d2276ed29aaf5a02e149777cbf0748361ef84e4830361a0",
+        "technical": "8c940d2c7e2cf66fb9f20751726b910e41429d3acb161edf4b8129547bcd4fec",
+        "artistic": "94136e459ba885c95f39808d8f88de7a15f26e28774c47b0591e99ab1993de3a"
+      },
+      "technical": "PASS",
+      "artistic": "PASS",
+      "files": 29
+    }
+  }
+}

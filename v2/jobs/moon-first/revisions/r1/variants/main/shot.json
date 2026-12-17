@@ -1,0 +1,237 @@
+{
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "story",
+        "music",
+        "rip"
+      ],
+      "in": 0,
+      "out": 108,
+      "engine": "Pillow",
+      "source": "scene.py"
+    },
+    {
+      "id": "s2",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "child",
+        "music",
+        "toss"
+      ],
+      "in": 108,
+      "out": 180,
+      "engine": "Pillow",
+      "source": "scene.py"
+    },
+    {
+      "id": "s3",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "music",
+        "toss"
+      ],
+      "in": 180,
+      "out": 240,
+      "engine": "Pillow",
+      "source": "scene.py"
+    },
+    {
+      "id": "s4",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "music",
+        "stitch0",
+        "stitch1",
+        "stitch2",
+        "stitch3",
+        "stitch4",
+        "stitch5",
+        "stitch6",
+        "stitch7",
+        "stitch8",
+        "stitch9",
+        "stitch10",
+        "stitch11"
+      ],
+      "in": 240,
+      "out": 336,
+      "engine": "Pillow",
+      "source": "scene.py"
+    },
+    {
+      "id": "s5",
+      "track": "main",
+      "assets": [
+        "scene.py",
+        "sky.png",
+        "speech.wav",
+        "vi.srt",
+        "font.json",
+        "lines.json",
+        "voice.json",
+        "score.py",
+        "mix.wav",
+        "sfx.wav",
+        "bgm.wav",
+        "story.wav",
+        "child.wav",
+        "giggle.wav",
+        "plan.json"
+      ],
+      "cues": [
+        "music",
+        "laugh",
+        "laughEcho"
+      ],
+      "in": 336,
+      "out": 432,
+      "engine": "Pillow",
+      "source": "scene.py"
+    }
+  ],
+  "source": "scene.py",
+  "output": "master.mp4",
+  "version": "Python 3.11.9, Pillow 12.2.0, numpy 1.26.4, OpenCV 4.6.0",
+  "engine": "Pillow",
+  "command": "python -B tools/studio.py render",
+  "seed": 718,
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "aspect": "16/9",
+    "fps": "24",
+    "seconds": "18",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "Đã nghe trọn bản thu. Nữ nhẹ và chậm, Để con vá nhanh, cao. Tiếng cười cách điệu Hi hi hi từ cùng giọng, không phải thu trẻ thật."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "previewFrames": [
+    0,
+    36,
+    54,
+    60,
+    86,
+    107,
+    108,
+    133,
+    141,
+    144,
+    146,
+    153,
+    173,
+    179,
+    180,
+    195,
+    209,
+    210,
+    225,
+    239,
+    240,
+    254,
+    286,
+    288,
+    322,
+    335,
+    336,
+    370,
+    384,
+    400,
+    431
+  ]
+}

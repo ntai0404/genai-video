@@ -1,0 +1,68 @@
+{
+  "jobId": "moon",
+  "revision": "r2",
+  "variantId": "main",
+  "schemaVersion": 1,
+  "prompt": "Miếng vá trên trăng. Phim hoạt hình giấy cắt lớp, khung ngang 16:9, 18 giây. Trên mái nhà khu tập thể, vầng trăng vàng mắc vào ăng-ten, rách một góc. Giọng kể nữ ấm áp cất lên “Đêm ấy, trăng bị rách ngay trên mái nhà bà.” Bé gái reo “Để con vá!” rồi tung một miếng vải hoa lên trời. Miếng vá khâu liền vào trăng bằng đường chỉ đỏ, cong thành nụ cười. Nhạc đàn tranh tinh nghịch, tiếng giấy rách, kim khâu lách tách và tiếng bé cười. Hiển thị phụ đề tiếng Việt đồng bộ lời kể và lời thoại.",
+  "goal": "Một chuyện kể trước giờ ngủ bằng giấy cắt lớp",
+  "audience": "gia đình",
+  "language": "vi",
+  "channel": "screen",
+  "required": [
+    "ăng-ten làm rách trăng",
+    "bé vá bằng vải hoa",
+    "nụ cười chỉ đỏ",
+    "lời Việt và phụ đề",
+    "nhạc gảy, tiếng rách, kim, cười"
+  ],
+  "freedom": "bố cục, chất liệu và đường dựng",
+  "usage": "internal",
+  "budget": {
+    "edit": 3,
+    "external": 0,
+    "native": "available subscription only"
+  },
+  "defaults": "H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.",
+  "profile": {
+    "width": 1280,
+    "height": 720,
+    "aspect": "16/9",
+    "fps": "24",
+    "seconds": "18",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 1,
+      "stems": [
+        "speech",
+        "bgm",
+        "sfx"
+      ],
+      "syncMs": 20,
+      "lufs": [
+        -30,
+        -12
+      ],
+      "truePeakMax": -1,
+      "language": "vi",
+      "mix": "voice .79, music .37 under voice with 200 ms ramps, FX 1",
+      "takeReview": "Đã nghe trọn bản thu. Nữ nhẹ và chậm, Để con vá nhanh, cao. Tiếng cười cách điệu Hi hi hi từ cùng giọng, không phải thu trẻ thật."
+    },
+    "subtitles": "vi.srt + burned",
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "acceptance": [
+    "ăng-ten làm rách trăng",
+    "bé vá bằng vải hoa",
+    "nụ cười chỉ đỏ",
+    "lời Việt và phụ đề",
+    "nhạc gảy, tiếng rách, kim, cười"
+  ]
+}
