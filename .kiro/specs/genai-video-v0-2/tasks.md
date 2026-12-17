@@ -1,10 +1,12 @@
 # Tasks · genai-video V0.2
 
-**NOT_TESTED** · Kế hoạch sau SPEC. Mọi nhiệm vụ còn mở. Mỗi dòng truy vết đến [tiêu chí](requirements.md) và [thiết kế](design.md). Chỉ đánh dấu hoàn thành khi lưu đủ bằng chứng của đúng phiên bản. Các thông số thử chỉ áp dụng cho ca tương ứng.
+Theo dõi triển khai. Ô trống là chưa nghiệm thu. Mỗi dòng truy vết đến [tiêu chí](requirements.md) và [thiết kế](design.md). Chỉ đánh dấu hoàn thành khi lưu đủ bằng chứng của đúng phiên bản. Các thông số thử chỉ áp dụng cho ca tương ứng.
 
 ## M1 · Hợp đồng và skill
 
-- [ ] **T01 · Định nghĩa hợp đồng tệp di động**
+[Bằng chứng M1](../../../v2/M1.txt)
+
+- [x] **T01 · Định nghĩa hợp đồng tệp di động**
 
   _Phụ thuộc — · D2 · R1.1, R1.2, R2.5, R3.1, R4.1, R4.5, R5.1, R5.2, R5.3, R8.1_
 
@@ -12,7 +14,7 @@
 
   **Nghiệm thu** — Lưu ví dụ UTF-8 hợp lệ và bộ lỗi thiếu trường, phiên bản lạ, dữ liệu mâu thuẫn, đường dẫn thoát job kể cả qua liên kết. Từng lỗi bị từ chối đúng trường.
 
-- [ ] **T02 · Tính toán thời gian không tích lũy sai số**
+- [x] **T02 · Tính toán thời gian không tích lũy sai số**
 
   _Phụ thuộc T01 · D5 · R4.1, R4.2, R4.3_
 
@@ -20,7 +22,7 @@
 
   **Nghiệm thu** — Bảng 100 đoạn × 0,1 s ở 24000/1001 fps kết thúc ở frame 240. Cộng độ dài đã làm tròn riêng chỉ cho 200. Tăng cue 300 ms ở 48 kHz thêm 14.400 sample. Từ chối biên âm, đoạn rỗng, ID trùng, hụt và chồng ngoài khai báo.
 
-- [ ] **T03 · Tập Skill nền tảng**
+- [x] **T03 · Tập Skill nền tảng**
 
   _Phụ thuộc T01 · D1, D3 · R1.2, R1.3, R1.4, R1.5, R2.1, R2.2, R2.3, R2.4, R7.1, R7.2, R7.3, R7.4, R7.5_
 

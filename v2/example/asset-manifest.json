@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "jobId": "disk",
+  "variantId": "wide",
+  "revision": "r1",
+  "assets": [
+    {
+      "id": "disk",
+      "source": "authored SVG",
+      "path": "disk.svg",
+      "sha256": "34b2e70c3442ac757649097f395f33354c85e3d8c412b6a372e579bbf5080673",
+      "license": "original",
+      "scope": [
+        "internal"
+      ],
+      "credit": "project",
+      "session-generated": true
+    }
+  ]
+}

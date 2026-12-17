@@ -1,0 +1,15 @@
+# Workspace V0.2
+
+Đọc [SPEC](../.kiro/specs/genai-video-v0-2/design.md). V0.1 chỉ chạy theo README gốc. Với V0.2 dùng từng skill trong skills/ theo số, trước hết lấy prompt và hạn mức. Viết bản nháp trong runs/v2, tách job/revision/variant. Chỉ nhập nội dung tin cậy. Mở tệp ngoài phiên gốc, không cần máy chủ hoặc bộ điều phối. Một chủ dựng kiểm và ghép các shot. Khi chia việc, giao bản brief chỉ đọc và thư mục shot riêng.
+
+## Hợp đồng 1
+
+Bốn ví dụ UTF-8 trong [example](example/) cũng là mẫu trường bắt buộc. jobId, variantId và revision phải khớp. Đường dẫn tương đối từ thư mục biến thể. Dùng số nguyên cho frame và sample, chuỗi hữu tỉ cho thời gian, FPS và tỉ lệ. primary phủ toàn thời lượng trừ gap, tailPause khai báo. overlap cho transition. Cue chỉ giữ mốc gốc. Không tự suy diễn mặc định ngoài brief. Các bản khác phiên bản cần chuyển đổi rõ ràng trước khi đọc.
+
+Từ root dùng Python 3.11, chạy `python -B v2/contracts.py v2/example` và `python -B v2/test_contracts.py -v`. Ví dụ âm tính tạo bằng sửa một trường trong test. Chính sách bằng chứng và quyền theo D2–D3. Không lưu thông tin đăng nhập. Kiểm môi trường lại trước khi dùng mẫu cũ.
+
+## Cross-review tại d3ea7cf
+
+Đã đối chiếu [review §§1–9](../TECHNICAL_REVIEW.md), [7 khảo sát](../SURVEY_CHECKLIST.md) và ffprobe 22 MP4 gồm cả bản trung gian, không tính part. studies/03/crosscheck.py -O đạt 4 master, 9 take, 6 bench và 22 cửa sổ nghỉ phim đèn lồng. R1–3 → D1–3 → T01–06,14 dùng skill và đường thay thế. R4–6 → D2,4,5 → T02,05,06,09,12,14 dùng biên tuyệt đối, nguồn và tiếng duyệt riêng. R7 → D3 → T03. R8–9 → D6–7 → T06–11. R10–12 → D8–9 → T08,11–17. Chi tiết từng AC trong tasks.md.
+
+VERIFIED ở mẫu lịch sử gồm ảnh 01, chữ 02, mix 03, pose 04/05, lớp giấy 06, ghép 07, phim cáo và ba study. Tái dùng kỹ thuật, không nhập repo phụ thuộc runs. Không bắt PoC 24 fps, HTML, Piper hay thời lượng thành chuẩn. INFERRED về chuyển máy. NOT_TESTED cho sinh video native, 3D, âm vị và chuyển động chân thực nâng cao. Không thấy giao diện video, giọng native hoặc đồng hồ quota ở phiên này. Không kết luận về quyền ở máy khác. Không có blocker SPEC.

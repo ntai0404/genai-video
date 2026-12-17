@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "jobId": "disk",
+  "variantId": "wide",
+  "revision": "r1",
+  "prompt": "Một đĩa đỏ",
+  "goal": "shape",
+  "audience": "internal",
+  "language": "vi",
+  "channel": "screen",
+  "required": [
+    "red"
+  ],
+  "freedom": "size",
+  "usage": "internal",
+  "budget": {
+    "edit": 1,
+    "paid": 0
+  },
+  "defaults": "silent web test",
+  "acceptance": "red disk",
+  "profile": {
+    "width": 640,
+    "height": 360,
+    "aspect": "16/9",
+    "fps": "24",
+    "seconds": "1",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": "crf18",
+    "audio": false,
+    "subtitles": false,
+    "tolerance": 0
+  }
+}

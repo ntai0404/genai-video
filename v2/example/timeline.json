@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "jobId": "disk",
+  "variantId": "wide",
+  "revision": "r1",
+  "primary": "main",
+  "shots": [
+    {
+      "id": "s",
+      "track": "main",
+      "assets": [
+        "disk"
+      ],
+      "cues": [],
+      "in": 0,
+      "out": 24
+    }
+  ],
+  "cues": []
+}

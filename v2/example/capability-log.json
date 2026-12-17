@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "jobId": "disk",
+  "variantId": "wide",
+  "revision": "r1",
+  "attempts": [
+    {
+      "kind": "svg",
+      "environment": "local",
+      "version": "1",
+      "at": "2026-12-17",
+      "scope": "example",
+      "evidenceLevel": "VERIFIED",
+      "verdict": "PASS",
+      "reason": "vector",
+      "calls": 1,
+      "elapsed": "UNKNOWN",
+      "resources": "UNKNOWN",
+      "quota": "UNKNOWN",
+      "sample": "disk.svg"
+    }
+  ]
+}
