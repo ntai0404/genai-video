@@ -1,0 +1,78 @@
+{
+  "test_contracts": {
+    "exit": 0,
+    "cases": [
+      "test_clock",
+      "test_documents",
+      "test_route"
+    ]
+  },
+  "test_gate": {
+    "exit": 0,
+    "cases": [
+      "test_approval",
+      "test_art",
+      "test_changed_while_rendering",
+      "test_loss",
+      "test_measurement",
+      "test_preview",
+      "test_probe"
+    ]
+  },
+  "test_variants": {
+    "exit": 0,
+    "cases": []
+  },
+  "test_rights": {
+    "exit": 0,
+    "cases": [
+      "test_no_external",
+      "test_use"
+    ]
+  },
+  "negative": {
+    "exit": 0,
+    "cases": [],
+    "rejections": [
+      "budget 1/1",
+      "art edit scene.py",
+      "01 quiet.wav",
+      "02 black clip",
+      "freeze yellow clip",
+      "03 lamp right cut",
+      "04 scene digest",
+      "05 timeline",
+      "06 missing VO",
+      "07 vi.srt",
+      "8 80 ms",
+      "9 -80 ms",
+      "10 150 ms",
+      "11 -150 ms",
+      "12 invalid encoder",
+      "13 missing approval",
+      "swap remux"
+    ]
+  },
+  "acceptance_check": {
+    "exit": 0,
+    "cases": [],
+    "masters": {
+      "A": "f809c24236fd23de4f1de8e2ab597d02ab4a8a2891b60cdc1f5bbfb23c08d20a",
+      "B": "2de2c5908bfa639d6e9d964d3946fb75bb783119207c66b5eec8e79b1b8c8c5a"
+    }
+  },
+  "test_grounding": {
+    "exit": 0,
+    "cases": [
+      "test_derivation",
+      "test_identity_and_shot",
+      "test_manifest_present_but_wrong_master",
+      "test_negative_preview",
+      "test_original_creative",
+      "test_retrieval_and_no_generated_fallback",
+      "test_structured_decisions_and_staleness",
+      "test_unknown_rights",
+      "test_user_upload_and_delivery"
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 name: board
 description: Duyệt nhịp
 ---
-# Duyệt nhịp · v1
+# Duyệt nhịp · V0.2.1
 
 - Đầu vào — brief, take nháp nếu có.
 - Điều kiện — đọc được đầu vào và có quyền dùng trong phạm vi job.
@@ -11,3 +11,4 @@ description: Duyệt nhịp
 - Kiểm — Đối chiếu từng ý với hình và tiếng.
 - Dừng khi chưa duyệt.
 - Thay thế — bảng phân cảnh tĩnh kèm tiếng nháp.
+- Đặt shotAssets theo s1, s2… và cue cho từng lần dùng. Chốt vùng, hướng, đoạn nguồn, ID và điều kiện nghĩa của lời/chữ. So animatic với bản chuẩn ngoài storyboard. Ghi quyết định và mốc xem nghe trong preview-review.json, gọi approve không kèm câu nhận xét. FAIL hay BLOCKED thì dừng.

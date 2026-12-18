@@ -1,10 +1,12 @@
-# genai-video · V0.2
+# genai-video · Ứng viên V0.2.1
 
-**Đang vận hành theo yêu cầu.** Mở thư mục này trong agent có thể đọc tệp, chạy công cụ local, xem ảnh và nghe âm thanh khi cần. Mô tả video bằng lời. Agent chịu trách nhiệm sáng tác, dựng, kiểm tra và bàn giao. Không cần người dùng viết JSON. Không có lệnh một bước biến văn bản thành phim.
+**Chưa phát hành.** Theo dõi [checklist và nghiệm thu](v2/FIX-0.2.1.md). V0.2 trên main giữ nguyên. Nhánh này dùng để kiểm thử. Với đối tượng có thật phải tìm và kiểm nguồn, quyền và vị trí sử dụng trên master. Không tự tạo bản thay thế. Xem [quy trình và hợp đồng nguồn](v2/README.md#sources).
+
+ Mở thư mục này trong agent có thể đọc tệp, chạy công cụ local, xem ảnh và nghe âm thanh khi cần. Mô tả video bằng lời. Agent chịu trách nhiệm sáng tác, dựng, kiểm tra và bàn giao. Không cần người dùng viết JSON. Không có lệnh một bước biến văn bản thành phim.
 
 > Ví dụ yêu cầu — Làm video dọc 12 giây hướng dẫn gấp áo, có lời dẫn tiếng Việt và phụ đề. Ưu tiên nhìn rõ từng thao tác, không dùng nhạc.
 
-Agent đọc [AGENTS.md](AGENTS.md) trước. Dùng **V0.2** cho yêu cầu mới. [V0.1](#v01) dành cho luồng GiveMotion cũ. Phiên bản trong package.json và lệnh npm thuộc V0.1. Không cần Kiro, tài khoản AI bổ sung hoặc dịch vụ điều phối để sản xuất.
+Agent đọc [AGENTS.md](AGENTS.md) trước. Dùng đúng phiên bản theo trạng thái nghiệm thu. [V0.1](#v01) dành cho luồng GiveMotion cũ. Phiên bản trong package.json và lệnh npm thuộc V0.1. Không cần Kiro, tài khoản AI bổ sung hoặc dịch vụ điều phối để sản xuất.
 
 | Cần làm | Điểm vào |
 |---|---|
@@ -45,23 +47,21 @@ Push-Location $pkg
 try {
     & $py -B tools/studio.py verify
     if ($LASTEXITCODE -ne 0) { throw 'Gói không toàn vẹn' }
-    & $py -B -c "import sys; sys.path.insert(0,'tools'); import studio; print(studio.gate())"
-    if ($LASTEXITCODE -ne 0) { throw 'Thiếu duyệt hợp lệ' }
     Get-FileHash master.mp4 -Algorithm SHA256
     ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,sample_rate -of json master.mp4
 } finally { Pop-Location }
 ```
 
-Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×720, 24 fps và AAC 48 kHz. `verify` kiểm manifest và tài sản. `gate()` kiểm ràng buộc duyệt, revision và nguồn. Đọc thêm `technical.json`, `artistic.md` và đối chiếu master khi cần duyệt. Kiểm tương tự với `v2/jobs/gap/revisions/r1/variants/main` cho phim dọc.
+Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×720, 24 fps và AAC 48 kHz. `verify` kiểm manifest và tài sản. Công cụ lịch sử chỉ xác nhận trạng thái cũ. Với ứng viên, gọi `studio.py gate` từ mã hiện hành cho job schema 2. Gói schema 1 không được duyệt lại bằng thủ tục cũ. Đọc thêm `technical.json`, `artistic.md` và đối chiếu master khi cần duyệt. Kiểm tương tự với `v2/jobs/gap/revisions/r1/variants/main` cho phim dọc.
 
-**Giới hạn khi clone.** `& $py -B v2/acceptance_check.py` là phép đối chiếu lịch sử riêng ở workspace nghiệm thu, cần commit `47c8638`. Bản clone sạch có thể dừng ở `pin .gitattributes`. Trong lần bàn giao, 21 tệp ngoài gói có byte xuống dòng khác [freeze.json](v2/freeze.json), dù nội dung khớp bản gốc sau khi chuẩn hóa CRLF thành LF. Giữ nguyên hash. Khi gặp lỗi này, ghi rõ phép đối chiếu lịch sử bị chặn và chạy verify cùng gate trên từng gói như trên. Hai phép đó xác minh gói hiện có, không chứng minh lại thời điểm chọn prompt.
+**Lịch sử.** `python -B v2/acceptance_check.py` cần commit `47c8638`. Lệnh phục hồi kiểu xuống dòng của mốc Windows để đối chiếu pin SHA-256 gốc. Kiểm gói lịch sử riêng, không chuyển duyệt sang schema 2.
 
 ## Phụ thuộc theo yêu cầu
 
 - Đường [studio.py](v2/studio.py) dùng Python, NumPy, Pillow, OpenCV và FFmpeg/ffprobe trên PATH. Đã chạy với FFmpeg 8.0.1 có libx264, AAC và loudnorm. SciPy dùng cho âm thanh. Profile local này xuất MP4 H.264 4:2:0 kích thước chẵn. Có thể soạn shot bằng công cụ khác rồi ghép qua nguồn đã kiểm. Không tự đổi định dạng người dùng yêu cầu.
 - Tiếng Việt mới có thể dùng take hợp lệ đã được cấp quyền. Đường Piper tùy chọn cần onnxruntime 1.23.2, Piper 1.9.2 và cặp model VAIS theo [hướng dẫn giọng](studies/01/voice/README.md). Khi dùng venv, cài onnxruntime bằng `& $py -m pip install onnxruntime==1.23.2`, dùng chính `$py` cho lệnh pip cài Piper vào `runs/vo/libs`. Chỉ làm các bước lấy phụ thuộc còn thiếu, bỏ lệnh tạo mẫu khảo sát. Model trong `runs/vo` không theo Git. Nghe lại từng câu. Các WAV trong gói đủ để phát lại mà không tải model. [sound.py](v2/sound.py) dùng Arial Bold của Windows và kiểm hash font khi có phụ đề.
 - Khả năng AI, quyền dùng tài sản và quota phụ thuộc phiên. Thử đúng chức năng cần dùng. Không đưa nội dung riêng tư ra ngoài, không phát sinh phí ngoài hoặc tự công bố. Gói mẫu dùng để đánh giá nội bộ. Chưa xác nhận quyền thương mại.
-- Bộ kiểm thử lịch sử `v2/regress.py` so toàn bộ baseline ngoài V0.2, kể cả README và AGENTS. Sau bàn giao, chạy phép này tại checkout riêng của `adce80b` với thư mục `runs/` đã tạo nếu cần tái hiện bản nghiệm thu. Với source hiện tại dùng kiểm thử V0.1 bên dưới. Không hạ gate lịch sử để bỏ qua khác biệt tài liệu.
+- `python -B v2/regress.py ../runs/v021-baseline.txt` xuất baseline V0.1 vào thư mục sạch. So mã ngoài V0.2, trừ hai tài liệu bàn giao README và AGENTS. Cần thư mục runs/ và khả năng cài dependency npm. Xem [kết quả ứng viên](v2/FIX-0.2.1.md).
 
 ## Giới hạn vận hành
 

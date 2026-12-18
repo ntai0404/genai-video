@@ -1,5 +1,7 @@
 # Nghiệm thu V0.2 · 17/12/2026
 
+Bản ghi dưới đây thuộc V0.2. Xem [nghiệm thu V0.2.1](FIX-0.2.1.md) để biết trạng thái cổng mới và tiêu chí chưa hoàn thành.
+
 ## Phim mới
 
 | Đầu ra | Kỹ thuật VERIFIED PASS | Duyệt nghệ thuật VERIFIED PASS |

@@ -4,7 +4,10 @@ import json,hashlib
 from fractions import Fraction as Q
 def need(test,field):
     if not test: raise ValueError(field)
-def read(p): return json.loads(Path(p).read_text(encoding='utf8'))
+def _object(items):
+    need(len(items)==len(dict(items)),'duplicate JSON key')
+    return dict(items)
+def read(p): return json.loads(Path(p).read_text(encoding='utf8'),object_pairs_hook=_object)
 def save(p,x): Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def sha(p):
     with open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
@@ -29,17 +32,104 @@ def route(options,required):
             and o['evidenceLevel']=='VERIFIED'):
             return o['name']
     raise ValueError('BLOCKED')
+def known(value):
+    return isinstance(value,str) and value.strip().casefold() not in (
+        '', '-', '?', 'n/a', 'none', 'unknown', 'not_tested', 'pending', 'tbd', 'rights-unknown')
+
+def passed(record):
+    return record.get('verdict')=='PASS' and record.get('evidenceLevel')=='VERIFIED'
+
 def permitted(asset,scope):
-    fields(asset,'source license scope credit session-generated')
-    need(isinstance(asset['scope'],list) and scope in asset['scope'],'rights scope')
-    need(str(asset['license']).strip().lower() not in ('','unknown','rights-unknown','none'),'rights unknown')
-    if asset['session-generated'] and scope!='internal':
-        need(asset.get('clearance'),'rights clearance')
-def validate(root,docs,scope='internal'):
+    from datetime import datetime,timezone
+    for k in 'source license credit entity edition rightsEvidence publisher acquiredAt'.split():
+        need(known(asset.get(k)),'rights missing '+k)
+    need(isinstance(asset.get('scope'),list) and scope in asset['scope'],'rights scope')
+    need(asset['license'] in ('author','CC0','public-domain','permission','licensed'),'rights basis')
+    need(asset.get('channel') and asset.get('origin') and asset.get('kind'),'missing provenance')
+    need(passed(asset) and asset.get('bundle') is True,'rights clearance and bundling')
+    now=datetime.now(timezone.utc)
+    need(datetime.fromisoformat(asset['acquiredAt'])<=now,'acquisition time')
+    if asset.get('expires') is not None:
+        need(datetime.fromisoformat(asset['expires'])>now,'rights expired')
+    channel,origin=asset['channel'],asset['origin']
+    need(channel in ('user','external','local','session'),'acquisition channel')
+    need(origin in ('original','derived','authored','generated'),'unknown provenance')
+    need(asset['kind'] in ('image','audio','video','text','support'),'asset kind')
+    need(origin!='original' or channel!='session','session substitute')
+    need(channel!='external' or asset['source'].startswith('https://') or known(asset.get('locatorId')),'external citation')
+    need(asset['license']!='author' or (channel in ('session','local') and origin=='authored'),'rights authorship')
+    need(origin!='generated' or asset['license'] in ('permission','licensed'),'generated clearance')
+    need(isinstance(asset.get('allowed'),list) and asset['allowed'] and all(known(v) for v in asset['allowed']),'permitted operations')
+    for field in ('source','rightsEvidence'):
+        v=asset[field].lower()
+        need(not any(k in v for k in ('token=','signature=','sig=','api_key=','password=','x-amz-')),'private locator')
+        if '://' in v:
+            from urllib.parse import urlsplit
+            u=urlsplit(v)
+            need(u.scheme=='https' and u.hostname and u.username is None,'public locator')
+
+def grounding(b,t,rows):
+    assets={a['id']:a for a in rows}
+    shots={s['id']:s for s in t['shots']}
+    for a in rows:
+        need(a['id']==a['path'],'asset identity')
+        permitted(a,b['usage'])
+        seen=set()
+        while a['origin']=='derived':
+            need(a['id'] not in seen,'cyclic derivation')
+            seen.add(a['id'])
+            parent=assets.get(a.get('parent'))
+            need(parent and a.get('parentHash')==parent['sha256'],'missing or stale parent')
+            need(a.get('operation') in parent['allowed'],'unauthorized derivative')
+            a=parent
+    required=b['required']
+    uses=b.get('grounding',[])
+    need(isinstance(required,list) and required and all(known(k) for k in required)
+         and len(required)==len(set(required)) and unique(uses)==set(required),'mandatory coverage')
+    for u in uses:
+        mode=u.get('mode')
+        need(mode in ('creative','authentic','supplied','citation'),'classification')
+        need(u.get('shot') in shots and u.get('asset') in assets,'missing source or shot')
+        shot=shots[u['shot']]
+        asset=assets[u['asset']]
+        need(asset['id'] in shot['assets'],'missing shot binding')
+        if mode=='creative':
+            need(asset['origin'] in ('authored','generated','derived'),'creative origin')
+            need(not set(u)&{'sha256','entity','edition','kind','traits','frames','box','cue'},'ambiguous creative use')
+            continue
+        need(asset['kind']!='support' and (mode!='citation' or asset['kind']=='text'),'reference type')
+        if mode=='supplied':
+            need(asset['channel']=='user','user file required')
+        else:
+            need(asset['origin']=='original' and asset['channel']!='session','original required')
+        for k in ('sha256','entity','edition','kind'):
+            need(u.get(k)==asset[k],'source mismatch '+k)
+        need(known(u.get('traits')) and u.get('operation') in asset['allowed'],'traits or transformation')
+        start,end=u['frames']
+        need(type(start)==type(end)==int and shot['in']<=start<end<=shot['out'],'usage interval')
+        kind=u['kind']
+        need(u['operation']==dict(image='fit',video='excerpt',audio='mix',text='caption')[kind],'unsupported transform')
+        if kind!='audio':
+            x,y,w,h=u['box']
+            need(all(type(z)==int for z in (x,y,w,h)) and min(x,y)>=0 and min(w,h)>=16
+                 and x+w<=b['profile']['width'] and y+h<=b['profile']['height'],'reference box')
+        if kind in ('video','audio'):
+            need(type(u['offset'])==int and u['offset']>=0,'source offset')
+        if kind=='text':
+            need(known(u.get('excerpt')) and known(u.get('caption')),'text evidence')
+            if mode!='citation':need(u['caption']==u['excerpt'],'verbatim text')
+        if kind=='audio' or 'cue' in u:
+            need(u.get('cue') in shot['cues'],'cue binding')
+            c=next(c for c in t['cues'] if c['id']==u['cue'])
+            need((tick(Q(c['start'],c['rate']),b['profile']['fps']),tick(Q(c['end'],c['rate']),b['profile']['fps']))==(start,end),'cue interval')
+            if kind=='audio':need(b['profile']['audio'] and c['rate']==48000,'audio profile')
+            if kind=='text':need(c['text']==u['caption'],'claim differs from cue')
+
+def validate(root,docs,scope='internal',*,historical=False):
     b,t,a,c=[docs[k] for k in names]
     for d in docs.values():
         fields(d,'jobId revision variantId schemaVersion')
-        need(d['schemaVersion']==1,'schemaVersion')
+        need(d['schemaVersion']==(1 if historical else 2),'schemaVersion')
         for k in ('jobId','variantId','revision'): need(d[k]==b[k],k)
     fields(b,'prompt goal audience language channel required freedom usage budget defaults profile acceptance')
     p=b['profile']
@@ -54,11 +144,14 @@ def validate(root,docs,scope='internal'):
     need(n and abs(Q(n)/Q(p['fps'])-Q(p['seconds']))<=Q(str(p['tolerance'])),'duration')
     ids=unique(a['assets'])
     for r in a['assets']:
-        fields(r,'source path sha256 license scope credit session-generated')
-        permitted(r,scope)
+        fields(r,'source path sha256 license scope credit')
+        if historical:
+            need(scope in r['scope'] and known(r['license']),'historical rights')
+        else:need(b['usage']==scope,'job scope')
         need(sha(local(root,r['path']))==r['sha256'],'hash')
     need(c['attempts'],'attempts')
     for r in c['attempts']:
+        if r.get('mandatory'):need(passed(r),'mandatory capability')
         fields(r,'kind environment version at scope evidenceLevel verdict reason calls elapsed resources quota')
         need(r['evidenceLevel'] in ('VERIFIED','INFERRED','NOT_TESTED') and r['verdict'] in ('PASS','FAIL','BLOCKED','N/A'),'evidence')
         if r['verdict']=='PASS': need(r['evidenceLevel']=='VERIFIED' and local(root,r['sample']).is_file(),'sample')
@@ -82,13 +175,16 @@ def validate(root,docs,scope='internal'):
             need(i<=end or s.get('gap') or key!=t['primary'],'gap')
             end=max(end,j)
         need(end==n or key!=t['primary'] or t.get('tailPause'),'tail')
+    if not historical:grounding(b,t,a['assets'])
     return n
 names=['brief','timeline','asset-manifest','capability-log']
 def load(root): return {k:read(root/(k+'.json')) for k in names}
 if __name__=='__main__':
     import sys
     root=Path(sys.argv[1])
-    print(validate(root,load(root)),'frames')
+    docs=load(root)
+    legacy=docs['brief']['schemaVersion']==1
+    print(validate(root,docs,historical=legacy),'frames', 'historical inventory only' if legacy else 'contract only')
 
 def revision(history,limit,reason,affected):
     need(reason.strip() and affected,'edit scope')

@@ -2,7 +2,7 @@
 name: shot
 description: Dựng theo biên
 ---
-# Dựng theo biên · v1
+# Dựng theo biên · V0.2.1
 
 - Đầu vào — storyboard đã duyệt.
 - Điều kiện — đọc được đầu vào và có quyền dùng trong phạm vi job.
@@ -11,3 +11,4 @@ description: Dựng theo biên
 - Kiểm — Đối chiếu số frame, cue và khả năng ghép.
 - Dừng khi thiếu asset hoặc khoảng trống ngoài dự tính.
 - Thay thế — xuất frame rời từ editor khác.
+- Giữ bản gốc đã ghim làm chuẩn độc lập. Bản dẫn xuất phải khai parent, parentHash, operation được phép. Đường Python so vùng [x,y,w,h] trong frames [đầu,cuối), ảnh fit nguyên tỉ lệ hoặc đoạn video excerpt cùng FPS từ offset frame. Không che, lật hoặc vẽ lại chi tiết bắt buộc. Thiếu phép đo phù hợp thì BLOCKED.

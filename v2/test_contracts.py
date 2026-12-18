@@ -4,7 +4,7 @@ base=Path(__file__).parent/'example'
 class Contract(unittest.TestCase):
     def test_documents(self):
         docs=load(base)
-        self.assertEqual(validate(base,docs),24)
+        self.assertEqual(validate(base,docs,historical=True),24)
         for key,path,value,error in [
             ('brief','schemaVersion',2,'schemaVersion'),('brief','goal',None,'goal'),
             ('brief','profile.aspect','1','aspect'),('brief','profile.fps','1/0','fps'),
@@ -16,13 +16,13 @@ class Contract(unittest.TestCase):
             d=copy.deepcopy(docs);r=d[key];parts=path.split('.')
             for k in parts[:-1]: r=r[int(k) if k.isdigit() else k]
             r[parts[-1]]=value
-            with self.assertRaisesRegex(ValueError,error):validate(base,d)
+            with self.assertRaisesRegex(ValueError,error):validate(base,d,historical=True)
         d=docs['timeline']['shots'];d.append(dict(d[0]))
-        with self.assertRaisesRegex(ValueError,'duplicate'):validate(base,docs)
+        with self.assertRaisesRegex(ValueError,'duplicate'):validate(base,docs,historical=True)
         d[-1].update(id='b',**{'in':12})
-        with self.assertRaisesRegex(ValueError,'overlap'):validate(base,docs)
-        d[-1]['overlap']=True;validate(base,docs)
-        d[0]['out']=10;d[-1]['gap']=True;validate(base,docs)
+        with self.assertRaisesRegex(ValueError,'overlap'):validate(base,docs,historical=True)
+        d[-1]['overlap']=True;validate(base,docs,historical=True)
+        d[0]['out']=10;d[-1]['gap']=True;validate(base,docs,historical=True)
     def test_clock(self):
         rate=Q(24000,1001)
         edges=[tick(Q(i,10),rate) for i in range(101)]

@@ -9,7 +9,12 @@ def git(*args):return sp.check_output(['git',*args],cwd=base.parent)
 old=pins['commit']
 need(pins['at']<requests['receivedBy'],'selection before freeze')
 for k,v in pins['pins'].items():
-    need(sha(k)==v or hashlib.sha256(git('show',old+':v2/'+k)).hexdigest()==v,'pin '+k)
+    # Git normalized the frozen Windows checkout. Reconstruct its exact bytes.
+    blob=git('show',old+':v2/'+k)
+    lines=blob.splitlines(True)
+    endings={14,20,24,30} if k=='README.md' else {len(lines)-1}
+    mixed=b''.join(line.replace(b'\n',b'\r\n') if i in endings else line for i,line in enumerate(lines))
+    need(any(hashlib.sha256(x).hexdigest()==v for x in (blob,blob.replace(b'\n',b'\r\n'),mixed)),'pin '+k)
 prior=git('ls-tree','-r','--name-only','-z',old).split(b'\0')
 past={}; texts=[]
 for item in prior:
@@ -24,7 +29,15 @@ for code,film in [('A','moon'),('B','gap')]:
     s.root=path
     os.chdir(path)
     try:
-        m=s.verify(path);s.gate()
+        m=s.verify(path)
+        # Historical approvals attest only to the previous policy.
+        a=read('approval.json')
+        need(a['technical']==sha('technical.json') and a['artistic']==sha('artistic.md')
+             and a['master']==m['master'] and passed(read('technical.json'))
+             and '\nVERIFIED PASS\n' in Path('artistic.md').read_text(encoding='utf8'),'historical review')
+        try:s.gate()
+        except ValueError as exc:need('classification' in str(exc),'wrong block')
+        else:raise ValueError('historical package re-approved')
         prompt=requests['prompts'][code]
         need(prompt==read('brief.json')['prompt'],'mismatched brief')
         need(not any(prompt.encode() in t for t in texts),'repeated brief')

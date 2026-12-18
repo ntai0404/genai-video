@@ -1,0 +1,127 @@
+{
+  "jobId": "media-final",
+  "variantId": "main",
+  "revision": "r1",
+  "master": "4e6552a5271a5976e3d1b31d30806e64a47581f4c50ac24ac5afedc2d263c5eb",
+  "before": "43e054eaf88f62eb16dee5e6b571fa94ccfb431fd6714105e0883a9b82479088",
+  "renderRecord": "c1046a4c477d5e62e682675e3074bd894ac1687330fb88c911bbc3e461557d9d",
+  "evidenceLevel": "VERIFIED",
+  "verdict": "PASS",
+  "at": "2026-12-18T04:49:54.039819+00:00",
+  "role": "decode and measure",
+  "source": "master.mp4",
+  "sheet": "ff70d3f3df2934734a296f4f2a4e1eff0d829c410bd4247d40f69e97ede6f40a",
+  "expected": {
+    "width": 800,
+    "height": 480,
+    "aspect": "5/3",
+    "fps": "25",
+    "seconds": "4",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "rate": 48000,
+      "codec": "aac",
+      "channels": 1,
+      "stems": [],
+      "syncMs": 20,
+      "lufs": [
+        -40,
+        -12
+      ],
+      "truePeakMax": -1
+    },
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "observed": {
+    "black": [],
+    "longestStill": 0,
+    "meanChange": 3.4409,
+    "LUFS": -24.15,
+    "dBTP": -6.33,
+    "audioSamples": 192512,
+    "lagSamples": 0,
+    "sources": {
+      "The Blue Marble": {
+        "source": "51049ed4e34514880bfbe39d34e2dd2c56e31f55919e7f4f0b34ef1698cb9f50",
+        "frames": [
+          0,
+          100
+        ],
+        "metrics": {
+          "count": 100,
+          "worstMAE": 1.7253,
+          "minCorrelation": 0.999559
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "Photo date": {
+        "source": "b89845bdb503d377da1d9d999e186c2955d07e9fb254f130688b8e5e36d5d629",
+        "frames": [
+          0,
+          100
+        ],
+        "metrics": {
+          "count": 100,
+          "worstMAE": 2.2102,
+          "minCorrelation": 0.995807
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "Water surface": {
+        "source": "f9151005b131635b83d843b707364332874adacb66848a678ddad96b31779978",
+        "frames": [
+          0,
+          100
+        ],
+        "metrics": {
+          "count": 100,
+          "worstMAE": 2.5809,
+          "minCorrelation": 0.995523
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "anh hùng ca": {
+        "source": "5e094e3fb5d3739d5044178402d7223495c7b0b5b9636ac6899c9e6d118a07fb",
+        "frames": [
+          25,
+          69
+        ],
+        "metrics": {
+          "activeWindows": 9,
+          "minCorrelation": 0.997507
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      }
+    },
+    "seconds": "4.000000",
+    "pixels": [
+      800,
+      480
+    ],
+    "fps": "25/1",
+    "codec": "h264",
+    "bitrate_bps": "3008658",
+    "frames": 100,
+    "samples": [
+      0,
+      15,
+      25,
+      50,
+      70,
+      91,
+      99
+    ],
+    "decode": "full"
+  }
+}

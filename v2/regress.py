@@ -11,7 +11,7 @@ with open(repo/'v2'/sys.argv[1],'w',encoding='utf8') as out:
     def log(v):print(v,file=out,flush=True)
     initial=stamp(repo)
     log((commit,len(files),initial))
-    need(not git('diff','--name-only',commit,'--','.',':(exclude)v2',':(exclude).kiro/specs/genai-video-v0-2'),'baseline diff')
+    need(not git('diff','--name-only',commit,'--','.',':(exclude)v2',':(exclude)AGENTS.md',':(exclude)README.md',':(exclude).kiro/specs/genai-video-v0-2'),'baseline diff')
     work=Path(tempfile.mkdtemp(dir=repo/'runs',prefix='regression-'))
     archive=work/'clean.zip'
     sp.run(['git','archive','--format=zip','-o',archive,commit],check=True,cwd=repo)

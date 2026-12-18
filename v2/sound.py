@@ -38,11 +38,8 @@ def mix(x,lines,music,fx,marks,notes):
     n=tick(x['seconds'],S)
     speech=np.zeros(n); duck=np.ones(n); cues=[]; t=np.arange(n)
     need(len(music)==len(fx)==n,'length')
-    credit='VAIS 1000 dataset CC BY 4.0 · Piper vais1000-medium fine-tuned from hifi_tts_92. Trimmed, normalized and resampled.'
-    rights=x.setdefault('rights',{})
     for line in lines:
         f=line['id']+'.wav'
-        rights[f]=dict(source='https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD',credit=credit,scope=['internal'],license='internal test only, no commercial clearance')
         v=pcm(f)
         a=tick(str(line['at']),S);b=a+len(v)
         need(b<=n and not speech[a:b].any(),'take overlap')
@@ -60,8 +57,11 @@ def mix(x,lines,music,fx,marks,notes):
     x['visual']+=['speech.wav','vi.srt','font.json']
     font=Path('C:/Windows/Fonts/arialbd.ttf')
     save('font.json',dict(id='Arial Bold',source='Windows Fonts/arialbd.ttf',license='system use, not bundled',credit='Arial',scope=['internal'],sha256=sha(font)))
-    x['additional']=['lines.json','voice.json','score.py','mix.wav','sfx.wav','bgm.wav']+[r['id']+'.wav' for r in lines]
-    x['attempts']=[read('voice.json')]
+    extra=['lines.json','score.py','mix.wav','sfx.wav','bgm.wav']+[r['id']+'.wav' for r in lines]
+    if Path('voice.json').is_file():
+        extra.append('voice.json')
+        x.setdefault('attempts',[]).append(read('voice.json'))
+    x['additional']=list(dict.fromkeys(x.get('additional',[])+extra))
     save('settings.json',x)
 def lag(a,b,limit):
     offset=int(np.argmax(correlate(a,b,mode='full',method='fft')))-len(b)+1

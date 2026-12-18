@@ -2,20 +2,19 @@ from contracts import *
 import unittest
 class Rights(unittest.TestCase):
     def test_use(self):
-        base=Path(__file__).parent/'jobs/reef/revisions/r2/variants/main'
-        assets=read(base/'asset-manifest.json')['assets']
-        font=read(base/'font.json');font['session-generated']=False
-        voice=next(a for a in assets if a['id']=='vo.wav')
-        for a in [voice,font,assets[0]]:
-            permitted(a,'internal')
-            with self.assertRaisesRegex(ValueError,'rights'):permitted(a,'distribution')
-            with self.assertRaisesRegex(ValueError,'rights unknown'):
-                permitted(dict(a,license='rights-unknown',operatorApproved=True),'internal')
-        with self.assertRaisesRegex(ValueError,'clearance'):permitted(dict(voice,scope=['distribution']),'distribution')
+        from test_support import meta
+        a=meta(__file__)
+        permitted(a,'internal')
+        for bad in [dict(scope=[]),dict(license='rights-unknown'),dict(license='looks fine'),
+                    dict(channel='external'),dict(rightsEvidence='UNKNOWN'),dict(expires='2000-01-01T00:00:00Z'),
+                    dict(verdict='BLOCKED'),dict(bundle=False),dict(evidenceLevel='INFERRED')]:
+            with self.assertRaises(ValueError):permitted(dict(a,**bad),'internal')
+        with self.assertRaises(ValueError):permitted(a,'distribution')
         sample=Path(__file__).parents[1]/'studies/01/voice/test/human.wav'
-        cc0=dict(source='Wikimedia Lingua Libre, see studies/01/voice/README.md',license='CC0',credit='Jessica Nguyen, Pamputt',sha256=sha(sample),scope=['internal','distribution'],**{'session-generated':False})
+        cc0=meta(str(sample),source='Wikimedia Lingua Libre',channel='local',origin='original',
+                 license='CC0',credit='Jessica Nguyen, Pamputt',scope=['internal','distribution'])
         permitted(cc0,'distribution')
-        print('CC0',cc0['sha256'],'internal generated and system font restricted, unknown blocked')
+        print('CC0 control',cc0['sha256'])
     def test_no_external(self):
         for paid,allowed in [(True,True),(False,False)]:
             with self.assertRaisesRegex(ValueError,'BLOCKED'):

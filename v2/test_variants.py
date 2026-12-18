@@ -3,14 +3,15 @@ import studio as s
 import tempfile,os,shutil
 base=Path(__file__).resolve().parent
 start=Path.cwd()
+(base.parent/'runs/v2').mkdir(parents=True,exist_ok=True)
 with tempfile.TemporaryDirectory(dir=base.parent/'runs/v2') as temp:
     try:
-        wide=base/'jobs/hydro/revisions/r2/variants/wide'
-        s.root=Path(temp)/'copy'
-        shutil.copytree(wide,s.root);os.chdir(s.root)
-        s.here=s.root/'tools'
-        dest=s.here/'jobs/test'
-        # Keep the temporary target outside the tool tree scanned during approval.
+        from test_support import plan,start as build,accept
+        x=plan(Path(temp)/'copy','wide')
+        x['variants']=['wide','tall']
+        save('settings.json',x)
+        build()
+        accept()
         s.here=Path(temp)/'tools'
         shutil.copytree(s.root/'tools',s.here)
         dest=s.here/'jobs/test'

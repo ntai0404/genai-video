@@ -1,0 +1,35 @@
+{
+  "jobId": "media-final",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 2,
+  "primary": "main",
+  "shots": [
+    {
+      "id": "s1",
+      "track": "main",
+      "assets": [
+        "earth.jpg",
+        "date.txt",
+        "water.webm",
+        "voice.wav",
+        "sky.png",
+        "scene.py",
+        "mix.wav"
+      ],
+      "cues": [
+        "word"
+      ],
+      "in": 0,
+      "out": 100
+    }
+  ],
+  "cues": [
+    {
+      "id": "word",
+      "rate": 48000,
+      "start": 48000,
+      "end": 133390
+    }
+  ]
+}

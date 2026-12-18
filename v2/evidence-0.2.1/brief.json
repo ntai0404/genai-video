@@ -1,0 +1,156 @@
+{
+  "jobId": "media-final",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 2,
+  "prompt": "Four-source fidelity check on a paper sky",
+  "goal": "internal QA only",
+  "audience": "người xem thử",
+  "language": "vi",
+  "channel": "screen",
+  "required": [
+    "The Blue Marble",
+    "Photo date",
+    "Water surface",
+    "anh hùng ca",
+    "background"
+  ],
+  "freedom": "bố cục, chất liệu và đường dựng",
+  "usage": "internal",
+  "grounding": [
+    {
+      "id": "The Blue Marble",
+      "asset": "earth.jpg",
+      "shot": "s1",
+      "traits": "Africa and Antarctica, upright",
+      "frames": [
+        0,
+        100
+      ],
+      "operation": "fit",
+      "mode": "authentic",
+      "entity": "The Blue Marble",
+      "edition": "3000x3002",
+      "sha256": "51049ed4e34514880bfbe39d34e2dd2c56e31f55919e7f4f0b34ef1698cb9f50",
+      "kind": "image",
+      "box": [
+        94,
+        48,
+        320,
+        320
+      ]
+    },
+    {
+      "id": "Photo date",
+      "asset": "date.txt",
+      "shot": "s1",
+      "traits": "exact mission photo date",
+      "frames": [
+        0,
+        100
+      ],
+      "operation": "caption",
+      "mode": "authentic",
+      "entity": "Photo date",
+      "edition": "Apollo 17",
+      "sha256": "b89845bdb503d377da1d9d999e186c2955d07e9fb254f130688b8e5e36d5d629",
+      "kind": "text",
+      "excerpt": "December 7, 1972",
+      "caption": "December 7, 1972",
+      "box": [
+        94,
+        379,
+        320,
+        46
+      ]
+    },
+    {
+      "id": "Water surface",
+      "asset": "water.webm",
+      "shot": "s1",
+      "traits": "first four seconds of ripples",
+      "frames": [
+        0,
+        100
+      ],
+      "operation": "excerpt",
+      "mode": "authentic",
+      "entity": "Water surface",
+      "edition": "539 frames",
+      "sha256": "f9151005b131635b83d843b707364332874adacb66848a678ddad96b31779978",
+      "kind": "video",
+      "box": [
+        504,
+        32,
+        234,
+        416
+      ],
+      "offset": 0
+    },
+    {
+      "id": "anh hùng ca",
+      "asset": "voice.wav",
+      "shot": "s1",
+      "traits": "same Vietnamese recording",
+      "frames": [
+        25,
+        69
+      ],
+      "operation": "mix",
+      "mode": "authentic",
+      "entity": "anh hùng ca",
+      "edition": "LL-Q9199",
+      "sha256": "5e094e3fb5d3739d5044178402d7223495c7b0b5b9636ac6899c9e6d118a07fb",
+      "kind": "audio",
+      "offset": 0,
+      "cue": "word"
+    },
+    {
+      "id": "background",
+      "asset": "sky.png",
+      "shot": "s1",
+      "mode": "creative"
+    }
+  ],
+  "budget": {
+    "edit": 3,
+    "external": 0,
+    "native": "available subscription only"
+  },
+  "defaults": "H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.",
+  "profile": {
+    "width": 800,
+    "height": 480,
+    "aspect": "5/3",
+    "fps": "25",
+    "seconds": "4",
+    "format": "mp4",
+    "codec": "h264",
+    "quality": {
+      "crf": 17,
+      "minimumKbps": 10
+    },
+    "audio": {
+      "rate": 48000,
+      "codec": "aac",
+      "channels": 1,
+      "stems": [],
+      "syncMs": 20,
+      "lufs": [
+        -40,
+        -12
+      ],
+      "truePeakMax": -1
+    },
+    "subtitles": false,
+    "tolerance": "1/40",
+    "intent": {}
+  },
+  "acceptance": [
+    "The Blue Marble",
+    "Photo date",
+    "Water surface",
+    "anh hùng ca",
+    "background"
+  ]
+}

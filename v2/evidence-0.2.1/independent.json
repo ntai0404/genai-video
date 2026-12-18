@@ -1,0 +1,103 @@
+{
+  "master": "0330ce3f4dbdc97327c7a83b02c2e4507c7d03595168be2f1096ae5983f05899",
+  "altered": "8d7c7dbc410cbadeeece46c9787a3e0d90c30a22ba5bbefa5f4e6c96ff8d16e4",
+  "samePreview": "371cff541e23f7f0611681ca41b7f76975ed48d0b3afc7bf66b86763dae10d87",
+  "technical": {
+    "jobId": "apollo17-positive",
+    "variantId": "main",
+    "revision": "r1",
+    "master": "0330ce3f4dbdc97327c7a83b02c2e4507c7d03595168be2f1096ae5983f05899",
+    "before": "efb51b541331d3cc6fb789c241b279a0fd60e60d344e530607a75739b474c248",
+    "renderRecord": "052ae642ed8305ac64942aae4430217db8547bb1d7d4788aecba908346d18f56",
+    "evidenceLevel": "VERIFIED",
+    "verdict": "PASS",
+    "at": "2026-12-18T04:50:36.590562+00:00",
+    "role": "decode and measure",
+    "source": "master.mp4",
+    "sheet": "af8d9929caacbe2da28b9ec442c1ffdc153fdac2a67b6f333848c8f27697b846",
+    "expected": {
+      "width": 1152,
+      "height": 648,
+      "aspect": "16/9",
+      "fps": "24",
+      "seconds": "4",
+      "format": "mp4",
+      "codec": "h264",
+      "quality": {
+        "crf": 17,
+        "minimumKbps": 10
+      },
+      "audio": false,
+      "subtitles": false,
+      "tolerance": "1/40",
+      "intent": {}
+    },
+    "observed": {
+      "black": [],
+      "longestStill": 0,
+      "meanChange": 0.1822,
+      "sound": "N/A silent by brief",
+      "subtitles": "N/A none requested",
+      "sources": {
+        "earth": {
+          "source": "51049ed4e34514880bfbe39d34e2dd2c56e31f55919e7f4f0b34ef1698cb9f50",
+          "frames": [
+            0,
+            96
+          ],
+          "metrics": {
+            "count": 96,
+            "worstMAE": 1.8085,
+            "minCorrelation": 0.999532
+          },
+          "evidenceLevel": "VERIFIED",
+          "verdict": "PASS"
+        }
+      },
+      "seconds": "4.000000",
+      "pixels": [
+        1152,
+        648
+      ],
+      "fps": "24/1",
+      "codec": "h264",
+      "bitrate_bps": "635652",
+      "frames": 96,
+      "samples": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72,
+        84,
+        95
+      ],
+      "decode": "full"
+    }
+  },
+  "negative": {
+    "evidenceLevel": "VERIFIED",
+    "verdict": "FAIL",
+    "error": "earth differs at frame 37 {'mae': 37.7027, 'correlation': 0.735186, 'badFraction': 0.243278}"
+  },
+  "approval": {
+    "jobId": "apollo17-positive",
+    "variantId": "main",
+    "revision": "r1",
+    "master": "0330ce3f4dbdc97327c7a83b02c2e4507c7d03595168be2f1096ae5983f05899",
+    "before": "efb51b541331d3cc6fb789c241b279a0fd60e60d344e530607a75739b474c248",
+    "renderRecord": "052ae642ed8305ac64942aae4430217db8547bb1d7d4788aecba908346d18f56",
+    "verdict": "PASS",
+    "evidenceLevel": "VERIFIED",
+    "technical": "80adb097528f64c38e1a6e18953511151d5b31dd9b0f196c2d89085bd25ea98c",
+    "observations": "611bb0fb863087b7c71029a1ccabe8f3d055309eefea968a53debd06c0eb85ef",
+    "artistic": "bf55e6a5962d57f268fa8ca82ee9beaf8ca6fb419bd0982520f8a38d22a555ed"
+  },
+  "studio": "32fc73c6c31c4b6abf1960a4c46d021b9e64262be8932d08beed44a711fd2bc7",
+  "placeholder": {
+    "verdict": "BLOCKED",
+    "evidenceLevel": "NOT_TESTED"
+  }
+}

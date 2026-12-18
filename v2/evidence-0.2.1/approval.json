@@ -1,0 +1,13 @@
+{
+  "jobId": "media-final",
+  "variantId": "main",
+  "revision": "r1",
+  "master": "4e6552a5271a5976e3d1b31d30806e64a47581f4c50ac24ac5afedc2d263c5eb",
+  "before": "43e054eaf88f62eb16dee5e6b571fa94ccfb431fd6714105e0883a9b82479088",
+  "renderRecord": "c1046a4c477d5e62e682675e3074bd894ac1687330fb88c911bbc3e461557d9d",
+  "verdict": "PASS",
+  "evidenceLevel": "VERIFIED",
+  "technical": "7c1e9d6d7db69097595bcef56a2ae5e71cf535ff4c5aff9fbba84db5f00bd685",
+  "observations": "2bdc52731ad446a65fb67fb8bbb5a6504441d2ddc586bb7ac9b636e6758d226e",
+  "artistic": "68bf147090e7c5b39983647ee1bc37f2569607e68a5b3d71e338791f003ec496"
+}

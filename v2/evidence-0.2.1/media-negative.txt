@@ -1,0 +1,5 @@
+wrong footage REJECTED Water surface differs at frame 0 {'mae': 34.5218, 'correlation': 0.159318, 'badFraction': 0.204522}
+wrong date in master REJECTED Photo date glyph differs at frame 0
+wrong date in source REJECTED missing source excerpt
+moved photo REJECTED The Blue Marble differs at frame 0 {'mae': 84.4837, 'correlation': -0.154493, 'badFraction': 0.639424}
+synthesized replacement REJECTED recording mismatch at sample 48000

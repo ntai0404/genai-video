@@ -1,8 +1,30 @@
-# Workspace V0.2
+# Workspace · V0.2.1 candidate
 
-Đọc [SPEC](../.kiro/specs/genai-video-v0-2/design.md). V0.1 chỉ chạy theo README gốc. Với V0.2 dùng từng skill trong skills/ theo số, trước hết lấy prompt và hạn mức. Viết bản nháp trong runs/v2, tách job/revision/variant. Chỉ nhập nội dung tin cậy. Mở tệp ngoài phiên gốc, không cần máy chủ hoặc bộ điều phối. Một chủ dựng kiểm và ghép các shot. Khi chia việc, giao bản brief chỉ đọc và thư mục shot riêng.
+Đọc [AGENTS](../AGENTS.md), [SPEC V0.2](../.kiro/specs/genai-video-v0-2/design.md) và tám skill. Mọi thử nghiệm ở thư mục mới dưới runs/. Bản này chưa kích hoạt cho sản xuất.
 
-## Hợp đồng 1
+<a id="sources"></a>
+## Chốt nguồn và sử dụng trên master
+
+1. Người dựng giữ prompt và phân rã thành các lần dùng có ID duy nhất. Với sản phẩm, sự kiện, trích dẫn hoặc bản ghi xác định được, mặc định phải truy nguồn trước khi chọn phương pháp sáng tạo. Ghi rõ phiên bản, thời điểm, chi tiết phải giữ, phần được sửa và điều kiện quyền. Xử lý từng thành phần riêng.
+2. Agent tìm bằng công cụ sẵn có. Kiểm nguồn chính chủ, chủ sở hữu và giấy phép. So phiên bản qua dữ liệu độc lập, mở tệp thật, kiểm hình, nghe tiếng, đọc ngữ cảnh. Truy xuất bằng công cụ phù hợp hoặc `python -B v2/grounding.py image URL_OR_LOCAL_PATH NEW_PATH [SHA256]`. Đổi image thành text, audio, video tùy nội dung. Chỉ truyền URL HTTPS công khai đã duyệt, không query, thông tin đăng nhập hoặc redirect. Với nguồn khác, dùng công cụ được phép rồi nhập file local. Kiểm soát kích thước, định dạng và độ tin cậy trước khi mở. Công cụ không sandbox. HTML không được coi là media. Với trang tài liệu chỉ lấy trích đoạn được phép, ghi mã nguồn, đoạn và SHA trang. Digest và decode thành công vẫn trả clearance NOT_TESTED.
+3. Chỉ dùng đúng tài nguyên đã kiểm. Thiếu nguồn, sai định danh, thiếu quyền hoặc không có phép kiểm phù hợp thì thử cách hợp lệ khác hoặc BLOCKED. Không vẽ lại, sinh ảnh, thay tiếng, đổi đoạn hoặc bỏ chi tiết bắt buộc. Tệp được gửi đến có thể là ảnh sinh. Quyền truy cập, quyền dùng trong phim và quyền kèm nguồn là ba việc khác nhau. Không lưu secret, URL tạm hoặc tệp ngoài phạm vi. Chỉ xuất gói nội bộ.
+4. Agent khai trong settings.json trước preview. Ví dụ chạy thật ở [media_check.py](media_check.py), ví dụ tối thiểu ở [test_support.py](test_support.py). Các quyền giả lập và duyệt tự động của unit test chỉ dành cho test.
+
+| Trường | Nội dung schema 2 |
+|---|---|
+| required, acceptance | Danh sách ID bắt buộc, mặc định acceptance dùng required. Mỗi lần dùng ở shot hoặc đoạn khác cần ID riêng. |
+| visual, additional, shotAssets | Tệp trong job, kể cả scene.py, mix, stem, take, SRT và font.json khi dùng. Gán từng s1, s2… danh sách đúng đầu vào. Khai assets trên layer. |
+| rights theo đường dẫn | sha256, kind (text, image, video, audio, support), channel (user, external, local, session), origin (original, authored, generated, derived), entity, edition, publisher, source (URL sạch hoặc ID, thêm locatorId cho nguồn external ngoài HTTPS), acquiredAt ISO có múi giờ. |
+| Quyền từng tệp | license thuộc author, CC0, public-domain, permission hoặc licensed. Cần rightsEvidence dẫn căn cứ cụ thể, credit, scope chứa internal, allowed liệt kê thao tác, bundle true khi được phép kèm tệp, verdict PASS và evidenceLevel VERIFIED. Khai expires nếu có hạn. Dẫn xuất ghi parent, parentHash và operation được phép trên cha. Kiểm nguồn cha đến tận gốc. Ghi căn cứ trực tiếp trong manifest, ghim tài liệu kèm theo trong additional nếu có quyền. |
+| grounding | Một mục cho mỗi ID required, gồm id, mode, shot, asset. creative cho phần tự do. authentic cho bản gốc, supplied khi yêu cầu chính byte tệp người dùng, citation cho phát biểu dựa trên văn bản. Ba loại sau cần entity, edition, kind, sha256 đối chiếu độc lập, traits, operation và frames [đầu,cuối) thuộc shot. |
+| Đối chiếu hình và chữ | box [x,y,w,h] pixel trên master. Ảnh gốc đục fit giữ tỉ lệ. Video excerpt cùng FPS, offset tính bằng frame nguồn. Text caption dùng excerpt có thật trong UTF-8 và caption hiển thị qua grounding.caption. Ngoài citation phải khớp nguyên văn. Nếu gắn cue thì so cả chữ và biên. |
+| Đối chiếu tiếng | mix có cue ID đúng khoảng và offset mẫu từ nguồn quy đổi mono 48 kHz. Đo tương quan từng cửa sổ 200 ms có tín hiệu. Tách nguồn gốc với stem đã xử lý. Ghi phép biến đổi cho từng bản phái sinh. |
+
+Chạy preview, xem preview.jpg và nghe nháp. Điền preview-review.json rồi approve. Sau render và qa, sao review-form.json thành observations.json. Giữ định danh và hash. Mỗi check ghi verdict PASS, FAIL hoặc BLOCKED, evidenceLevel VERIFIED, INFERRED hoặc NOT_TESTED và finding từ xem nghe. Khi có frame điền số frame tuyệt đối đã xem trong khoảng. Kiểm brief so với prompt gốc, mọi lần dùng, shot, lớp, acceptance riêng, phụ đề, bản nghe toàn bộ. So nghĩa, điều kiện, hướng, nhận dạng, biến thể, quyền và mức dễ đọc với nguồn ngoài storyboard. Chạy review để ghi quyết định kể cả khi từ chối, sau đó chỉ gate và deliver nếu đạt. Không dùng verify thay gate. Khi thử lại, tạo thư mục riêng, không sửa gói cũ.
+
+Máy so mọi frame trong vùng đã khai bằng sai số màu, tương quan và tỉ lệ pixel sai. Chữ mẫu dùng font Latin mặc định Pillow. Biến đổi chưa đo được như camera chạy qua vùng, màu cách điệu, retime, chữ khác font hoặc giọng bị nhạc lấn có thể bị chặn. Đây là giới hạn phép kiểm mẫu. Có thể sản xuất với engine bất kỳ khi chứng minh được cùng điều kiện. Đường này không tự hiểu nghĩa prompt, kiểm chứng giấy phép, phát hiện mọi sửa đổi nhỏ, chứng minh ai đã xem hay ngăn người kiểm soát toàn bộ tệp làm giả bằng chứng. Phải kiểm trực tiếp và chặn khi không chắc chắn.
+
+## Hợp đồng 1 · chỉ đọc lịch sử
 
 Bốn ví dụ UTF-8 trong [example](example/) cũng là mẫu trường bắt buộc. jobId, variantId và revision phải khớp. Đường dẫn tương đối từ thư mục biến thể. Dùng số nguyên cho frame và sample, chuỗi hữu tỉ cho thời gian, FPS và tỉ lệ. primary phủ toàn thời lượng trừ gap, tailPause khai báo. overlap cho transition. Cue chỉ giữ mốc gốc. Không tự suy diễn mặc định ngoài brief. Các bản khác phiên bản cần chuyển đổi rõ ràng trước khi đọc.
 
@@ -16,7 +38,7 @@ VERIFIED ở mẫu lịch sử gồm ảnh 01, chữ 02, mix 03, pose 04/05, l�
 
 ## Local example route
 
-[Dawn](jobs/dawn/revisions/r1/variants/main/) is a complete example. Source in each package is pinned. Start a new job in runs/v2/<name> with settings.json, storyboard.md and trusted scene.py. See [restore](restore.md). From that directory invoke python -B ../../../v2/studio.py with preview, approve, render, qa, review, then deliver <new-name>. For review supply observations.json containing shots (one finding per shot in order) and audio (listening notes if applicable). Inspect actual decoded frames. The tool records human or agent judgment and cannot establish whether a person looked or listened.
+[Dawn](jobs/dawn/revisions/r1/variants/main/) minh họa bản cũ. Dùng schema 2 cho thử nghiệm mới. Từ thư mục job gọi studio.py bằng đường dẫn tuyệt đối như [AGENTS](../AGENTS.md). [Khôi phục](restore.md).
 
 [M2 tests](M2.txt) use copies under runs/v2 and an optimized interpreter, including real FFmpeg probing, mutation during rendering and negative gates. A probe from the original Windows host and a fresh subprocess working in a different directory do not establish OS portability. The example encodes AVC. Other routes retain their own production steps and exchange the same documents. No image model was needed for the shot.
 
@@ -28,4 +50,4 @@ VERIFIED ở mẫu lịch sử gồm ảnh 01, chữ 02, mix 03, pose 04/05, l�
 
 [Hydro](jobs/hydro/revisions/r2/variants/) pairs Pillow and OpenCV rasterization. The latter is an isolated shot made by a subagent, merged by one editor. Both use the same final encoder. The pulse uses an RGBA layer over opaque RGB. See [M5](M5.json) for the cue edit, comparing unencoded RGB at the indicated frame indices. 300 ms silence inserted at sample 28,800 is a deliberate timing hold. Encoding can change unrelated pixels. [Tests](M5-gates.txt) include blocking an incomplete set. From one reviewed working directory use deliver <name> ../otherVariant for a set. Both outputs must declare the same required variants. Keep explicit revisions and an edit log with contracts.revision. This is a skill-led workflow, not an automated scheduler.
 
-For the final acceptance select two independent, unrevealed briefs only after this version is committed. Check against earlier stories, designs, key assets, timelines and masters. A needs VO, dialogue, BGM, SFX, subtitles and a revision. B needs an unrelated silent single shot with no text. Both need explicit decoded-media review at all cuts and key events, and full listening if audio is present. No substitution of PoC files. A workflow change invalidates the pair.
+Các phim và duyệt ban đầu là bằng chứng V0.2. Xem [trạng thái kiểm chứng mới](FIX-0.2.1.md).

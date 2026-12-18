@@ -8,24 +8,28 @@ source=base/'jobs/dawn/revisions/r1/variants/main'
 scratch=base.parent/'runs/v2'
 scratch.mkdir(parents=True,exist_ok=True)
 import studio as s
+from test_support import plan,start,accept
 class Gate(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(tmp.cleanup)
         work=Path(tmp.name)/'fresh'
-        shutil.copytree(source,work)
-        self.addCleanup(os.chdir,Path.cwd());os.chdir(work)
-        s.here=work/"tools";s.root=work;s.verify(work);s.gate()
+        self.addCleanup(os.chdir,Path.cwd())
+        plan(work)
+        start()
+        accept()
     def test_measurement(self):
         with patch.object(s,'cmd',side_effect=FileNotFoundError('ffmpeg')):
             with self.assertRaises(FileNotFoundError):s.qa()
         self.assertEqual(read('technical.json')['verdict'],'BLOCKED')
         with self.assertRaises(ValueError):s.gate()
     def test_art(self):
-        with self.assertRaises(ValueError):s.judge(['-'])
+        save('observations.json',{'shots':['-']})
+        with self.assertRaises(ValueError):s.judge()
+        accept()
         f=Path('artistic.md')
-        f.write_text(f.read_text(encoding='utf8').replace('VERIFIED PASS','VERIFIED FAIL'),encoding='utf8')
-        with self.assertRaisesRegex(ValueError,'artistic'):s.gate()
+        f.write_text(f.read_text(encoding='utf8').replace('PASS','FAIL'),encoding='utf8')
+        with self.assertRaisesRegex(ValueError,'review hash'):s.gate()
     def test_approval(self):
         save('approval.json',dict(read('approval.json'),master='0'))
         with self.assertRaisesRegex(ValueError,'identity'):s.gate()
@@ -33,14 +37,14 @@ class Gate(unittest.TestCase):
         save('preview.json',dict(read('preview.json'),status='FAIL'))
         with self.assertRaisesRegex(ValueError,'preview'):s.render()
     def test_loss(self):
+        save('manifest.json',dict(files=s.inventory(s.root)))
         Path('scene.py').unlink()
         with self.assertRaisesRegex(ValueError,'inventory'):s.verify(s.root)
     def test_changed_while_rendering(self):
-        Path('manifest.json').unlink()
         old=sha('master.mp4')
         def mutate(*args):
             with open('scene.py','ab') as f:f.write(b' ')
-            return s.Image.new('RGB',(960,480))
+            return s.Image.new('RGB',(160,100))
         with patch.object(s,'frame',mutate),patch.object(s,'production',lambda:None),patch.object(s.sys,'argv',['studio','render']):
             with self.assertRaisesRegex(ValueError,'changed during render'):s.render()
         self.assertEqual(old,sha('master.mp4'))

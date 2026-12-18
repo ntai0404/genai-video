@@ -1,0 +1,194 @@
+{
+  "jobId": "media-final",
+  "revision": "r1",
+  "variantId": "main",
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "id": "scene.py",
+      "path": "scene.py",
+      "visual": true,
+      "sha256": "f21d9aad47ee0bc9e938b11ee2d0005394551d977e1fb84ff8de20e0e7d13ddf",
+      "channel": "session",
+      "origin": "authored",
+      "kind": "support",
+      "entity": "layout",
+      "edition": "v1",
+      "source": "media_check.py",
+      "publisher": "genai-video",
+      "acquiredAt": "2026-12-18T04:41:00.114328+00:00",
+      "credit": "genai-video",
+      "allowed": [
+        "compose"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "author",
+      "rightsEvidence": "media_check.py",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED"
+    },
+    {
+      "id": "sky.png",
+      "path": "sky.png",
+      "visual": true,
+      "sha256": "4eb06e4dfe7c91b5c24815c10266567c7d81ddbbf8a520eb2dbc37864e91190e",
+      "channel": "local",
+      "origin": "generated",
+      "kind": "image",
+      "entity": "AI sky",
+      "edition": "moon r2",
+      "source": "moon r2 asset-manifest.json",
+      "publisher": "genai-video",
+      "acquiredAt": "2026-12-18T04:41:00.108108+00:00",
+      "credit": "genai-video",
+      "allowed": [
+        "compose"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "licensed",
+      "rightsEvidence": "moon r2 internal evaluation only",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED"
+    },
+    {
+      "id": "earth.jpg",
+      "path": "earth.jpg",
+      "visual": true,
+      "sha256": "51049ed4e34514880bfbe39d34e2dd2c56e31f55919e7f4f0b34ef1698cb9f50",
+      "channel": "external",
+      "origin": "original",
+      "kind": "image",
+      "entity": "The Blue Marble",
+      "edition": "3000x3002",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+      "publisher": "NASA Apollo 17 crew",
+      "acquiredAt": "2026-12-18T04:41:00.074756+00:00",
+      "credit": "NASA Apollo 17 crew",
+      "allowed": [
+        "fit"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "public-domain",
+      "rightsEvidence": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED"
+    },
+    {
+      "id": "date.txt",
+      "path": "date.txt",
+      "visual": true,
+      "sha256": "b89845bdb503d377da1d9d999e186c2955d07e9fb254f130688b8e5e36d5d629",
+      "channel": "external",
+      "origin": "original",
+      "kind": "text",
+      "entity": "Photo date",
+      "edition": "Apollo 17",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+      "publisher": "Commons file description",
+      "acquiredAt": "2026-12-18T04:41:00.080437+00:00",
+      "credit": "Commons file description",
+      "allowed": [
+        "caption"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "public-domain",
+      "rightsEvidence": "Isolated calendar date only",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "pageHash": "98a92e61102a5548049ad71812e5b0e5ed55422d430d6969075be9fd6dff60c4"
+    },
+    {
+      "id": "water.webm",
+      "path": "water.webm",
+      "visual": true,
+      "sha256": "f9151005b131635b83d843b707364332874adacb66848a678ddad96b31779978",
+      "channel": "external",
+      "origin": "original",
+      "kind": "video",
+      "entity": "Water surface",
+      "edition": "539 frames",
+      "source": "https://commons.wikimedia.org/wiki/File:Water_surface.webm",
+      "publisher": "17davidsons",
+      "acquiredAt": "2026-12-18T04:41:00.098284+00:00",
+      "credit": "17davidsons",
+      "allowed": [
+        "excerpt"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "CC0",
+      "rightsEvidence": "https://commons.wikimedia.org/wiki/File:Water_surface.webm",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED"
+    },
+    {
+      "id": "mix.wav",
+      "path": "mix.wav",
+      "visual": false,
+      "sha256": "3528f1069b371a9ec46abe3cdf01271ab452c025c48d85fb5b33a6a985e5c217",
+      "channel": "session",
+      "origin": "derived",
+      "kind": "audio",
+      "entity": "clip at 1s",
+      "edition": "v1",
+      "source": "media_check.py",
+      "publisher": "genai-video",
+      "acquiredAt": "2026-12-18T04:41:00.119353+00:00",
+      "credit": "Jessica Nguyen / Pamputt",
+      "allowed": [
+        "compose"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "CC0",
+      "rightsEvidence": "https://commons.wikimedia.org/wiki/File:LL-Q9199_%28vie%29-Jessica_Nguyen_%28Pamputt%29-anh_h%C3%B9ng_ca.wav",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "parent": "voice.wav",
+      "parentHash": "5e094e3fb5d3739d5044178402d7223495c7b0b5b9636ac6899c9e6d118a07fb",
+      "operation": "mix"
+    },
+    {
+      "id": "voice.wav",
+      "path": "voice.wav",
+      "visual": false,
+      "sha256": "5e094e3fb5d3739d5044178402d7223495c7b0b5b9636ac6899c9e6d118a07fb",
+      "channel": "external",
+      "origin": "original",
+      "kind": "audio",
+      "entity": "anh hùng ca",
+      "edition": "LL-Q9199",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q9199_%28vie%29-Jessica_Nguyen_%28Pamputt%29-anh_h%C3%B9ng_ca.wav",
+      "publisher": "Jessica Nguyen / Pamputt",
+      "acquiredAt": "2026-12-18T04:41:00.098284+00:00",
+      "credit": "Jessica Nguyen / Pamputt",
+      "allowed": [
+        "mix"
+      ],
+      "scope": [
+        "internal"
+      ],
+      "bundle": true,
+      "license": "CC0",
+      "rightsEvidence": "https://commons.wikimedia.org/wiki/File:LL-Q9199_%28vie%29-Jessica_Nguyen_%28Pamputt%29-anh_h%C3%B9ng_ca.wav",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED"
+    }
+  ]
+}

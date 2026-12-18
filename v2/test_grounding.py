@@ -1,0 +1,164 @@
+"""Isolated controls, never publish test jobs. See also media_check.py and audit_r1.py."""
+import copy
+import os
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from contracts import *
+from test_support import plan, start, accept, scratch, meta
+import studio as s
+import grounding as g
+
+
+class Grounding(unittest.TestCase):
+    def setUp(self):
+        temp=tempfile.TemporaryDirectory(dir=scratch)
+        self.addCleanup(temp.cleanup)
+        self.addCleanup(os.chdir,Path.cwd())
+        self.addCleanup(setattr,s,'here',s.here)
+        self.addCleanup(setattr,s,'root',s.root)
+        self.home=Path(temp.name)
+        self.x=plan(self.home/'work',mode='authentic')
+
+    def reject(self,x,message):
+        save('settings.json',x)
+        with self.assertRaisesRegex(ValueError,message):s.preview()
+
+    def test_retrieval_and_no_generated_fallback(self):
+        failure=HTTPError('https://example.org','404','Not Found',None,None)
+        with patch('grounding.build_opener') as op:
+            op.return_value.open.side_effect=failure
+            with self.assertRaises(HTTPError):g.acquire('image','https://example.org/missing','out.png')
+        Path('fake.jpg').write_text('<html>Error page</html>')
+        with self.assertRaisesRegex(ValueError,'HTML'):g.acquire('image','fake.jpg','out.png')
+        with self.assertRaisesRegex(ValueError,'source hash'):g.acquire('image','mark.png','out.png','0')
+        self.assertFalse(Path('out.png').exists())
+        x=self.x
+        self.reject(dict(x,grounding=[]),'coverage')
+        self.reject(dict(x,required=['mark','missing']),'coverage')
+        x['rights']['mark.png'].update(channel='session',origin='generated',license='licensed')
+        self.reject(x,'original required')
+
+    def test_manifest_present_but_wrong_master(self):
+        for replacement in ["    pass","    im.paste(ImageOps.mirror(icon),(60,10))",
+                            "    im.paste(ImageOps.mirror(icon) if i==7 else icon,(60,10))"]:
+            with self.subTest(replacement=replacement):
+                p=Path('scene.py')
+                raw=p.read_text()
+                p.write_text(raw.replace('    im.paste(icon,(60,10))',replacement))
+                x=self.x
+                x['rights']['scene.py']=meta('scene.py')
+                save('settings.json',x)
+                start()
+                self.assertEqual(read('asset-manifest.json')['assets'][1]['sha256'],sha('mark.png'))
+                with self.assertRaisesRegex(ValueError,'differs at frame'):s.qa()
+                self.assertEqual(read('technical.json')['verdict'],'FAIL')
+                with self.assertRaises(ValueError):s.gate()
+                p.write_text(raw)
+
+    def test_identity_and_shot(self):
+        for k in ['entity','edition','sha256']:
+            x=copy.deepcopy(self.x)
+            x['grounding'][0][k]='wrong'
+            self.reject(x,'source mismatch')
+        self.reject(dict(self.x,shotAssets={'s1':['scene.py']}),'shot binding')
+        x=self.x
+        x['grounding'][0]['operation']='mirror'
+        self.reject(x,'transformation')
+
+    def test_unknown_rights(self):
+        x=self.x
+        self.reject(dict(x,rights={}),'explicit rights')
+        for k in ['license','rightsEvidence','origin','channel','credit','acquiredAt']:
+            y=copy.deepcopy(x)
+            del y['rights']['mark.png'][k]
+            self.reject(y,'rights|provenance')
+        self.reject(dict(x,usage='distribution'),'rights scope')
+        x['rights']['mark.png']['bundle']=False
+        self.reject(x,'clearance')
+
+    def test_structured_decisions_and_staleness(self):
+        start()
+        accept()
+        original=read('observations.json')
+        for status,level in [('FAIL','VERIFIED'),('BLOCKED','NOT_TESTED'),('PASS','INFERRED'),('PASS','NOT_TESTED')]:
+            notes=copy.deepcopy(original)
+            notes['checks']['required:mark'].update(verdict=status,evidenceLevel=level,
+                finding='A long and detailed observation of the wrong arrow at the center of the image.')
+            save('observations.json',notes)
+            with self.assertRaises(ValueError):s.judge()
+            with self.assertRaises(ValueError):s.gate()
+            self.assertFalse(passed(read('approval.json')))
+        for placeholder in ('x',' X ','…',''):
+            notes=copy.deepcopy(original)
+            notes['checks']['brief']['finding']=placeholder
+            save('observations.json',notes)
+            with self.assertRaisesRegex(ValueError,'placeholder'):s.judge()
+            with self.assertRaises(ValueError):s.gate()
+        for key in ['source','frame','verdict','evidenceLevel']:
+            notes=copy.deepcopy(original)
+            notes['checks']['required:mark'].pop(key)
+            save('observations.json',notes)
+            with self.assertRaises(ValueError):s.judge()
+        for key in ['brief','shot:s1','required:mark']:
+            notes=copy.deepcopy(original)
+            del notes['checks'][key]
+            save('observations.json',notes)
+            with self.assertRaisesRegex(ValueError,'coverage'):s.judge()
+        save('observations.json',original)
+        s.judge()
+        for f in ['mark.png','settings.json','observations.json','technical.json','revision.json','frames.jpg','master.mp4','tools/grounding.py']:
+            p=Path(f)
+            raw=p.read_bytes()
+            p.write_bytes(raw+b' ')
+            with self.subTest(f=f),self.assertRaises(ValueError):s.gate()
+            p.write_bytes(raw)
+        s.gate()
+        # Even an updated approval hash cannot attest to a fabricated source comparison.
+        report=read('technical.json')
+        report['observed']['sources']={}
+        save('technical.json',report)
+        save('approval.json',dict(read('approval.json'),technical=sha('technical.json')))
+        with self.assertRaisesRegex(ValueError,'source evidence'):s.gate()
+
+    def test_negative_preview(self):
+        s.preview()
+        save('preview-review.json',dict(read('preview-review.json'),finding='Detailed observation with sufficient characters for the old check',
+             verdict='FAIL',evidenceLevel='VERIFIED'))
+        with self.assertRaisesRegex(ValueError,'FAIL'):s.approve()
+        with self.assertRaises(ValueError):s.render()
+
+    def test_user_upload_and_delivery(self):
+        self.x['grounding'][0]['mode']='supplied'
+        save('settings.json',self.x)
+        start()
+        accept()
+        s.here=self.home/'tools'
+        shutil.copytree(s.root/'tools',s.here)
+        dest=s.here/'jobs/test'
+        s.deliver([s.root],dest)
+        s.verify(dest/'revisions/r1/variants/main')
+        save('observations.json',{})
+        with self.assertRaises(ValueError):s.deliver([s.root],dest.parent/'invalid')
+        self.assertFalse((dest.parent/'invalid').exists())
+
+    def test_derivation(self):
+        x=self.x
+        shutil.copyfile('mark.png','copy.png')
+        x['additional']=['copy.png']
+        x['rights']['copy.png']=meta('copy.png',origin='derived',license='permission',parent='mark.png',
+                                     parentHash=sha('mark.png'),operation='fit',kind='image')
+        save('settings.json',x)
+        s.preview()
+        x['rights']['copy.png']['parentHash']='tampered'
+        self.reject(x,'stale parent')
+
+    def test_original_creative(self):
+        plan(self.home/'original')
+        start()
+        accept()
+        self.assertEqual(read('technical.json')['observed']['sources'],{})
+
+if __name__=='__main__':unittest.main()

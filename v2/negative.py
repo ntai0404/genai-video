@@ -1,5 +1,13 @@
 """D9. Run in isolation, never publish test fixtures."""
-import tempfile,os,shutil,subprocess as sp
+# Historical fault injection only. Use frozen readers in a separate process.
+import tempfile,os,shutil,subprocess as sp,sys,hashlib,json
+from pathlib import Path
+frozen=Path(__file__).resolve().parent
+tools=frozen/'jobs/moon/revisions/r2/variants/main/tools'
+for name in ('studio.py','contracts.py','sound.py'):
+    if hashlib.sha256((tools/name).read_bytes()).hexdigest()!=json.loads((frozen/'freeze.json').read_bytes())['pins'][name]:
+        raise ValueError('historical tool pin')
+sys.path.insert(0,str(tools))
 from contracts import *
 import sound as snd
 import studio as s

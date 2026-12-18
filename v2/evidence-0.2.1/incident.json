@@ -1,0 +1,42 @@
+{
+  "master": "011bd76b6d9a9e655f1ed069cb664c981f0b2b6b70dbb4be82fcb60bf775daf0",
+  "gate": "BLOCKED missing mandatory source classification",
+  "checks": [
+    {
+      "id": "ALIN-EN028",
+      "kind": "image",
+      "frames": [
+        144,
+        145
+      ],
+      "box": [
+        91,
+        56,
+        332,
+        484
+      ],
+      "reference": "159af7ccb1c91118a3995d8eb3c1f6b9d52d1f561ffbad086b57a6d2159c9a17",
+      "product": "629407",
+      "error": "ALIN-EN028 differs at frame 144 {'mae': 80.4318, 'correlation': -0.000336, 'badFraction': 0.764345}",
+      "verdict": "FAIL"
+    },
+    {
+      "id": "ALIN-EN052",
+      "kind": "image",
+      "frames": [
+        264,
+        265
+      ],
+      "box": [
+        91,
+        56,
+        332,
+        484
+      ],
+      "reference": "4781e452b49b16b16133033d56b4980ce3e2e83b6ed3eba48f1e19b5248516d7",
+      "product": "629440",
+      "error": "ALIN-EN052 differs at frame 264 {'mae': 71.9618, 'correlation': 0.046602, 'badFraction': 0.704477}",
+      "verdict": "FAIL"
+    }
+  ]
+}
