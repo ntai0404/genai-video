@@ -32,4 +32,4 @@
 - [x] Duyệt nháp, âm thanh, nối cảnh. Lưu nguyên nhân và phiên bản nếu cần sửa.
 - [x] Giải mã toàn bộ MP4, probe video và audio, kiểm khung đen, ảnh lặp, thời lượng, đồng bộ, nghe trọn tiếng và xem trực tiếp mẫu. Đánh giá kỹ thuật và sáng tạo riêng. Đối chiếu đối chứng âm tính.
 - [x] Gắn kết quả, giới hạn, hash, nguồn, chi phí quan sát được và lệnh tái chạy với từng bài. Không dùng bằng chứng thử nghiệm để tự duyệt production.
-- [ ] Rà diff, bảo toàn V0.1/V0.2.1, commit và xác minh remote cho checklist, source và bằng chứng phù hợp. Giữ gói media nội bộ tại máy.
+- [x] Rà diff, bảo toàn V0.1/V0.2.1, commit và xác minh remote cho checklist, source và bằng chứng phù hợp. Giữ gói media nội bộ tại máy.
