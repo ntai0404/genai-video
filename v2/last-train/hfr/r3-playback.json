@@ -1,0 +1,80 @@
+[
+  {
+    "ended": true,
+    "seconds": 8,
+    "muted": false,
+    "rate": 1,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 2,
+    "elapsedMs": 8087,
+    "fps": 60,
+    "sha256": "c1a2a72fa9201d0967c0488c3a7041ec82adae61ed0b014920ad0a9f0eee34dd",
+    "player": "145.0.7632.6"
+  },
+  {
+    "ended": true,
+    "seconds": 8,
+    "muted": false,
+    "rate": 1,
+    "audioBytes": 383089,
+    "total": 384,
+    "drops": 0,
+    "elapsedMs": 8072,
+    "fps": 48,
+    "sha256": "b2aadbff04afa25030d3cd9a863524b0bd57572e96803267c4b25f95e8f3c23e",
+    "player": "145.0.7632.6"
+  },
+  {
+    "ended": true,
+    "seconds": 8,
+    "muted": false,
+    "rate": 1,
+    "audioBytes": 383089,
+    "total": 384,
+    "drops": 0,
+    "elapsedMs": 8069,
+    "fps": 48,
+    "sha256": "b2aadbff04afa25030d3cd9a863524b0bd57572e96803267c4b25f95e8f3c23e",
+    "player": "145.0.7632.6"
+  },
+  {
+    "ended": true,
+    "seconds": 8,
+    "muted": false,
+    "rate": 1,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 0,
+    "elapsedMs": 8081,
+    "fps": 60,
+    "sha256": "c1a2a72fa9201d0967c0488c3a7041ec82adae61ed0b014920ad0a9f0eee34dd",
+    "player": "145.0.7632.6"
+  },
+  {
+    "ended": true,
+    "seconds": 8,
+    "muted": false,
+    "rate": 1,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 0,
+    "elapsedMs": 8062,
+    "fps": 60,
+    "sha256": "c1a2a72fa9201d0967c0488c3a7041ec82adae61ed0b014920ad0a9f0eee34dd",
+    "player": "145.0.7632.6"
+  },
+  {
+    "ended": true,
+    "seconds": 8,
+    "muted": false,
+    "rate": 1,
+    "audioBytes": 383089,
+    "total": 384,
+    "drops": 0,
+    "elapsedMs": 8064,
+    "fps": 48,
+    "sha256": "b2aadbff04afa25030d3cd9a863524b0bd57572e96803267c4b25f95e8f3c23e",
+    "player": "145.0.7632.6"
+  }
+]

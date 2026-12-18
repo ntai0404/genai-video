@@ -1,0 +1,526 @@
+{
+  "original": {
+    "file": "new/master.mp4",
+    "sha256": "f853df4bc88a94429b7a9da9e6da564c6475e8841637fb3cbaa4a2c4556a6e83",
+    "profile": {
+      "width": 1632,
+      "height": 918,
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "duration": "8.000000",
+      "nb_frames": "192",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 192,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae",
+    "wristOnSource": {
+      "celXY": [
+        [
+          317,
+          292
+        ],
+        [
+          432,
+          162
+        ],
+        [
+          432,
+          162
+        ],
+        [
+          445,
+          144
+        ],
+        [
+          445,
+          144
+        ],
+        [
+          335,
+          272
+        ]
+      ],
+      "up": 173.6,
+      "down": 168.8
+    }
+  },
+  "cleanFrames": 352,
+  "upscaleSeconds": 337.86,
+  "hfr48": {
+    "file": "r3-48\\master.mp4",
+    "sha256": "b2aadbff04afa25030d3cd9a863524b0bd57572e96803267c4b25f95e8f3c23e",
+    "profile": {
+      "width": 1632,
+      "height": 918,
+      "r_frame_rate": "48/1",
+      "avg_frame_rate": "48/1",
+      "time_base": "1/12288",
+      "duration": "8.000000",
+      "nb_frames": "384",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 384,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae",
+    "shots": [
+      {
+        "start": 0,
+        "end": 48,
+        "frameCount": 48,
+        "uniquePlateIds": 47
+      },
+      {
+        "start": 48,
+        "end": 78,
+        "frameCount": 30,
+        "uniquePlateIds": 19
+      },
+      {
+        "start": 78,
+        "end": 108,
+        "frameCount": 30,
+        "uniquePlateIds": 14
+      },
+      {
+        "start": 108,
+        "end": 160,
+        "frameCount": 52,
+        "uniquePlateIds": 37
+      },
+      {
+        "start": 160,
+        "end": 236,
+        "frameCount": 76,
+        "uniquePlateIds": 63
+      },
+      {
+        "start": 236,
+        "end": 274,
+        "frameCount": 38,
+        "uniquePlateIds": 38
+      },
+      {
+        "start": 274,
+        "end": 384,
+        "frameCount": 110,
+        "uniquePlateIds": 89
+      }
+    ],
+    "exposureSheet": "eae3667fb380eee9196666dfe42d166ee7fbb474afd26147d9223cee78ee63aa",
+    "wristOnSource": {
+      "celXY": [
+        [
+          277,
+          287
+        ],
+        [
+          312,
+          266
+        ],
+        [
+          338,
+          227
+        ],
+        [
+          369,
+          188
+        ],
+        [
+          389,
+          156
+        ],
+        [
+          389,
+          156
+        ],
+        [
+          399,
+          142
+        ],
+        [
+          399,
+          142
+        ],
+        [
+          398,
+          157
+        ],
+        [
+          372,
+          190
+        ],
+        [
+          338,
+          227
+        ],
+        [
+          317,
+          256
+        ],
+        [
+          277,
+          287
+        ]
+      ],
+      "up": 49.8,
+      "down": 50.6
+    },
+    "technical": "PASS",
+    "observed": {
+      "LUFS": -16.43,
+      "dBTP": -3.35,
+      "lagSamples": 0,
+      "black": [],
+      "longestStill": 1
+    },
+    "playback": [
+      {
+        "seconds": 8,
+        "elapsed_ms": 7997,
+        "ended": true,
+        "rate": 1,
+        "muted": false,
+        "audioBytes": 383089,
+        "total": 384,
+        "drops": 0,
+        "callbacks": 293,
+        "player": "Chromium 145.0.7632.6"
+      }
+    ],
+    "artistic": "BLOCKED",
+    "approval": "BLOCKED",
+    "observations": "17d08592d7cb4598ffdc02a2316d9644ff4819c82390990364dd52a5c75265d4",
+    "reviewChecks": {
+      "brief": "BLOCKED",
+      "acceptance:production-acting": "BLOCKED",
+      "acceptance:continuous-av-1x": "BLOCKED",
+      "shot:s1": "PASS",
+      "shot:s2": "PASS",
+      "shot:s3": "PASS",
+      "shot:s4": "PASS",
+      "shot:s5": "PASS",
+      "shot:s6": "PASS",
+      "shot:s7": "PASS",
+      "required:recognition": "PASS",
+      "required:rush": "PASS",
+      "required:splash": "PASS",
+      "required:arrival": "PASS",
+      "required:answer": "PASS",
+      "required:farewell": "PASS",
+      "required:after": "PASS",
+      "audio": "PASS"
+    },
+    "repeatedDrops": [
+      0,
+      0,
+      0
+    ]
+  },
+  "hfr60": {
+    "file": "r3-60\\master.mp4",
+    "sha256": "c1a2a72fa9201d0967c0488c3a7041ec82adae61ed0b014920ad0a9f0eee34dd",
+    "profile": {
+      "width": 1632,
+      "height": 918,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "time_base": "1/15360",
+      "duration": "8.000000",
+      "nb_frames": "480",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 480,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae",
+    "shots": [
+      {
+        "start": 0,
+        "end": 60,
+        "frameCount": 60,
+        "uniquePlateIds": 53
+      },
+      {
+        "start": 60,
+        "end": 98,
+        "frameCount": 38,
+        "uniquePlateIds": 21
+      },
+      {
+        "start": 98,
+        "end": 135,
+        "frameCount": 37,
+        "uniquePlateIds": 14
+      },
+      {
+        "start": 135,
+        "end": 200,
+        "frameCount": 65,
+        "uniquePlateIds": 38
+      },
+      {
+        "start": 200,
+        "end": 295,
+        "frameCount": 95,
+        "uniquePlateIds": 65
+      },
+      {
+        "start": 295,
+        "end": 343,
+        "frameCount": 48,
+        "uniquePlateIds": 48
+      },
+      {
+        "start": 343,
+        "end": 480,
+        "frameCount": 137,
+        "uniquePlateIds": 98
+      }
+    ],
+    "exposureSheet": "20b06ea675bb773bff515f887e3b9a94c0bf37af330b00c082d1e44e3fcd083e",
+    "wristOnSource": {
+      "celXY": [
+        [
+          277,
+          287
+        ],
+        [
+          312,
+          266
+        ],
+        [
+          338,
+          227
+        ],
+        [
+          369,
+          188
+        ],
+        [
+          369,
+          188
+        ],
+        [
+          389,
+          156
+        ],
+        [
+          389,
+          156
+        ],
+        [
+          399,
+          142
+        ],
+        [
+          399,
+          142
+        ],
+        [
+          398,
+          157
+        ],
+        [
+          398,
+          157
+        ],
+        [
+          372,
+          190
+        ],
+        [
+          338,
+          227
+        ],
+        [
+          317,
+          256
+        ],
+        [
+          312,
+          266
+        ],
+        [
+          277,
+          287
+        ]
+      ],
+      "up": 49.8,
+      "down": 50.2
+    },
+    "technical": "PASS",
+    "observed": {
+      "LUFS": -16.43,
+      "dBTP": -3.35,
+      "lagSamples": 0,
+      "black": [],
+      "longestStill": 2
+    },
+    "playback": [
+      {
+        "seconds": 8,
+        "elapsed_ms": 8111,
+        "ended": true,
+        "rate": 1,
+        "muted": false,
+        "audioBytes": 383089,
+        "total": 480,
+        "drops": 1,
+        "callbacks": 415,
+        "player": "Chromium 145.0.7632.6"
+      }
+    ],
+    "artistic": "BLOCKED",
+    "approval": "BLOCKED",
+    "observations": "3a9df26201268402118878d237874e735b77307fd2b142efd144140601847761",
+    "reviewChecks": {
+      "brief": "BLOCKED",
+      "acceptance:production-acting": "BLOCKED",
+      "acceptance:continuous-av-1x": "BLOCKED",
+      "shot:s1": "PASS",
+      "shot:s2": "PASS",
+      "shot:s3": "PASS",
+      "shot:s4": "PASS",
+      "shot:s5": "PASS",
+      "shot:s6": "PASS",
+      "shot:s7": "PASS",
+      "required:recognition": "PASS",
+      "required:rush": "PASS",
+      "required:splash": "PASS",
+      "required:arrival": "PASS",
+      "required:answer": "PASS",
+      "required:farewell": "PASS",
+      "required:after": "PASS",
+      "audio": "PASS"
+    },
+    "repeatedDrops": [
+      2,
+      0,
+      0
+    ]
+  },
+  "pair": {
+    "file": "R3-24-60.mp4",
+    "sha256": "48c39a04116bfe4cf82b3edef084bee5848ed783d1a57199d332c6cc6930a3e9",
+    "profile": {
+      "width": 1920,
+      "height": 600,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "time_base": "1/15360",
+      "duration": "8.000000",
+      "nb_frames": "480",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 480,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae"
+  },
+  "joinRestoredRaw": [
+    "e04c072399d86e7cf48f34ffcbb65466ee8e953282dec20c5d39de9e109fc11c",
+    "7eb35304cf31230a74beec501ff4b5a4b435f2df6232a2b130b4570d0e4d4b26"
+  ],
+  "extraFrames": 45,
+  "extraUpscaleSeconds": 41.49
+}

@@ -1,5 +1,7 @@
 # Chuyến cuối · thử lại chuyển động và chất lượng nét
 
+Xem [bản thử 60 và 48 fps tiếp theo](hfr/README.md) để so sánh với bản 24 fps dưới đây.
+
 - [x] Chốt đối chứng R4, Hồi âm B và điều kiện bác bỏ trước khi render.
 - [x] Thử lấy tư thế từ chuyển động thật, kiểm tra nhịp vai, khuỷu, tay, đầu, chân của đoạn chạy.
 - [x] Vẽ lại bằng công cụ native, kiểm tra nhân dạng, hướng và thứ tự động tác.
