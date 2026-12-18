@@ -1,0 +1,54 @@
+[
+  {
+    "seconds": 8,
+    "ended": true,
+    "rate": 1,
+    "muted": false,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 0,
+    "elapsedMs": 8051,
+    "file": "r5-acting/master.mp4",
+    "player": "145.0.7632.6",
+    "sha256": "e646f3686f1391617a093751d65cf0f81a6cc14935c623965abc8fe8ea5b9745"
+  },
+  {
+    "seconds": 8,
+    "ended": true,
+    "rate": 1,
+    "muted": false,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 1,
+    "elapsedMs": 8028,
+    "file": "R3-R5-60.mp4",
+    "player": "145.0.7632.6",
+    "sha256": "27fed1e9977ea1028fba7f968195962f041869cac285376d352db168fa17bc92"
+  },
+  {
+    "seconds": 8,
+    "ended": true,
+    "rate": 1,
+    "muted": false,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 0,
+    "elapsedMs": 8055,
+    "file": "r5-acting/master.mp4",
+    "player": "145.0.7632.6",
+    "sha256": "e646f3686f1391617a093751d65cf0f81a6cc14935c623965abc8fe8ea5b9745"
+  },
+  {
+    "seconds": 8,
+    "ended": true,
+    "rate": 1,
+    "muted": false,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 0,
+    "elapsedMs": 8057,
+    "file": "r5-acting/master.mp4",
+    "player": "145.0.7632.6",
+    "sha256": "e646f3686f1391617a093751d65cf0f81a6cc14935c623965abc8fe8ea5b9745"
+  }
+]

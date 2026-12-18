@@ -1,0 +1,345 @@
+{
+  "r3": {
+    "file": "r3-60/master.mp4",
+    "sha256": "c1a2a72fa9201d0967c0488c3a7041ec82adae61ed0b014920ad0a9f0eee34dd",
+    "profile": {
+      "width": 1632,
+      "height": 918,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "time_base": "1/15360",
+      "duration": "8.000000",
+      "nb_frames": "480",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 480,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae"
+  },
+  "r4": {
+    "file": "r4-acting/master.mp4",
+    "sha256": "b12b2a39a580203075be146de3c5dd934af0aa0794229182091b076b4795063f",
+    "profile": {
+      "width": 1632,
+      "height": 918,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "time_base": "1/15360",
+      "duration": "8.000000",
+      "nb_frames": "480",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 480,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae"
+  },
+  "comparison": {
+    "file": "R3-R4-60.mp4",
+    "sha256": "c6d61af61302cb5fae7cb2add6702e99d36a87ecd3255887c16036cb466a90dd",
+    "profile": {
+      "width": 1920,
+      "height": 600,
+      "r_frame_rate": "60/1",
+      "avg_frame_rate": "60/1",
+      "time_base": "1/15360",
+      "duration": "8.000000",
+      "nb_frames": "480",
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0,
+        "multilayer": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc62.11.100 libx264"
+      }
+    },
+    "checkedPTS": 480,
+    "audio": "7419beb59357aaf01831905ab2b9210115daf3f01bb7525ac6e28c8e7d0eedae"
+  },
+  "technical": "PASS",
+  "cuts": [
+    0,
+    24,
+    60,
+    98,
+    135,
+    200,
+    295,
+    343,
+    382,
+    480
+  ],
+  "retainedFrames": 167,
+  "maxRetainedLumaMAE": 1.276,
+  "maxRetimedLumaMAE": 1.2,
+  "restoration": {
+    "lift-clean": [
+      41,
+      47.42
+    ],
+    "acting-clean": [
+      153,
+      179.59
+    ]
+  },
+  "stanceLayout": [
+    {
+      "frames": [
+        71,
+        83
+      ],
+      "plannedSole": [
+        924,
+        790
+      ]
+    },
+    {
+      "frames": [
+        88,
+        97
+      ],
+      "plannedSole": [
+        1479,
+        790
+      ]
+    }
+  ],
+  "audioVideo": {
+    "black": [],
+    "longestStill": 2,
+    "LUFS": -16.43,
+    "dBTP": -3.35,
+    "audioSamples": 384000,
+    "channels": 2,
+    "lagSamples": 0
+  },
+  "assets": 55,
+  "art": {
+    "keys": "d707bae4a5bbb0b1fd4226b579510742a18a2c631d663a899c680b4a41d0509e",
+    "dash": "d7c6f91280bb1dc86f352903a8e2f6c411adc3b19a37e70912505f630636515f",
+    "glint": "64c6e055f39a71bc906fbd4f21cdbc2c62e1f2d9023192652b77fb154ae7519b",
+    "breath": "34518400b6296c36f00ae5290f97d4a6dadb20dcac988de0c621b6c57adf8f74",
+    "resolve": "e91517ae7263067adbf02080b2411de2455c433ace3c107b0c9e8cf24370e18f",
+    "reach": "ae1b0821b48ce7762915ec4ed1fc36c5611a81e9ece5ee0cf82d6418a8c753bb",
+    "fingers": "0efece13562f1951c8cd3e7a4e9c8e8e94c56bfec0ff567a78db8866fffcf636"
+  },
+  "sheet": "c6084ef3d0ffd95fde9cba14604522cb221bcfda975b1bb70d55903f22d2dca3",
+  "playback": {
+    "seconds": 8,
+    "elapsed_ms": 7991,
+    "ended": true,
+    "rate": 1,
+    "muted": false,
+    "audioBytes": 383089,
+    "total": 480,
+    "drops": 2,
+    "callbacks": 408,
+    "player": "Chromium 145.0.7632.6",
+    "sha256": "b12b2a39a580203075be146de3c5dd934af0aa0794229182091b076b4795063f"
+  },
+  "artistic": "FAIL",
+  "approval": "BLOCKED",
+  "checks": {
+    "brief": {
+      "verdict": "FAIL",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đủ nội dung, diễn xuất còn lỗi mở bàn tay và mưa phủ dọc mặt."
+    },
+    "acceptance:production-acting": {
+      "verdict": "FAIL",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Khung 176–177 đổi quá nhanh từ tay gập sang bàn tay mở. Mưa che đường nét khi chạy."
+    },
+    "acceptance:continuous-av-1x": {
+      "verdict": "BLOCKED",
+      "evidenceLevel": "NOT_TESTED",
+      "finding": "Phát có tiếng ở tốc độ 1× bằng Chromium, đọc ảnh mẫu và nghe toàn bộ tiếng riêng. Chưa có người xem nghe đồng thời liên tục."
+    },
+    "shot:s1": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cô cúi đầu, kẹp đỏ và khăn còn rõ.",
+      "shot": "s1",
+      "frame": 12
+    },
+    "shot:s2": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Mắt mở và đổi hướng, bóng nhỏ người chạy lọt trong mống mắt.",
+      "shot": "s2",
+      "frame": 54
+    },
+    "shot:s3": {
+      "verdict": "FAIL",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Mưa tạo vạch dọc đi qua cả thân người chạy, làm mất chiều sâu.",
+      "shot": "s3",
+      "frame": 80
+    },
+    "shot:s4": {
+      "verdict": "FAIL",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Gót chạm mặt nước có phản chiếu, vệt mưa dài xuyên giày.",
+      "shot": "s4",
+      "frame": 105
+    },
+    "shot:s5": {
+      "verdict": "FAIL",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Mở ngón quá nhanh từ 176 sang 177. Bờ vai và nụ cười giữ được.",
+      "shot": "s5",
+      "frame": 177
+    },
+    "shot:s6": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cô mỉm cười, đưa tay lên, đầu ngón sáng cạnh cửa kính.",
+      "shot": "s6",
+      "frame": 269
+    },
+    "shot:s7": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Tàu đang đi, tay anh khép dần. Ngón cái hơi mềm.",
+      "shot": "s7",
+      "frame": 326
+    },
+    "shot:s8": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Hạ cằm khi ánh đèn qua, mắt nhắm trước khi đổi góc.",
+      "shot": "s8",
+      "frame": 381
+    },
+    "shot:s9": {
+      "verdict": "FAIL",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đường mưa kéo dài bất thường trên cằm, cổ, tóc dù thấy mắt mở và khóe môi nâng nhẹ.",
+      "shot": "s9",
+      "frame": 453
+    },
+    "required:recognition": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Mắt nhìn về trái, thấy bóng chạy.",
+      "shot": "s2",
+      "frame": 50
+    },
+    "required:rush": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Dáng nghiêng và vạt áo, hai chân đạp về trước.",
+      "shot": "s3",
+      "frame": 82
+    },
+    "required:splash": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Có bọt sáng dưới hai giày.",
+      "shot": "s4",
+      "frame": 121
+    },
+    "required:arrival": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Anh khom vai, cúi đầu thở.",
+      "shot": "s5",
+      "frame": 150
+    },
+    "required:answer": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cô đáp lại với tay giơ cao.",
+      "shot": "s6",
+      "frame": 269
+    },
+    "required:farewell": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cửa sổ sắp khuất về mép trái.",
+      "shot": "s7",
+      "frame": 333
+    },
+    "required:after": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Ngước lên cười khi lọn tóc hạ xuống.",
+      "shot": "s9",
+      "frame": 473
+    },
+    "audio": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đã nghe riêng tám giây. Tiếng mưa, nhạc gõ, bước và tiếng trầm theo đoàn tàu, không thoại, không nghe vỡ. PCM trùng R3."
+    }
+  }
+}

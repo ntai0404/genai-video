@@ -1,5 +1,7 @@
 # Chuyến cuối · thử lại chuyển động và chất lượng nét
 
+Xem [R5 diễn xuất](acting/README.md) để đối chiếu R3 và R5 cùng 60 fps.
+
 Xem [bản thử 60 và 48 fps tiếp theo](hfr/README.md) để so sánh với bản 24 fps dưới đây.
 
 - [x] Chốt đối chứng R4, Hồi âm B và điều kiện bác bỏ trước khi render.
