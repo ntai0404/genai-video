@@ -1,5 +1,7 @@
 # Kiểm tra sản xuất sau đánh giá kiến trúc
 
+Lần [thử lại Chuyến cuối sau R4](last-train/README.md) đã giảm cú nhảy khi ngẩng mặt và làm rõ đường nét. Diễn xuất vẫn FAIL, kiểm nghe nhìn đồng thời BLOCKED. Giữ nguyên kết quả các bản cũ bên dưới.
+
 Mốc 39a068a. Chỉ kiểm thử nội bộ. Giữ công cụ dùng chung, chọn kỹ thuật theo nội dung và tài nguyên. Trước khi làm, chốt từng phép kiểm và lưu kết quả thực tế tại đây.
 
 - [x] Đối chứng trước và sau cho AR-01. Tên engine tùy ý không chứng minh năng lực, kể cả ở từng shot. Xác minh bằng chứng ngay cả khi duyệt lại.

@@ -1,0 +1,19 @@
+{
+  "sprint": {
+    "prompt": "Create ONE precise 16:9 cinematic Japanese hand drawn anime cel animation sprite sheet for compositing. Image 1 gives exactly NINE sequential shoulder/elbow positions in a 3 COLUMN × 3 ROW GRID. Image 2 is the character sheet ONLY. Redraw ONLY the same young adult man in an urgent desperate wet sprint to catch a train, always facing SCREEN RIGHT, pure side PROFILE, all nine cells. He has soaked loose dark navy-black suit blazer with lapels flapping behind him to screen left, unbuttoned pale cream shirt collar, NO tie, wet tousled short black hair swept backwards, amber brown eyes fixed ahead, open lips panting. Use film-quality fine organic dark ink, very detailed face, clean consistent silhouette, precise luminous amber rim light on wet hair and dark indigo jacket, cool blue twilight reflected light, pale warm skin in shadow. Match the second image's rich colors and level of detail. Absolutely no scenery. Flat uniform pure bright chroma green #18db57 covering entire background for keying, zero green spill, zero ground shadow. Only the man. Each cel is cropped across hips by the bottom edge of its panel. Head fully inside cell with green gap above hair. Draw equal rectangular panels exactly touching at thirds with no lines, borders, labels, numbers, margins or text. Fixed medium shot head to waist in every cell. Maintain scale, eye and head size. \nPOSE RULE: the BLUE arm in guide 1 is his ANATOMICAL RIGHT ARM, always closest to camera and IN FRONT of torso, use DARK NAVY suit fabric on both sleeves. Copy each pose in that precise order. Row one: right elbow drives BEHIND his back and his left FIST far forward, first sinking then springing up. Second row: his RIGHT elbow sweeps down in front of jacket across side of ribs, right fist passing low at belt, then his right fist sweeps FORWARD toward chin, left arm simultaneously retracts behind back. Bottom row: his RIGHT fist AHEAD OF HIM near chin, then swings back down past the ribs to his belt and finally his elbow is starting behind back again. Distinct varying angles of arms. Lively overlapping motion of coat tails and bouncing hair. No duplicates. This is a frame sequence to cut up into a film. Only right-facing profile, not toward viewer.",
+    "references": [
+      "guide.png",
+      "platform.png"
+    ],
+    "start": "2026-12-18 12:15:26 UTC",
+    "end": "2026-12-18 12:16:32 UTC"
+  },
+  "station": {
+    "prompt": "Use the reference art only to match the painted cinematic night station environment and color palette. Generate one seamless wide anime background painting (a single 2.4 to 1 ultrawide scope landscape background plate) for a camera tracking laterally very fast with a running person who will be added separately. Empty Japanese commuter railway platform on a night of rain in early autumn. Camera at chest height looking straight ACROSS the tracks, perfectly perpendicular, elevation view of the OPPOSITE platform, its long shelter and glass wall, a ribbon of amber sodium roof lamps and turquoise dark blue pillars at regular intervals, bokeh with one red signal dot at extreme right, warm amber waiting room windows glittering and blurred deep sapphire city in distance. Love and loneliness. Very dark cobalt shadows, gold hot halos and filmic aerial perspective. Rich painterly luminous theatrical Japanese animation environment matching the reference. Slight horizontal directional blur from tracking. All horizontal lines strictly horizontal, no vanishing point. No objects close to the camera. No characters, absolutely no people, no train, no lettering, no clocks, no text or signs, no overlays, no grid, no splits, no foreground raindrops or rain streaks (rain added later). Fill entire picture. A single EMPTY environment.",
+    "references": [
+      "platform.png"
+    ],
+    "start": "2026-12-18 12:15:33 UTC",
+    "end": "2026-12-18 12:16:37 UTC"
+  }
+}

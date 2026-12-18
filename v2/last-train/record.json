@@ -1,0 +1,281 @@
+{
+  "technical": "PASS",
+  "acting": "FAIL",
+  "continuousAV": "BLOCKED",
+  "delivery": "BLOCKED",
+  "playback": {
+    "seconds": 8,
+    "elapsed_ms": 8024,
+    "ended": true,
+    "rate": 1,
+    "muted": false,
+    "audioBytes": 383089,
+    "total": 192,
+    "drops": 0,
+    "callbacks": 192,
+    "player": "Chromium 145.0.7632.6",
+    "sha256": "f853df4bc88a94429b7a9da9e6da564c6475e8841637fb3cbaa4a2c4556a6e83"
+  },
+  "observed": {
+    "LUFS": -16.43,
+    "dBTP": -3.35,
+    "lagSamples": 0,
+    "seconds": "8.000000",
+    "pixels": [
+      1632,
+      918
+    ],
+    "fps": "24/1",
+    "frames": 192
+  },
+  "identicalDecodedAudio": true,
+  "portrait": {
+    "R4": {
+      "sha256": "29a86aa2d72f75934a56b1388248f2310c07964a21c767b71328c5b7004968f8",
+      "first": 168,
+      "xy": [
+        [
+          383,
+          291
+        ],
+        [
+          385,
+          296
+        ],
+        [
+          386,
+          301
+        ],
+        [
+          385,
+          306
+        ],
+        [
+          388,
+          309
+        ],
+        [
+          388,
+          309
+        ],
+        [
+          388,
+          309
+        ],
+        [
+          388,
+          309
+        ],
+        [
+          388,
+          309
+        ],
+        [
+          332,
+          178
+        ],
+        [
+          330,
+          173
+        ],
+        [
+          332,
+          169
+        ],
+        [
+          332,
+          163
+        ],
+        [
+          332,
+          159
+        ],
+        [
+          332,
+          153
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ],
+        [
+          335,
+          152
+        ]
+      ],
+      "peak": 142.47,
+      "transition": 176
+    },
+    "test": {
+      "sha256": "f853df4bc88a94429b7a9da9e6da564c6475e8841637fb3cbaa4a2c4556a6e83",
+      "first": 168,
+      "xy": [
+        [
+          386,
+          301
+        ],
+        [
+          386,
+          306
+        ],
+        [
+          388,
+          310
+        ],
+        [
+          388,
+          310
+        ],
+        [
+          387,
+          306
+        ],
+        [
+          384,
+          297
+        ],
+        [
+          382,
+          288
+        ],
+        [
+          378,
+          275
+        ],
+        [
+          370,
+          251
+        ],
+        [
+          362,
+          229
+        ],
+        [
+          355,
+          213
+        ],
+        [
+          351,
+          206
+        ],
+        [
+          345,
+          198
+        ],
+        [
+          340,
+          192
+        ],
+        [
+          335,
+          184
+        ],
+        [
+          331,
+          178
+        ],
+        [
+          330,
+          169
+        ],
+        [
+          330,
+          162
+        ],
+        [
+          331,
+          159
+        ],
+        [
+          334,
+          156
+        ],
+        [
+          334,
+          151
+        ],
+        [
+          334,
+          151
+        ],
+        [
+          334,
+          150
+        ],
+        [
+          334,
+          150
+        ]
+      ],
+      "peak": 25.3,
+      "transition": 175
+    },
+    "same_decoded_pcm": true
+  },
+  "upscale": {
+    "clean": {
+      "seconds": 129.41,
+      "frames": 144
+    },
+    "retakes": {
+      "seconds": 48.22,
+      "frames": 54
+    },
+    "contacts": {
+      "seconds": 6.12,
+      "frames": 6
+    }
+  },
+  "sha256": {
+    "raw/127_03.bvh": "345910174422668dfc6785a43f233b7aa4db9ad78ea277eaa53ca7855c3c80c6",
+    "art/guide.png": "91b7e710db1e3b05bdaed683cd157802652bbfe99314ab9b60d23af0ded496f8",
+    "art/platform.png": "60cbac3ebeb25382ebb9133b7b009aa9dbeee8f783279503f6d600352f21b5cf",
+    "art/sprint.png": "663334a4b681ee54df99aa5c9686a9c82ea44338c383f5a236fd73637e8ffcb9",
+    "art/station.png": "d7ab588955154e1259eb4f7b6c9691377356a69db9366fce605ea1995126b9b0",
+    "raw/restore.glsl": "67ea3ed26539e8de3b7d307688535d2ff17e8d147e11dda0247da7770dbecf41",
+    "raw/up.glsl": "716e02098a68f0d648761f2b96b4dd139e1cb09b174bb369fca3aa34328fff7e",
+    "raw/realesr.zip": "abc02804e17982a3be33675e4d471e91ea374e65b70167abc09e31acb412802d",
+    "qa/exposures.txt": "44ab146dc8a8ab07eef528dfc1c9762467bf709b0de2957fe5641457394d1562",
+    "qa/tracking.json": "9d7aa9893a536497a3ecd5d96e24ecff1b820541b4de6aabd4e447dd0cf9a95a",
+    "new/settings.json": "de41e9e480df1c2e49f0f7289ce9905ee24b5de137675410b8a557e46cde394a",
+    "new/observations.json": "5e35772e250edfdfa1c9bbf09d3a221b9410a4e743bb0ccd684326f6dabb19c4",
+    "new/technical.json": "efefbee54adc3e3c1394ef88248665e7658b7bc28cae6eab3bd38e86258701fb",
+    "new/mix.wav": "19318ccff17ee87ac8c3b7a87ae6bf55eb9e62c4e2074b18d011135d338cf02b",
+    "new/artistic.md": "19f0c24a09486e67f4b28dcb002535b9d661ac3b7259c6f7429760ef50fe2b71",
+    "play/new-play/log.json": "eae1ac79116d3708658daef1a2124007dc4f5344aa9480a30a237ca077453c61",
+    "qa/detail-rgb.png": "03ec2e37586b59361c3a654ac613151bf925c96fb4cadbccf19a362ae929f952",
+    "qa/detail-master.png": "07a766a6dcdec50c134c2f4b58b4e385d7b8f41db37a5da7a7a7861f556e525f",
+    "qa/lift-master.png": "154267d238e5e8dccdc2493d187ad9770984bb2fd0bf0cd5ea37a57851447f13",
+    "../production-check/reel4/master.mp4": "29a86aa2d72f75934a56b1388248f2310c07964a21c767b71328c5b7004968f8",
+    "new/master.mp4": "f853df4bc88a94429b7a9da9e6da564c6475e8841637fb3cbaa4a2c4556a6e83",
+    "AB.mp4": "7f5ca79dc3427d86368c6aeb8b49f075edbeea0690eb2f640f5370e5ea7c4f7f"
+  }
+}
