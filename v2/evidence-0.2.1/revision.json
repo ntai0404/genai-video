@@ -1,11 +1,11 @@
 {
-  "jobId": "media-final",
+  "jobId": "media-qa",
   "revision": "r1",
   "variantId": "main",
   "schemaVersion": 2,
-  "before": "43e054eaf88f62eb16dee5e6b571fa94ccfb431fd6714105e0883a9b82479088",
-  "after": "43e054eaf88f62eb16dee5e6b571fa94ccfb431fd6714105e0883a9b82479088",
-  "visual": "bf98a819ff232786baa8d5957dd2f037367dcfe40d7b86578e74a678b727ae28",
+  "before": "66180b8eebe838ba1c80c35db4074c2901cdcda6b20df763be46e1bb1fb89cda",
+  "after": "66180b8eebe838ba1c80c35db4074c2901cdcda6b20df763be46e1bb1fb89cda",
+  "visual": "6ba2701a9500455d7a86e54cf97272f2abef84a99135813ae860d44836857845",
   "visualHash": "a8f8365174f787ae9a5200fcd3e38984b64c868908236e0bb89650bc060bedb0",
   "master": "4e6552a5271a5976e3d1b31d30806e64a47581f4c50ac24ac5afedc2d263c5eb",
   "inputs": {
@@ -41,8 +41,8 @@
     "tools/skills/07-qa/SKILL.md": "tool",
     "tools/skills/08-deliver/SKILL.md": "tool"
   },
-  "at": "2026-12-18T04:49:39.851676+00:00",
-  "seconds": 5.3599999999999,
+  "at": "2026-12-18T05:41:01.935458+00:00",
+  "seconds": 8.0,
   "reuse": false,
   "status": "REVIEW"
 }

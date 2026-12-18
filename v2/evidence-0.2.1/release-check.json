@@ -1,0 +1,75 @@
+{
+  "source": "51049ed4e34514880bfbe39d34e2dd2c56e31f55919e7f4f0b34ef1698cb9f50",
+  "master": "6160e0d01edf5b11b599fea10a06bfa33f2ce4d2c5503652e526759b2c45ddcb",
+  "technical": "6234b407dc69d9cbf7ca90b2362310293e6c1712b20f0e4cac99d12be094e7e7",
+  "sheet": "69d2c83fcbe5ba0f14c850f13c8751f1fc8ced588916602dd5018e4c20b04302",
+  "studio": "efaccb1198e1e08c07b3ad8ed2c546ed74b8d5ebd0c28bbd2dd58d51b2d34598",
+  "contract": "1be63f17d412d0b9e4995b3dff3b9cd6ef3400cf297ead8849010bf7e8e0d9ea",
+  "license": "UNKNOWN",
+  "scope": "internal",
+  "publication": "NOT_ASSESSED",
+  "cases": [
+    {
+      "test": "distribution",
+      "step": "permitted",
+      "result": "BLOCKED",
+      "message": "distribution scope"
+    },
+    {
+      "test": "unknown-license",
+      "step": "permitted",
+      "result": "BLOCKED",
+      "message": "distribution not verified"
+    },
+    {
+      "test": "verified",
+      "step": "review",
+      "code": 0,
+      "message": "",
+      "unchanged": true
+    },
+    {
+      "test": "verified",
+      "step": "gate",
+      "code": 0,
+      "message": "{'jobId': 'independent-earth', 'variantId': 'still', 'revision': 'r3', 'master': '6160e0d01edf5b11b599fea10a06bfa33f2ce4d2c5503652e526759b2c45ddcb', 'before': '1881f7e87b77dcb2074bf73fb20fe44ae5672f216e19f93337315b265f2916d2', 'renderRecord': 'a937f888b599f38bea5803ee85780ec74e6412614cdde5273a049db8406cd33e'}",
+      "unchanged": true
+    },
+    {
+      "test": "missing-metrics",
+      "step": "review",
+      "code": 1,
+      "message": "ValueError: technical measurements",
+      "unchanged": true
+    },
+    {
+      "test": "missing-metrics",
+      "step": "gate",
+      "code": 1,
+      "message": "ValueError: technical measurements",
+      "unchanged": true
+    },
+    {
+      "test": "wrong-sample",
+      "step": "review",
+      "code": 1,
+      "message": "ValueError: decoded sample evidence",
+      "unchanged": true
+    },
+    {
+      "test": "wrong-sample",
+      "step": "gate",
+      "code": 1,
+      "message": "ValueError: decoded sample evidence",
+      "unchanged": true
+    },
+    {
+      "test": "swapped",
+      "step": "gate",
+      "code": 1,
+      "message": "ValueError: hash",
+      "unchanged": true
+    }
+  ],
+  "approval": "5d673b4acc93278ab528e279879f4cd156b3423de757844778ff0ffd7d7e4c5f"
+}

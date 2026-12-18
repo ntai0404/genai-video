@@ -40,33 +40,40 @@ def passed(record):
     return record.get('verdict')=='PASS' and record.get('evidenceLevel')=='VERIFIED'
 
 def permitted(asset,scope):
+    """Source verdicts concern identity. Internal QA never certifies publication rights."""
     from datetime import datetime,timezone
-    for k in 'source license credit entity edition rightsEvidence publisher acquiredAt'.split():
-        need(known(asset.get(k)),'rights missing '+k)
-    need(isinstance(asset.get('scope'),list) and scope in asset['scope'],'rights scope')
-    need(asset['license'] in ('author','CC0','public-domain','permission','licensed'),'rights basis')
-    need(asset.get('channel') and asset.get('origin') and asset.get('kind'),'missing provenance')
-    need(passed(asset) and asset.get('bundle') is True,'rights clearance and bundling')
+    for k in 'source entity edition publisher acquiredAt channel origin kind'.split():
+        need(known(asset.get(k)),'missing provenance '+k)
+    need(passed(asset),'source verification')
     now=datetime.now(timezone.utc)
     need(datetime.fromisoformat(asset['acquiredAt'])<=now,'acquisition time')
-    if asset.get('expires') is not None:
-        need(datetime.fromisoformat(asset['expires'])>now,'rights expired')
     channel,origin=asset['channel'],asset['origin']
     need(channel in ('user','external','local','session'),'acquisition channel')
     need(origin in ('original','derived','authored','generated'),'unknown provenance')
     need(asset['kind'] in ('image','audio','video','text','support'),'asset kind')
     need(origin!='original' or channel!='session','session substitute')
     need(channel!='external' or asset['source'].startswith('https://') or known(asset.get('locatorId')),'external citation')
-    need(asset['license']!='author' or (channel in ('session','local') and origin=='authored'),'rights authorship')
-    need(origin!='generated' or asset['license'] in ('permission','licensed'),'generated clearance')
-    need(isinstance(asset.get('allowed'),list) and asset['allowed'] and all(known(v) for v in asset['allowed']),'permitted operations')
+    if 'allowed' in asset:
+        need(isinstance(asset['allowed'],list) and all(known(v) for v in asset['allowed']),'transformation list')
     for field in ('source','rightsEvidence'):
-        v=asset[field].lower()
+        v=(asset.get(field) or '').lower()
         need(not any(k in v for k in ('token=','signature=','sig=','api_key=','password=','x-amz-')),'private locator')
         if '://' in v:
             from urllib.parse import urlsplit
             u=urlsplit(v)
             need(u.scheme=='https' and u.hostname and u.username is None,'public locator')
+    if scope=='internal':
+        return
+    # Separate review of an explicit distribution scope. Studio has no publish action.
+    need(isinstance(asset.get('scope'),list) and scope in asset['scope'],'distribution scope')
+    need(known(asset.get('license')) and known(asset.get('rightsEvidence')) and
+         asset.get('bundle') is True and asset.get('distributionVerified') is True,'distribution not verified')
+    if asset.get('expires') is not None:
+        need(datetime.fromisoformat(asset['expires'])>now,'distribution expired')
+
+def transformation(asset,operation):
+    # "allowed" constrains editing for fidelity. No license metadata is required.
+    need(known(operation) and (not asset.get('allowed') or operation in asset['allowed']),'transformation')
 
 def grounding(b,t,rows):
     assets={a['id']:a for a in rows}
@@ -80,7 +87,7 @@ def grounding(b,t,rows):
             seen.add(a['id'])
             parent=assets.get(a.get('parent'))
             need(parent and a.get('parentHash')==parent['sha256'],'missing or stale parent')
-            need(a.get('operation') in parent['allowed'],'unauthorized derivative')
+            transformation(parent,a.get('operation'))
             a=parent
     required=b['required']
     uses=b.get('grounding',[])
@@ -104,7 +111,8 @@ def grounding(b,t,rows):
             need(asset['origin']=='original' and asset['channel']!='session','original required')
         for k in ('sha256','entity','edition','kind'):
             need(u.get(k)==asset[k],'source mismatch '+k)
-        need(known(u.get('traits')) and u.get('operation') in asset['allowed'],'traits or transformation')
+        need(known(u.get('traits')),'source traits')
+        transformation(asset,u.get('operation'))
         start,end=u['frames']
         need(type(start)==type(end)==int and shot['in']<=start<end<=shot['out'],'usage interval')
         kind=u['kind']
@@ -142,10 +150,13 @@ def validate(root,docs,scope='internal',*,historical=False):
         need(good,k)
     n=tick(p['seconds'],p['fps'])
     need(n and abs(Q(n)/Q(p['fps'])-Q(p['seconds']))<=Q(str(p['tolerance'])),'duration')
+    if not historical and scope=='internal':
+        need(a.get('scope')=='internal' and a.get('publication')=='NOT_ASSESSED','internal asset manifest')
     ids=unique(a['assets'])
     for r in a['assets']:
-        fields(r,'source path sha256 license scope credit')
+        fields(r,'source path sha256')
         if historical:
+            fields(r,'license scope credit')
             need(scope in r['scope'] and known(r['license']),'historical rights')
         else:need(b['usage']==scope,'job scope')
         need(sha(local(root,r['path']))==r['sha256'],'hash')

@@ -1,0 +1,279 @@
+{
+  "revision": "r2",
+  "parentMaster": "011bd76b6d9a9e655f1ed069cb664c981f0b2b6b70dbb4be82fcb60bf775daf0",
+  "scope": "internal",
+  "publication": "NOT_ASSESSED",
+  "status": "DELIVERED",
+  "master": "259a9536046cdf92dbc064b5a9afeeb3e0a6a936cd788618ba04f41d1ebe4de1",
+  "bytes": 2095735,
+  "manifestHash": "46280b14fb97387a98124c5712424bf69f58b5880d6d10f6c03c2b0871542982",
+  "studio": "efaccb1198e1e08c07b3ad8ed2c546ed74b8d5ebd0c28bbd2dd58d51b2d34598",
+  "images": [
+    {
+      "id": "sweet.jpg",
+      "path": "sweet.jpg",
+      "visual": true,
+      "sha256": "159af7ccb1c91118a3995d8eb3c1f6b9d52d1f561ffbad086b57a6d2159c9a17",
+      "origin": "original",
+      "channel": "external",
+      "source": "https://www.tcgplayer.com/product/629407/yugioh-alliance-insight-live-twin-lil-la-sweet",
+      "kind": "image",
+      "entity": "Live☆Twin Lil-la Sweet",
+      "edition": "ALIN-EN028",
+      "publisher": "TCGplayer",
+      "acquiredAt": "2026-12-18T04:35:52.707608+00:00",
+      "license": "UNKNOWN",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "credit": "TCGplayer / KONAMI",
+      "allowed": [
+        "fit"
+      ],
+      "official": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=21165&ope=2&request_locale=en",
+      "referencePageHash": "d7368a791d3072d3344f24ed78eadc81851a3de46403c059dbf9e4c57aac723b"
+    },
+    {
+      "id": "deal.jpg",
+      "path": "deal.jpg",
+      "visual": true,
+      "sha256": "4781e452b49b16b16133033d56b4980ce3e2e83b6ed3eba48f1e19b5248516d7",
+      "origin": "original",
+      "channel": "external",
+      "source": "https://www.tcgplayer.com/product/629440/yugioh-alliance-insight-eviltwin-ki-sikil-deal",
+      "kind": "image",
+      "entity": "Evil★Twin Ki-sikil Deal",
+      "edition": "ALIN-EN052",
+      "publisher": "TCGplayer",
+      "acquiredAt": "2026-12-18T04:35:53.374231+00:00",
+      "license": "UNKNOWN",
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "credit": "TCGplayer / KONAMI",
+      "allowed": [
+        "fit"
+      ],
+      "official": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=21189&ope=2&request_locale=en",
+      "referencePageHash": "7edb0f81a3a49e8b53a6cc46aa61e6981371436874c70936860a4916cde878c5"
+    }
+  ],
+  "imageComparisons": 512,
+  "observed": {
+    "black": [],
+    "longestStill": 87,
+    "meanChange": 0.2101,
+    "captions": [
+      "v0",
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "LUFS": -21.06,
+    "dBTP": -3.58,
+    "audioSamples": 864256,
+    "lagSamples": 0,
+    "speechPeak": 0.7324,
+    "speechOffsetSamples": 0,
+    "bgmPeak": 0.1493,
+    "bgmOffsetSamples": 0,
+    "sfxPeak": 0.2316,
+    "sfxOffsetSamples": 0,
+    "sources": {
+      "sweet-open": {
+        "source": "159af7ccb1c91118a3995d8eb3c1f6b9d52d1f561ffbad086b57a6d2159c9a17",
+        "frames": [
+          0,
+          80
+        ],
+        "metrics": {
+          "count": 80,
+          "worstMAE": 2.319,
+          "minCorrelation": 0.99812
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "deal-open": {
+        "source": "4781e452b49b16b16133033d56b4980ce3e2e83b6ed3eba48f1e19b5248516d7",
+        "frames": [
+          0,
+          80
+        ],
+        "metrics": {
+          "count": 80,
+          "worstMAE": 2.3811,
+          "minCorrelation": 0.99794
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "sweet": {
+        "source": "159af7ccb1c91118a3995d8eb3c1f6b9d52d1f561ffbad086b57a6d2159c9a17",
+        "frames": [
+          80,
+          176
+        ],
+        "metrics": {
+          "count": 96,
+          "worstMAE": 1.979,
+          "minCorrelation": 0.998759
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "print-1": {
+        "source": "5a7154b64a4d22ee1b24455d13b1ebe2de49ee2fa2ef08ed5e67893b8bbd4b1e",
+        "frames": [
+          80,
+          176
+        ],
+        "metrics": {
+          "count": 96,
+          "worstMAE": 1.2248,
+          "minCorrelation": 0.999616
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "deal-cost": {
+        "source": "4781e452b49b16b16133033d56b4980ce3e2e83b6ed3eba48f1e19b5248516d7",
+        "frames": [
+          176,
+          256
+        ],
+        "metrics": {
+          "count": 80,
+          "worstMAE": 2.0364,
+          "minCorrelation": 0.998725
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "print-2": {
+        "source": "38948dd6de9c69e2a54a5125a3589fb9b1897a0d4f5880dc5ec4542e5ca7ebe5",
+        "frames": [
+          176,
+          256
+        ],
+        "metrics": {
+          "count": 80,
+          "worstMAE": 1.2328,
+          "minCorrelation": 0.999593
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "deal-draw": {
+        "source": "4781e452b49b16b16133033d56b4980ce3e2e83b6ed3eba48f1e19b5248516d7",
+        "frames": [
+          256,
+          432
+        ],
+        "metrics": {
+          "count": 176,
+          "worstMAE": 2.0342,
+          "minCorrelation": 0.998727
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      },
+      "print-3": {
+        "source": "38948dd6de9c69e2a54a5125a3589fb9b1897a0d4f5880dc5ec4542e5ca7ebe5",
+        "frames": [
+          256,
+          432
+        ],
+        "metrics": {
+          "count": 176,
+          "worstMAE": 1.2328,
+          "minCorrelation": 0.999593
+        },
+        "evidenceLevel": "VERIFIED",
+        "verdict": "PASS"
+      }
+    },
+    "seconds": "18.000000",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "fps": "24/1",
+    "codec": "h264",
+    "bitrate_bps": "758451",
+    "frames": 432,
+    "samples": [
+      0,
+      6,
+      40,
+      74,
+      79,
+      80,
+      84,
+      128,
+      144,
+      169,
+      175,
+      176,
+      181,
+      216,
+      220,
+      247,
+      255,
+      256,
+      262,
+      300,
+      344,
+      345,
+      384,
+      420,
+      431
+    ],
+    "decode": "full"
+  },
+  "approval": {
+    "jobId": "eviltwin-support",
+    "variantId": "main",
+    "revision": "r2",
+    "master": "259a9536046cdf92dbc064b5a9afeeb3e0a6a936cd788618ba04f41d1ebe4de1",
+    "before": "1e7fc5efbf8086751768912292ce1fce0c8f1cb661888634d818ddb9484a6e5f",
+    "renderRecord": "1d145bb4d8fdd048de639dd6a98785d48bf77274ce000a38169f335c083ebfec",
+    "verdict": "PASS",
+    "evidenceLevel": "VERIFIED",
+    "technical": "74175c735721831f6e3221b3ebfce62a1dbe5244120a491dc490ff2b565fe39f",
+    "observations": "80059ff534627dc41f68c09fc9c13a9a9918aea524dac4637d3489f323622386",
+    "artistic": "cd5ddea5fa3d2b4e649e1fce2d7761a7c681320daef8de8def4a2eab812d225b"
+  },
+  "artisticChecks": 26,
+  "allArtisticChecksVerified": true,
+  "listenSeconds": 18,
+  "visualReviewFrames": [
+    0,
+    6,
+    40,
+    74,
+    79,
+    80,
+    84,
+    128,
+    144,
+    169,
+    175,
+    176,
+    181,
+    216,
+    220,
+    247,
+    255,
+    256,
+    262,
+    300,
+    344,
+    345,
+    384,
+    420,
+    431
+  ],
+  "largeFrames": [
+    144,
+    345
+  ]
+}

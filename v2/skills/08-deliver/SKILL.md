@@ -4,11 +4,11 @@ description: Bàn giao tái dựng
 ---
 # Bàn giao tái dựng · V0.2.1
 
-- Đầu vào — hai duyệt và quyền.
-- Điều kiện — đọc được đầu vào và có quyền dùng trong phạm vi job.
+- Đầu vào — hai duyệt, nguồn và phạm vi bàn giao.
+- Điều kiện — đọc được đầu vào và xác định phạm vi. Với bản thử nội bộ, thiếu giấy phép ghi UNKNOWN, không chặn vì lý do này.
 - Thao tác — Lập manifest D8. Mở thử từ vùng sạch, so hash mọi tệp và đủ biến thể. Chuyển gói sang đích mới.
-- Đầu ra — manifest và nguồn được phép.
+- Đầu ra — manifest cùng các đầu vào của gói nội bộ.
 - Kiểm — Đối chiếu lại quyền, ghi công, cách phục hồi và giới hạn.
 - Dừng khi digest lệch hoặc đích tồn tại.
-- Thay thế — xuất gói nội bộ riêng nếu đủ quyền và đúng brief.
-- Chạy gate rồi deliver trên nguồn hiện tại. Bằng chứng thiếu, hết hạn, thay đổi, chưa kiểm, FAIL hoặc BLOCKED đều chặn. So lại nguồn, phạm vi, ghi công và quyền kèm tệp. Chỉ khi đủ mọi biến thể mới bàn giao nội bộ. verify chỉ kiểm kê. Không dùng công cụ trong gói cũ để mở khóa bản mới.
+- Thay thế — giữ bản làm việc nội bộ khi chưa có quyết định công bố.
+- Chạy gate rồi deliver trên nguồn hiện tại. Bằng chứng bắt buộc về nguồn và QA thiếu, thay đổi, chưa kiểm, FAIL hoặc BLOCKED đều chặn. Giấy phép chưa rõ chỉ ghi nhận cho việc công bố sau này. Gói internal ghi publication NOT_ASSESSED. Không tự đăng, push media hoặc gửi ra ngoài. Chỉ khi đủ mọi biến thể mới bàn giao nội bộ. verify chỉ kiểm kê. Không dùng công cụ trong gói cũ để mở khóa bản mới.

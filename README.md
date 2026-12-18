@@ -1,8 +1,8 @@
-# genai-video · Ứng viên V0.2.1
+# genai-video · V0.2.1
 
-**Chưa phát hành.** Theo dõi [checklist và nghiệm thu](v2/FIX-0.2.1.md). V0.2 trên main giữ nguyên. Nhánh này dùng để kiểm thử. Với đối tượng có thật phải tìm và kiểm nguồn, quyền và vị trí sử dụng trên master. Không tự tạo bản thay thế. Xem [quy trình và hợp đồng nguồn](v2/README.md#sources).
+**Đang vận hành theo yêu cầu.** Xem [checklist và nghiệm thu](v2/FIX-0.2.1.md). Với đối tượng có thật, kiểm danh tính, nguồn gốc và vị trí sử dụng trên master. Bản thử nội bộ ghi giấy phép chưa rõ là UNKNOWN và vẫn được dựng. Công bố và phân phối cần quyết định riêng. Không tự tạo bản thay thế. Xem [quy trình và hợp đồng nguồn](v2/README.md#sources).
 
- Mở thư mục này trong agent có thể đọc tệp, chạy công cụ local, xem ảnh và nghe âm thanh khi cần. Mô tả video bằng lời. Agent chịu trách nhiệm sáng tác, dựng, kiểm tra và bàn giao. Không cần người dùng viết JSON. Không có lệnh một bước biến văn bản thành phim.
+Mở thư mục này trong agent có thể đọc tệp, chạy công cụ local, xem ảnh và nghe âm thanh khi cần. Mô tả video bằng lời. Agent chịu trách nhiệm sáng tác, dựng, kiểm tra và bàn giao. Không cần người dùng viết JSON. Không có lệnh một bước biến văn bản thành phim.
 
 > Ví dụ yêu cầu — Làm video dọc 12 giây hướng dẫn gấp áo, có lời dẫn tiếng Việt và phụ đề. Ưu tiên nhìn rõ từng thao tác, không dùng nhạc.
 
@@ -52,16 +52,16 @@ try {
 } finally { Pop-Location }
 ```
 
-Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×720, 24 fps và AAC 48 kHz. `verify` kiểm manifest và tài sản. Công cụ lịch sử chỉ xác nhận trạng thái cũ. Với ứng viên, gọi `studio.py gate` từ mã hiện hành cho job schema 2. Gói schema 1 không được duyệt lại bằng thủ tục cũ. Đọc thêm `technical.json`, `artistic.md` và đối chiếu master khi cần duyệt. Kiểm tương tự với `v2/jobs/gap/revisions/r1/variants/main` cho phim dọc.
+Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×720, 24 fps và AAC 48 kHz. `verify` kiểm manifest và tài sản. Công cụ lịch sử chỉ xác nhận trạng thái cũ. Với V0.2.1, gọi `studio.py gate` từ mã hiện hành cho job schema 2. Gói schema 1 không được duyệt lại bằng thủ tục cũ. Đọc thêm `technical.json`, `artistic.md` và đối chiếu master khi cần duyệt. Kiểm tương tự với `v2/jobs/gap/revisions/r1/variants/main` cho phim dọc.
 
 **Lịch sử.** `python -B v2/acceptance_check.py` cần commit `47c8638`. Lệnh phục hồi kiểu xuống dòng của mốc Windows để đối chiếu pin SHA-256 gốc. Kiểm gói lịch sử riêng, không chuyển duyệt sang schema 2.
 
 ## Phụ thuộc theo yêu cầu
 
 - Đường [studio.py](v2/studio.py) dùng Python, NumPy, Pillow, OpenCV và FFmpeg/ffprobe trên PATH. Đã chạy với FFmpeg 8.0.1 có libx264, AAC và loudnorm. SciPy dùng cho âm thanh. Profile local này xuất MP4 H.264 4:2:0 kích thước chẵn. Có thể soạn shot bằng công cụ khác rồi ghép qua nguồn đã kiểm. Không tự đổi định dạng người dùng yêu cầu.
-- Tiếng Việt mới có thể dùng take hợp lệ đã được cấp quyền. Đường Piper tùy chọn cần onnxruntime 1.23.2, Piper 1.9.2 và cặp model VAIS theo [hướng dẫn giọng](studies/01/voice/README.md). Khi dùng venv, cài onnxruntime bằng `& $py -m pip install onnxruntime==1.23.2`, dùng chính `$py` cho lệnh pip cài Piper vào `runs/vo/libs`. Chỉ làm các bước lấy phụ thuộc còn thiếu, bỏ lệnh tạo mẫu khảo sát. Model trong `runs/vo` không theo Git. Nghe lại từng câu. Các WAV trong gói đủ để phát lại mà không tải model. [sound.py](v2/sound.py) dùng Arial Bold của Windows và kiểm hash font khi có phụ đề.
+- Tiếng Việt có thể dùng bản thu đã xác minh hoặc giọng mới theo brief. Đường Piper tùy chọn cần onnxruntime 1.23.2, Piper 1.9.2 và cặp model VAIS theo [hướng dẫn giọng](studies/01/voice/README.md). Khi dùng venv, cài onnxruntime bằng `& $py -m pip install onnxruntime==1.23.2`, dùng chính `$py` cho lệnh pip cài Piper vào `runs/vo/libs`. Chỉ làm các bước lấy phụ thuộc còn thiếu, bỏ lệnh tạo mẫu khảo sát. Model trong `runs/vo` không theo Git. Nghe lại từng câu. Các WAV trong gói đủ để phát lại mà không tải model. [sound.py](v2/sound.py) dùng Arial Bold của Windows và kiểm hash font khi có phụ đề.
 - Khả năng AI, quyền dùng tài sản và quota phụ thuộc phiên. Thử đúng chức năng cần dùng. Không đưa nội dung riêng tư ra ngoài, không phát sinh phí ngoài hoặc tự công bố. Gói mẫu dùng để đánh giá nội bộ. Chưa xác nhận quyền thương mại.
-- `python -B v2/regress.py ../runs/v021-baseline.txt` xuất baseline V0.1 vào thư mục sạch. So mã ngoài V0.2, trừ hai tài liệu bàn giao README và AGENTS. Cần thư mục runs/ và khả năng cài dependency npm. Xem [kết quả ứng viên](v2/FIX-0.2.1.md).
+- `python -B v2/regress.py ../runs/v021-baseline.txt` xuất baseline V0.1 vào thư mục sạch. So mã ngoài V0.2, trừ hai tài liệu bàn giao README và AGENTS. Cần thư mục runs/ và khả năng cài dependency npm. Xem [kết quả nghiệm thu](v2/FIX-0.2.1.md).
 
 ## Giới hạn vận hành
 

@@ -68,16 +68,33 @@ class Grounding(unittest.TestCase):
         x['grounding'][0]['operation']='mirror'
         self.reject(x,'transformation')
 
-    def test_unknown_rights(self):
+    def test_unknown_rights_internal_only(self):
         x=self.x
-        self.reject(dict(x,rights={}),'explicit rights')
-        for k in ['license','rightsEvidence','origin','channel','credit','acquiredAt']:
+        self.reject(dict(x,rights={}),'explicit provenance')
+        for k in ['source','publisher','entity','edition','origin','channel','acquiredAt']:
             y=copy.deepcopy(x)
             del y['rights']['mark.png'][k]
-            self.reject(y,'rights|provenance')
-        self.reject(dict(x,usage='distribution'),'rights scope')
-        x['rights']['mark.png']['bundle']=False
-        self.reject(x,'clearance')
+            self.reject(y,'provenance')
+        self.reject(dict(x,usage='distribution'),'distribution scope')
+        for a in x['rights'].values():
+            for k in ('license','rightsEvidence','credit','scope','allowed','bundle'):
+                a.pop(k)
+        save('settings.json',x)
+        start()
+        accept()
+        rows=read('asset-manifest.json')['assets']
+        self.assertTrue(all(r['license']=='UNKNOWN' for r in rows))
+        for a in rows:
+            with self.assertRaises(ValueError):permitted(a,'distribution')
+        s.here=self.home/'tools'
+        shutil.copytree(s.root/'tools',s.here)
+        dest=s.here/'jobs/internal'
+        s.deliver([s.root],dest)
+        package=dest/'revisions/r1/variants/main'
+        m=s.verify(package)
+        self.assertEqual((m['scope'],m['publication']),('internal','NOT_ASSESSED'))
+        save(package/'manifest.json',dict(m,scope='public'))
+        with self.assertRaisesRegex(ValueError,'internal package'):s.verify(package)
 
     def test_structured_decisions_and_staleness(self):
         start()

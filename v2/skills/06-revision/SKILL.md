@@ -5,7 +5,7 @@ description: Bảo vệ duyệt
 # Bảo vệ duyệt · V0.2.1
 
 - Đầu vào — nguồn đã ghim.
-- Điều kiện — đọc được đầu vào và có quyền dùng trong phạm vi job.
+- Điều kiện — đọc được đầu vào và xác định phạm vi. Với bản thử nội bộ, thiếu giấy phép ghi UNKNOWN, không chặn vì lý do này.
 - Thao tác — Băm theo D6 trước và sau dựng, khi duyệt và giao. Lưu lịch sử. Đổi cue cập nhật mốc, miệng, mix và phụ đề. Trừ ngân sách.
 - Đầu ra — revision và lịch sử sửa.
 - Kiểm — Thay nhạc độc lập giữ hash hình, duyệt lại master.

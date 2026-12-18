@@ -23,6 +23,23 @@ class Gate(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):s.qa()
         self.assertEqual(read('technical.json')['verdict'],'BLOCKED')
         with self.assertRaises(ValueError):s.gate()
+    def test_incomplete_or_forged_measurements(self):
+        # Even matching hashes must not make a partial or fabricated report valid.
+        from copy import deepcopy
+        original=read('technical.json')
+        for observed in ({k:original['observed'][k] for k in ('decode','sources')},
+                         dict(original['observed'],frames=999)):
+            report=deepcopy(original)
+            report['observed']=observed
+            save('technical.json',report)
+            notes=read('observations.json')
+            notes['technical']=sha('technical.json')
+            save('observations.json',notes)
+            approval=read('approval.json')
+            save('approval.json',dict(approval,technical=sha('technical.json'),observations=sha('observations.json')))
+            with self.assertRaisesRegex(ValueError,'technical measurements'):s.gate()
+            with self.assertRaisesRegex(ValueError,'technical measurements'):s.judge()
+            self.assertFalse(passed(read('approval.json')))
     def test_art(self):
         save('observations.json',{'shots':['-']})
         with self.assertRaises(ValueError):s.judge()

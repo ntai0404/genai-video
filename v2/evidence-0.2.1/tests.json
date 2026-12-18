@@ -13,6 +13,7 @@
       "test_approval",
       "test_art",
       "test_changed_while_rendering",
+      "test_incomplete_or_forged_measurements",
       "test_loss",
       "test_measurement",
       "test_preview",
@@ -71,7 +72,7 @@
       "test_original_creative",
       "test_retrieval_and_no_generated_fallback",
       "test_structured_decisions_and_staleness",
-      "test_unknown_rights",
+      "test_unknown_rights_internal_only",
       "test_user_upload_and_delivery"
     ]
   }

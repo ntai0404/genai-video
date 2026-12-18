@@ -1,5 +1,5 @@
 """Example local route. Invoke only on a reviewed production source directory."""
-import sys,os,platform,shutil,hashlib,time,subprocess as sp,datetime as dt
+import io,sys,os,platform,shutil,hashlib,time,subprocess as sp,datetime as dt
 from contracts import *
 import numpy as np, cv2, PIL
 import grounding as ground
@@ -50,7 +50,7 @@ def assets(x):
     visual=x.get('visual',['scene.py'])
     files=visual+x.get('additional',[])
     rights=x.get('rights',{})
-    need('scene.py' in visual and len(set(files))==len(files) and set(files)==set(rights),'explicit rights for each asset')
+    need('scene.py' in visual and len(set(files))==len(files) and set(files)==set(rights),'explicit provenance for each asset')
     if x.get('audio'):
         for f in ['mix.wav',*(s+'.wav' for s in x['audio']['stems']),*(c['take'] for c in x.get('cues',[]) if 'take' in c)]:
             need(f in files,'untracked audio '+f)
@@ -58,7 +58,8 @@ def assets(x):
     rows=[]
     for f in files:
         path=local(root,f)
-        meta=rights[f]
+        meta=dict(rights[f])
+        if not known(meta.get('license')):meta['license']='UNKNOWN'
         need(f==Path(f).as_posix() and not set(meta)&{'id','path','visual','session-generated'},'asset metadata')
         need(sha(path)==meta.get('sha256'),'unverified bytes '+f)
         permitted(meta,x.get('usage','internal'))
@@ -74,7 +75,7 @@ def sheet(pairs,name):
     w,h=images[0].size
     out=Image.new('RGB',(w*cols,h*((len(images)+cols-1)//cols)))
     for j,im in enumerate(images):out.paste(im,(j%cols*w,j//cols*h))
-    out.save(name,quality=94)
+    out.save(name,format='JPEG',quality=94)
 def samples(x,n):
     return sorted(set([0,n-1]+x.get('inspect',[])+[i for s in read('timeline.json')['shots'] for i in [s['in'],(s['in']+s['out'])//2,s['out']-1]]))
 def frame(scene,i,p):
@@ -87,7 +88,7 @@ def preview():
     save('brief.json',b)
     rows=assets(x)
     need(b['usage']=='internal','only internal packages on this route')
-    save('asset-manifest.json',dict(**common(x),assets=rows))
+    save('asset-manifest.json',dict(**common(x),assets=rows,scope='internal',publication='NOT_ASSESSED'))
     n=tick(p['seconds'],p['fps'])
     cuts=x.get('cuts',[0,n])
     shots=[]
@@ -202,7 +203,7 @@ def current():
     need(fingerprint(root,inputs())==rev['before']==rev['after'],'stale revision')
     need(all(rev[k]==read('brief.json')[k] for k in ('jobId','variantId','revision','schemaVersion')),'revision identity')
     return dict({k:rev[k] for k in ['jobId','variantId','revision','master','before']},renderRecord=sha('revision.json'))
-def decoded(p,n,ids):
+def decoded(p,n,ids,output='frames.jpg'):
     cap=cv2.VideoCapture('master.mp4')
     last=None; pairs=[]; black=[]; still=0; longest=0; diff=[]
     for i in range(n):
@@ -219,9 +220,9 @@ def decoded(p,n,ids):
         last=a
     need(not cap.read()[0],'extra frames')
     cap.release()
-    sheet(pairs,'frames.jpg')
+    sheet(pairs,output)
     return dict(black=black,longestStill=longest,meanChange=round(float(np.mean(diff)),4) if diff else 0)
-def measure():
+def measure(*,recheck=False):
     match_tools()
     d=current()
     docs=load(root);n=validate(root,docs);p=docs['brief']['profile']
@@ -235,7 +236,8 @@ def measure():
     need(abs(Q(info['format']['duration'])-Q(p['seconds']))<=Q(p['tolerance']),'duration')
     need(int(v['bit_rate'])>=p['quality']['minimumKbps']*1000,'bitrate')
     ids=samples(read('settings.json'),n)
-    obs=decoded(p,n,ids)
+    contact=io.BytesIO()
+    obs=decoded(p,n,ids,contact)
     need(not obs['black'] or p['intent'].get('black'),'black')
     need(obs['longestStill']<float(Q(p['fps'])) or p['intent'].get('static'),'freeze')
     if p['audio'] or p['subtitles']:
@@ -244,6 +246,10 @@ def measure():
     else:obs.update(sound='N/A silent by brief',subtitles='N/A none requested')
     obs['sources']=ground.compare('master.mp4',docs)
     obs.update(seconds=info['format']['duration'],pixels=[v['width'],v['height']],fps=v['avg_frame_rate'],codec=v['codec_name'],bitrate_bps=v['bit_rate'],frames=n,samples=ids,decode='full')
+    # Recheck uses the entire measurement path without overwriting evidence.
+    if recheck:
+        return obs,hashlib.sha256(contact.getbuffer()).hexdigest()
+    Path('frames.jpg').write_bytes(contact.getvalue())
     save('technical.json',dict(**d,evidenceLevel='VERIFIED',verdict='PASS',at=now(),role='decode and measure',source='master.mp4',sheet=sha('frames.jpg'),expected=p,observed=obs))
     save('review-form.json',form())
     print(obs)
@@ -299,7 +305,12 @@ def technical():
     need(t['sheet']==sha('frames.jpg'),'sample evidence')
     docs=load(root)
     need(t['expected']==docs['brief']['profile'] and t['observed']['decode']=='full','technical coverage')
-    need(t['observed']['sources']==ground.compare('master.mp4',docs),'source evidence')
+    need(t.get('source')=='master.mp4' and t.get('role')=='decode and measure' and known(t.get('at')),'technical origin')
+    observed,sheet_hash=measure(recheck=True)
+    need(t['sheet']==sheet_hash,'decoded sample evidence')
+    need(t['observed'].get('sources')==observed['sources'],'source evidence')
+    need(t['observed']==observed,'technical measurements')
+    need(current()==d,'changed during QA')
     return d
 
 def judge():
@@ -334,7 +345,10 @@ def verify(directory):
     need(inventory(directory)==m['files'],'inventory')
     need(sha(directory/'master.mp4')==m['master'],'master digest')
     docs=load(directory)
-    validate(directory,docs,historical=docs['brief']['schemaVersion']==1)
+    historical=docs['brief']['schemaVersion']==1
+    if not historical:
+        need(m.get('scope')=='internal' and m.get('publication')=='NOT_ASSESSED','internal package only')
+    validate(directory,docs,historical=historical)
     return m
 def deliver(paths,dest):
     global root
@@ -363,7 +377,7 @@ def deliver(paths,dest):
             for f in [*inputs(),'master.mp4','revision.json','technical.json','frames.jpg','observations.json','artistic.md','approval.json']:
                 q=local(target,f);q.parent.mkdir(exist_ok=True,parents=True)
                 shutil.copyfile(f,q)
-            save(target/'manifest.json',dict(**d,files=inventory(target),scope='internal',restore='restore.md',status='DELIVERED'))
+            save(target/'manifest.json',dict(**d,files=inventory(target),scope='internal',publication='NOT_ASSESSED',restore='restore.md',status='DELIVERED'))
             verify(target)
             os.chdir(target);root=target.resolve()
             gate()
