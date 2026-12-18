@@ -1,0 +1,226 @@
+{
+  "scope": "internal experiment",
+  "publication": "NOT_ASSESSED",
+  "inventoryFiles": 37,
+  "inventory": "6ab0cfdce814e094f65069ca5660e334c27f631d9f82b6364c1645f9e00090ce",
+  "renderSeconds": 189.75,
+  "technical": {
+    "jobId": "frontier-A",
+    "variantId": "main",
+    "revision": "A1",
+    "master": "42ac64ac8274e4cadaa9d1250a7fdad74f1448e83ab64f4fc0afd950e89ab8ec",
+    "before": "2bb49302727d6f656977dfbf813d1566eb59324f4ebf2ce63bde3b4017c41ab7",
+    "renderRecord": "98f84bf4cf02f8343c2939b5da4fb931a409e63f82f1c086e379bf9022f2c306",
+    "evidenceLevel": "VERIFIED",
+    "verdict": "PASS",
+    "at": "2026-12-18T06:11:38.916937+00:00",
+    "role": "decode and measure",
+    "source": "master.mp4",
+    "sheet": "1bc043b0cdd5bef88ca72bf6bf26eebdb5c848faf3cd182c30f77b95b4bc7d7a",
+    "expected": {
+      "width": 1280,
+      "height": 720,
+      "aspect": "16/9",
+      "fps": "24",
+      "seconds": "12",
+      "format": "mp4",
+      "codec": "h264",
+      "quality": {
+        "crf": 16,
+        "minimumKbps": 10
+      },
+      "audio": {
+        "stems": [
+          "bgm",
+          "sfx"
+        ],
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "syncMs": 25,
+        "lufs": [
+          -30,
+          -12
+        ],
+        "truePeakMax": -1
+      },
+      "subtitles": false,
+      "tolerance": "1/40",
+      "intent": {}
+    },
+    "observed": {
+      "black": [],
+      "longestStill": 0,
+      "meanChange": 2.2137,
+      "LUFS": -22.63,
+      "dBTP": -7.98,
+      "audioSamples": 576512,
+      "lagSamples": 0,
+      "bgmPeak": 0.2961,
+      "bgmOffsetSamples": 0,
+      "sfxPeak": 0.2203,
+      "sfxOffsetSamples": 0,
+      "sources": {},
+      "seconds": "12.000000",
+      "pixels": [
+        1280,
+        720
+      ],
+      "fps": "24/1",
+      "codec": "h264",
+      "bitrate_bps": "3101312",
+      "frames": 288,
+      "samples": [
+        0,
+        14,
+        35,
+        36,
+        49,
+        65,
+        71,
+        72,
+        76,
+        93,
+        103,
+        112,
+        129,
+        133,
+        134,
+        143,
+        154,
+        166,
+        171,
+        175,
+        184,
+        198,
+        208,
+        215,
+        216,
+        223,
+        228,
+        238,
+        251,
+        252,
+        266,
+        279,
+        287
+      ],
+      "decode": "full"
+    }
+  },
+  "approval": {
+    "jobId": "frontier-A",
+    "variantId": "main",
+    "revision": "A1",
+    "master": "42ac64ac8274e4cadaa9d1250a7fdad74f1448e83ab64f4fc0afd950e89ab8ec",
+    "before": "2bb49302727d6f656977dfbf813d1566eb59324f4ebf2ce63bde3b4017c41ab7",
+    "renderRecord": "98f84bf4cf02f8343c2939b5da4fb931a409e63f82f1c086e379bf9022f2c306",
+    "verdict": "PASS",
+    "evidenceLevel": "VERIFIED",
+    "technical": "309a791dd62ccf4c6525863b95b6d32600f4b1b4135d1367b85ab3b3a2f3ce48",
+    "observations": "9a0f4750cd899472f6d4a40c21b32701f6cf4e01e147cd3801d3607651046a11",
+    "artistic": "b5a1a12977e490db244ba087f76126517e426db374a55eeb33650113d64c8c86"
+  },
+  "creative": {
+    "brief": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Xem 33 mốc gồm biên và nghe 12 giây. Bốn góc kể từ phát hiện, ngỡ ngàng tới đỡ và thả. Nhận diện tóc kẹp đôi, khăn đỏ và túi chéo thống nhất. Góc mặt chủ yếu ba phần tư."
+    },
+    "shot:s1": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đốm sáng bay từ phải tới trước nền thành phố, mắt ngước lên. Màu sáng có lúc gần màu mặt trời.",
+      "shot": "s1",
+      "frame": 49
+    },
+    "shot:s2": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Giữ hướng mắt bên phải qua cú cắt, thấy rõ chớp mắt và kẹp tóc.",
+      "shot": "s2",
+      "frame": 93
+    },
+    "shot:s3": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Xem liên tiếp 165–176. Ngón tay co theo cổ tay, đốm sáng lơ lửng sát bàn tay. Vai và khuỷu tay cách điệu.",
+      "shot": "s3",
+      "frame": 171
+    },
+    "shot:s4": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Tay nâng lên rồi mở, đốm sáng tách đi, cảnh rộng phủ kín nền tới cuối.",
+      "shot": "s4",
+      "frame": 238
+    },
+    "required:glance": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cô gái đổi hướng nhìn theo đốm sáng, có chuyển động tóc, cổ và khăn.",
+      "shot": "s1",
+      "frame": 35
+    },
+    "required:focus": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Mắt mở trở lại sau nhịp chớp, lông mày và miệng cùng thay đổi.",
+      "shot": "s2",
+      "frame": 112
+    },
+    "required:catch": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Thấy tay hạ theo nhịp đỡ sáng, các ngón cuộn và cánh tiếp tục đập.",
+      "shot": "s3",
+      "frame": 175
+    },
+    "required:release": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cánh đã ra khỏi bàn tay và bay lên. Cố định thân và loại nền vẫn có 24 hình nhân vật khác mỗi giây.",
+      "shot": "s4",
+      "frame": 251
+    },
+    "audio": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Nghe toàn bài. Có nhạc rải, gió trước lúc chạm và chuông cao lúc thả. Không yêu cầu thoại ở bài này."
+    }
+  },
+  "measurements": {
+    "distinctDrawings": 288,
+    "perSecond": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "changedPixelsMin": 352,
+    "medianChangedPixels": 2077,
+    "maxChangedPixels": 8837,
+    "abSHA256": "a58f5a9ecfc9a6d2e0228a14c3efda0784dde61e8b0e1073b985ad92d558ea27"
+  },
+  "comparison": {
+    "sha256": "a58f5a9ecfc9a6d2e0228a14c3efda0784dde61e8b0e1073b985ad92d558ea27",
+    "frames": 120,
+    "seconds": 5,
+    "medianAbsoluteDifferenceBGR": [
+      0.0184,
+      3.3567
+    ],
+    "transitionsAboveOneLevel": [
+      19,
+      119
+    ]
+  }
+}

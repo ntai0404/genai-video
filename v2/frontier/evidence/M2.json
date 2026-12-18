@@ -1,0 +1,189 @@
+{
+  "scope": "internal experiment",
+  "publication": "NOT_ASSESSED",
+  "inventoryFiles": 39,
+  "inventory": "0c5521492f19021a646503eb1aa2f8815944c3881b8df8dd800fadd2225cc76d",
+  "renderSeconds": 74.60900000000038,
+  "technical": {
+    "jobId": "frontier-M",
+    "variantId": "main",
+    "revision": "M2",
+    "master": "e8cd4c0f037b24cbe8889cbb1f670b0017a9f21acf526e47a667fdd2befe705d",
+    "before": "65259bc11fba81c1d9212c9f722e55eed46129a3e5e77ec65b2179c028097178",
+    "renderRecord": "194e2ecff244e2148ef5dfad8f453f2f527fdf611a2ae5eb0b207aaf27e1f93d",
+    "evidenceLevel": "VERIFIED",
+    "verdict": "PASS",
+    "at": "2026-12-18T06:11:01.903319+00:00",
+    "role": "decode and measure",
+    "source": "master.mp4",
+    "sheet": "01ecb5d592f58f22b1ddfd10d69cf54c71847f44873ffd1b358ba1552f216464",
+    "expected": {
+      "width": 1280,
+      "height": 720,
+      "aspect": "16/9",
+      "fps": "30",
+      "seconds": "74/15",
+      "format": "mp4",
+      "codec": "h264",
+      "quality": {
+        "crf": 16,
+        "minimumKbps": 10
+      },
+      "audio": {
+        "stems": [
+          "bgm",
+          "sfx"
+        ],
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "syncMs": 25,
+        "lufs": [
+          -30,
+          -12
+        ],
+        "truePeakMax": -1
+      },
+      "subtitles": false,
+      "tolerance": "1/40",
+      "intent": {}
+    },
+    "observed": {
+      "black": [],
+      "longestStill": 0,
+      "meanChange": 0.5022,
+      "LUFS": -22.59,
+      "dBTP": -8.76,
+      "audioSamples": 237568,
+      "lagSamples": 0,
+      "bgmPeak": 0.3709,
+      "bgmOffsetSamples": 0,
+      "sfxPeak": 0.1341,
+      "sfxOffsetSamples": 0,
+      "sources": {},
+      "seconds": "4.933333",
+      "pixels": [
+        1280,
+        720
+      ],
+      "fps": "30/1",
+      "codec": "h264",
+      "bitrate_bps": "1738752",
+      "frames": 148,
+      "samples": [
+        0,
+        12,
+        28,
+        40,
+        52,
+        61,
+        74,
+        75,
+        84,
+        95,
+        105,
+        118,
+        131,
+        147
+      ],
+      "decode": "full"
+    }
+  },
+  "approval": {
+    "jobId": "frontier-M",
+    "variantId": "main",
+    "revision": "M2",
+    "master": "e8cd4c0f037b24cbe8889cbb1f670b0017a9f21acf526e47a667fdd2befe705d",
+    "before": "65259bc11fba81c1d9212c9f722e55eed46129a3e5e77ec65b2179c028097178",
+    "renderRecord": "194e2ecff244e2148ef5dfad8f453f2f527fdf611a2ae5eb0b207aaf27e1f93d",
+    "verdict": "PASS",
+    "evidenceLevel": "VERIFIED",
+    "technical": "10d231fb31810ef4f6e185504e2c8b81ec22e8ac5991592fa56e1d9626822e63",
+    "observations": "5b55d693bad41eb2e0de44da70066cb89704c7771bb4606afec1154768545d4d",
+    "artistic": "88ed8ae7d27ff78a42716ea4cfb43b9006bffefa214b2dba86c06748591074d1"
+  },
+  "creative": {
+    "brief": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Giữ chuyển động ngang, xoay rồi đáp của bài 05_11 trên hình nhân. Đã kiểm đủ 14 mốc và chuỗi quanh cú xoay. Khớp được cách điệu."
+    },
+    "shot:s1": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đầu phim tay đã co, không còn chuyển từ thế chuẩn sang dáng múa. Gối và chân trụ thấy rõ khi đổi hướng.",
+      "shot": "s1",
+      "frame": 0
+    },
+    "required:dance": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Khung 46–70 cho thấy co gối, khép tay, xoay rồi duỗi chân. Các đoạn trụ đo được vẫn trôi ngang dưới 0,8 phần trăm chiều cao tham chiếu. Không khẳng định khóa chân tuyệt đối.",
+      "shot": "s1",
+      "frame": 61
+    },
+    "audio": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Nghe đủ 4,93 giây, có tiếng đàn và lớp gió trùng đoạn xoay. Cuối có ngân nhỏ, không yêu cầu thoại."
+    }
+  },
+  "measurements": {
+    "maxBoneLengthVariation": 1.509903313490213e-14,
+    "rightHandRestJump": 16.51269,
+    "firstRealStep": 0.33701,
+    "plantedDrift": {
+      "Right29-39": {
+        "maxHorizontalDistanceBVH": 0.20528,
+        "percentOfHeight": 0.73252
+      },
+      "Left99-140": {
+        "maxHorizontalDistanceBVH": 0.1937,
+        "percentOfHeight": 0.69119
+      },
+      "Right104-140": {
+        "maxHorizontalDistanceBVH": 0.21211,
+        "percentOfHeight": 0.75689
+      }
+    },
+    "headFrames": 148,
+    "medianHeadErrorPx": 3.18773,
+    "p95HeadErrorPx": 6.72918
+  },
+  "rejected": {
+    "jobId": "frontier-M",
+    "variantId": "main",
+    "revision": "M1",
+    "master": "0f378fe0cc8cc21e54f67ffb486656b9be87c1935cbf7628406015dc64b0cf15",
+    "before": "91fd2a31798452672dd938621b4cd2bedbc69ad6668e8fe7860f4d7025d44ae8",
+    "renderRecord": "fd81d1eeb5b3808ab06daa8dac1dc48263ba125b28b4dee8b2b1f86afba2d47f",
+    "technical": "750611f20590d77e52b33d250d2039acc4893c443a478b13ce48997380c11ccf",
+    "checks": {
+      "brief": {
+        "verdict": "FAIL",
+        "evidenceLevel": "VERIFIED",
+        "finding": "Mở đầu có tư thế chuẩn của tệp BVH, chuyển động nhảy cóc trước khi vào điệu. Cần loại frame chuẩn."
+      },
+      "shot:s1": {
+        "verdict": "FAIL",
+        "evidenceLevel": "VERIFIED",
+        "finding": "Tay phải dịch trên 16 đơn vị giữa hai mẫu nguồn đầu tiên và có bóng chân treo.",
+        "shot": "s1",
+        "frame": 0
+      },
+      "required:dance": {
+        "verdict": "FAIL",
+        "evidenceLevel": "VERIFIED",
+        "finding": "Frame 0 dang ngang hai tay. Không phải khung biểu diễn. Tách khỏi đoạn dùng để dựng.",
+        "shot": "s1",
+        "frame": 0
+      },
+      "audio": {
+        "verdict": "PASS",
+        "evidenceLevel": "VERIFIED",
+        "finding": "Nghe đủ bản đàn 4,93 giây. Có tiếng lướt vừa lúc xoay."
+      }
+    }
+  },
+  "input": "50e801a21638ee2abf89fadba0ac99acd6de1650fca3510dc790fdd600fb3418"
+}

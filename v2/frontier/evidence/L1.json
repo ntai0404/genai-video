@@ -1,0 +1,1332 @@
+{
+  "scope": "internal experiment",
+  "publication": "NOT_ASSESSED",
+  "inventoryFiles": 42,
+  "inventory": "3fc4175968424064ae449c669e6c1991b432f79566db94a0bf24cc5ceca98f7a",
+  "renderSeconds": 237.40599999999995,
+  "technical": {
+    "jobId": "frontier-L",
+    "variantId": "main",
+    "revision": "L1",
+    "master": "1168d5aed11a1d9047091d6400e1f9379a5c9fe63e1ac7ae3f0d77b398cc04b2",
+    "before": "c49d21bc5d152db5791672bd8c02919ea63af16f978e8eba44df96815d2a8975",
+    "renderRecord": "5949dae4c99689cd8975023814391fdee80a795a15eb300f8776a22a7e0cf338",
+    "evidenceLevel": "VERIFIED",
+    "verdict": "PASS",
+    "at": "2026-12-18T06:12:25.765726+00:00",
+    "role": "decode and measure",
+    "source": "master.mp4",
+    "sheet": "ea4b8852f706d94b84139a819e65d30f684590c13b5c71d2476ec7f83408253e",
+    "expected": {
+      "width": 1280,
+      "height": 720,
+      "aspect": "16/9",
+      "fps": "60",
+      "seconds": "6",
+      "format": "mp4",
+      "codec": "h264",
+      "quality": {
+        "crf": 16,
+        "minimumKbps": 10
+      },
+      "audio": {
+        "stems": [
+          "bgm",
+          "sfx",
+          "speech"
+        ],
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "syncMs": 25,
+        "lufs": [
+          -30,
+          -12
+        ],
+        "truePeakMax": -1
+      },
+      "subtitles": false,
+      "tolerance": "1/40",
+      "intent": {}
+    },
+    "observed": {
+      "black": [],
+      "longestStill": 0,
+      "meanChange": 0.5302,
+      "LUFS": -18.07,
+      "dBTP": -3.05,
+      "audioSamples": 288768,
+      "lagSamples": 0,
+      "bgmPeak": 0.0877,
+      "bgmOffsetSamples": 3,
+      "sfxPeak": 0.0493,
+      "sfxOffsetSamples": 41,
+      "speechPeak": 0.6714,
+      "speechOffsetSamples": 0,
+      "sources": {},
+      "seconds": "6.000000",
+      "pixels": [
+        1280,
+        720
+      ],
+      "fps": "60/1",
+      "codec": "h264",
+      "bitrate_bps": "2686524",
+      "frames": 360,
+      "samples": [
+        0,
+        27,
+        34,
+        49,
+        64,
+        91,
+        109,
+        143,
+        169,
+        180,
+        192,
+        210,
+        234,
+        254,
+        277,
+        293,
+        312,
+        359
+      ],
+      "decode": "full"
+    }
+  },
+  "approval": {
+    "jobId": "frontier-L",
+    "variantId": "main",
+    "revision": "L1",
+    "master": "1168d5aed11a1d9047091d6400e1f9379a5c9fe63e1ac7ae3f0d77b398cc04b2",
+    "before": "c49d21bc5d152db5791672bd8c02919ea63af16f978e8eba44df96815d2a8975",
+    "renderRecord": "5949dae4c99689cd8975023814391fdee80a795a15eb300f8776a22a7e0cf338",
+    "verdict": "PASS",
+    "evidenceLevel": "VERIFIED",
+    "technical": "5cef3cdbac1e9592253a25ee29c1c87d748f1585cd4c58e2577096a9a59b32f1",
+    "observations": "91e48f5192ac6264e8da67d5f39be69b5b62c4e8e84b248fa40de04cce6ee2b0",
+    "artistic": "8a390f9564a9513c5beaef7393437275aefd577cb301105d9d935daa73e41f19"
+  },
+  "creative": {
+    "brief": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Cận cùng nhân vật. Nghe hai câu tiếng Việt và xem 18 mốc cùng 23 vùng môi lấy từ bản mã hóa. Nhịp tự nhiên ở mức thử, giọng tổng hợp còn đều."
+    },
+    "shot:s1": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Miệng mở rộng gần cuối câu rồi về mỉm khép. Đầu cử động nhẹ, không che môi.",
+      "shot": "s1",
+      "frame": 109
+    },
+    "required:speech-motion": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Môi tròn ở âm u trong mùa. Trên MP4 có khép ở 33, 62, mở ở 66, 174, bẹt ở 191. Khoảng lặng khép. 23 mốc đối chiếu với thời lượng gốc từ mô hình khớp.",
+      "shot": "s1",
+      "frame": 241
+    },
+    "audio": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Nghe hết sáu giây AAC. Rõ hai câu, nhạc nhỏ và chime sau câu hai. Cả hai take đúng vị trí theo tương quan với master."
+    }
+  },
+  "measurements": {
+    "takeStartSamples": [
+      24000,
+      132000
+    ],
+    "frames": 360,
+    "events": [
+      [
+        33,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        7
+      ],
+      [
+        38,
+        "i",
+        "spread",
+        "spread",
+        0,
+        136,
+        23
+      ],
+      [
+        62,
+        "b",
+        "closed",
+        "closed",
+        0,
+        112,
+        6
+      ],
+      [
+        66,
+        "a",
+        "open",
+        "open",
+        0,
+        106,
+        50
+      ],
+      [
+        82,
+        "m",
+        "closed",
+        "closed",
+        0,
+        112,
+        6
+      ],
+      [
+        85,
+        "o",
+        "round",
+        "round",
+        0,
+        63,
+        35
+      ],
+      [
+        96,
+        "o",
+        "round",
+        "round",
+        0,
+        59,
+        37
+      ],
+      [
+        101,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        6
+      ],
+      [
+        110,
+        "a",
+        "open",
+        "open",
+        0,
+        105,
+        52
+      ],
+      [
+        168,
+        "m",
+        "closed",
+        "closed",
+        0,
+        112,
+        6
+      ],
+      [
+        174,
+        "a",
+        "open",
+        "open",
+        0,
+        106,
+        49
+      ],
+      [
+        184,
+        "m",
+        "closed",
+        "closed",
+        0,
+        119,
+        6
+      ],
+      [
+        191,
+        "i",
+        "spread",
+        "spread",
+        0,
+        136,
+        23
+      ],
+      [
+        208,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        136,
+        22
+      ],
+      [
+        216,
+        "m",
+        "closed",
+        "closed",
+        0,
+        118,
+        6
+      ],
+      [
+        224,
+        "a",
+        "open",
+        "open",
+        0,
+        105,
+        52
+      ],
+      [
+        235,
+        "m",
+        "closed",
+        "closed",
+        0,
+        114,
+        6
+      ],
+      [
+        241,
+        "u",
+        "round",
+        "round",
+        0,
+        54,
+        40
+      ],
+      [
+        260,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        136,
+        22
+      ],
+      [
+        274,
+        "e",
+        "spread",
+        "spread",
+        0,
+        132,
+        22
+      ],
+      [
+        284,
+        "ɔ",
+        "round",
+        "round",
+        0,
+        55,
+        40
+      ],
+      [
+        286,
+        "b",
+        "closed",
+        "closed",
+        0,
+        107,
+        6
+      ],
+      [
+        289,
+        "a",
+        "open",
+        "open",
+        0,
+        106,
+        47
+      ]
+    ],
+    "misses": 0,
+    "delayMisses": 20,
+    "swapMisses": 19,
+    "silentGapsClosed": true
+  },
+  "firstBoxEstimate": {
+    "takeStartSamples": [
+      24000,
+      132000
+    ],
+    "frames": 360,
+    "events": [
+      [
+        33,
+        "m",
+        "closed",
+        "spread",
+        null,
+        115,
+        15
+      ],
+      [
+        38,
+        "i",
+        "spread",
+        "spread",
+        0,
+        136,
+        23
+      ],
+      [
+        62,
+        "b",
+        "closed",
+        "other",
+        null,
+        112,
+        16
+      ],
+      [
+        66,
+        "a",
+        "open",
+        "open",
+        0,
+        106,
+        50
+      ],
+      [
+        82,
+        "m",
+        "closed",
+        "other",
+        null,
+        112,
+        17
+      ],
+      [
+        85,
+        "o",
+        "round",
+        "round",
+        0,
+        63,
+        35
+      ],
+      [
+        96,
+        "o",
+        "round",
+        "round",
+        0,
+        59,
+        38
+      ],
+      [
+        101,
+        "m",
+        "closed",
+        "spread",
+        null,
+        115,
+        17
+      ],
+      [
+        110,
+        "a",
+        "open",
+        "open",
+        0,
+        105,
+        58
+      ],
+      [
+        168,
+        "m",
+        "closed",
+        "other",
+        null,
+        112,
+        15
+      ],
+      [
+        174,
+        "a",
+        "open",
+        "open",
+        0,
+        106,
+        56
+      ],
+      [
+        184,
+        "m",
+        "closed",
+        "spread",
+        null,
+        119,
+        16
+      ],
+      [
+        191,
+        "i",
+        "spread",
+        "spread",
+        0,
+        136,
+        24
+      ],
+      [
+        208,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        136,
+        23
+      ],
+      [
+        216,
+        "m",
+        "closed",
+        "open",
+        null,
+        118,
+        53
+      ],
+      [
+        224,
+        "a",
+        "open",
+        "open",
+        0,
+        105,
+        58
+      ],
+      [
+        235,
+        "m",
+        "closed",
+        "other",
+        null,
+        114,
+        18
+      ],
+      [
+        241,
+        "u",
+        "round",
+        "round",
+        0,
+        54,
+        40
+      ],
+      [
+        260,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        136,
+        24
+      ],
+      [
+        274,
+        "e",
+        "spread",
+        "spread",
+        0,
+        132,
+        22
+      ],
+      [
+        284,
+        "ɔ",
+        "round",
+        "round",
+        0,
+        55,
+        41
+      ],
+      [
+        286,
+        "b",
+        "closed",
+        "other",
+        null,
+        107,
+        15
+      ],
+      [
+        289,
+        "a",
+        "open",
+        "open",
+        0,
+        106,
+        51
+      ]
+    ],
+    "misses": 9,
+    "delayMisses": 18,
+    "swapMisses": 20,
+    "silentGapsClosed": false
+  },
+  "sourcePhones": [
+    {
+      "text": "Mình vừa bắt được một đốm nắng.",
+      "originalRate": 22050,
+      "originalSamples": 33280,
+      "pcmSamples": 72447,
+      "phones": [
+        [
+          "^",
+          0,
+          768
+        ],
+        [
+          "m",
+          768,
+          1536
+        ],
+        [
+          "ˈ",
+          1536,
+          2560
+        ],
+        [
+          "i",
+          2560,
+          3328
+        ],
+        [
+          "2",
+          3328,
+          4352
+        ],
+        [
+          "ɲ",
+          4352,
+          5632
+        ],
+        [
+          " ",
+          5632,
+          6144
+        ],
+        [
+          "v",
+          6144,
+          7168
+        ],
+        [
+          "ˈ",
+          7168,
+          8192
+        ],
+        [
+          "y",
+          8192,
+          9472
+        ],
+        [
+          "ə",
+          9472,
+          10496
+        ],
+        [
+          "2",
+          10496,
+          11008
+        ],
+        [
+          " ",
+          11008,
+          11776
+        ],
+        [
+          "b",
+          11776,
+          12288
+        ],
+        [
+          "ˈ",
+          12288,
+          13056
+        ],
+        [
+          "a",
+          13056,
+          13568
+        ],
+        [
+          "ɜ",
+          13568,
+          14080
+        ],
+        [
+          "t",
+          14080,
+          14592
+        ],
+        [
+          "̪",
+          14592,
+          15104
+        ],
+        [
+          " ",
+          15104,
+          15616
+        ],
+        [
+          "ɗ",
+          15616,
+          16128
+        ],
+        [
+          "ˌ",
+          16128,
+          16640
+        ],
+        [
+          "y",
+          16640,
+          17152
+        ],
+        [
+          "ə",
+          17152,
+          17664
+        ],
+        [
+          "6",
+          17664,
+          18176
+        ],
+        [
+          "c",
+          18176,
+          18688
+        ],
+        [
+          " ",
+          18688,
+          19200
+        ],
+        [
+          "m",
+          19200,
+          19712
+        ],
+        [
+          "ˈ",
+          19712,
+          20224
+        ],
+        [
+          "o",
+          20224,
+          20736
+        ],
+        [
+          "6",
+          20736,
+          21248
+        ],
+        [
+          "t",
+          21248,
+          22016
+        ],
+        [
+          "̪",
+          22016,
+          22784
+        ],
+        [
+          " ",
+          22784,
+          23296
+        ],
+        [
+          "ɗ",
+          23296,
+          23808
+        ],
+        [
+          "ˈ",
+          23808,
+          24320
+        ],
+        [
+          "o",
+          24320,
+          24832
+        ],
+        [
+          "ɜ",
+          24832,
+          25856
+        ],
+        [
+          "m",
+          25856,
+          26624
+        ],
+        [
+          " ",
+          26624,
+          27136
+        ],
+        [
+          "n",
+          27136,
+          27904
+        ],
+        [
+          "ˈ",
+          27904,
+          28928
+        ],
+        [
+          "a",
+          28928,
+          29952
+        ],
+        [
+          "ɜ",
+          29952,
+          30976
+        ],
+        [
+          "ŋ",
+          30976,
+          32256
+        ],
+        [
+          ".",
+          32256,
+          33024
+        ],
+        [
+          "$",
+          33024,
+          33280
+        ]
+      ]
+    },
+    {
+      "text": "Mai mình sẽ mang mùa hè về cho bạn.",
+      "originalRate": 22050,
+      "originalSamples": 48384,
+      "pcmSamples": 105326,
+      "phones": [
+        [
+          "^",
+          0,
+          1024
+        ],
+        [
+          "m",
+          1024,
+          1536
+        ],
+        [
+          "ˈ",
+          1536,
+          2816
+        ],
+        [
+          "a",
+          2816,
+          4096
+        ],
+        [
+          "ː",
+          4096,
+          5120
+        ],
+        [
+          "j",
+          5120,
+          5888
+        ],
+        [
+          " ",
+          5888,
+          6912
+        ],
+        [
+          "m",
+          6912,
+          7680
+        ],
+        [
+          "ˈ",
+          7680,
+          9216
+        ],
+        [
+          "i",
+          9216,
+          9984
+        ],
+        [
+          "2",
+          9984,
+          11264
+        ],
+        [
+          "ɲ",
+          11264,
+          12032
+        ],
+        [
+          " ",
+          12032,
+          13312
+        ],
+        [
+          "s",
+          13312,
+          14080
+        ],
+        [
+          "ˌ",
+          14080,
+          15360
+        ],
+        [
+          "ɛ",
+          15360,
+          16640
+        ],
+        [
+          "5",
+          16640,
+          17152
+        ],
+        [
+          " ",
+          17152,
+          18688
+        ],
+        [
+          "m",
+          18688,
+          19456
+        ],
+        [
+          "ˈ",
+          19456,
+          21248
+        ],
+        [
+          "a",
+          21248,
+          22528
+        ],
+        [
+          "ː",
+          22528,
+          23296
+        ],
+        [
+          "ŋ",
+          23296,
+          24320
+        ],
+        [
+          " ",
+          24320,
+          25344
+        ],
+        [
+          "m",
+          25344,
+          26368
+        ],
+        [
+          "ˈ",
+          26368,
+          27648
+        ],
+        [
+          "u",
+          27648,
+          28672
+        ],
+        [
+          "ə",
+          28672,
+          29696
+        ],
+        [
+          "2",
+          29696,
+          30464
+        ],
+        [
+          " ",
+          30464,
+          32256
+        ],
+        [
+          "h",
+          32256,
+          33024
+        ],
+        [
+          "ˈ",
+          33024,
+          34304
+        ],
+        [
+          "ɛ",
+          34304,
+          35584
+        ],
+        [
+          "2",
+          35584,
+          36096
+        ],
+        [
+          " ",
+          36096,
+          37888
+        ],
+        [
+          "v",
+          37888,
+          38400
+        ],
+        [
+          "ˈ",
+          38400,
+          39936
+        ],
+        [
+          "e",
+          39936,
+          40704
+        ],
+        [
+          "2",
+          40704,
+          41472
+        ],
+        [
+          " ",
+          41472,
+          41984
+        ],
+        [
+          "t",
+          41984,
+          42496
+        ],
+        [
+          "ʃ",
+          42496,
+          43008
+        ],
+        [
+          "ˌ",
+          43008,
+          43520
+        ],
+        [
+          "ɔ",
+          43520,
+          44032
+        ],
+        [
+          " ",
+          44032,
+          44544
+        ],
+        [
+          "b",
+          44544,
+          45056
+        ],
+        [
+          "ˈ",
+          45056,
+          45568
+        ],
+        [
+          "a",
+          45568,
+          46080
+        ],
+        [
+          "ː",
+          46080,
+          46592
+        ],
+        [
+          "6",
+          46592,
+          47104
+        ],
+        [
+          "n",
+          47104,
+          47616
+        ],
+        [
+          ".",
+          47616,
+          48128
+        ],
+        [
+          "$",
+          48128,
+          48384
+        ]
+      ]
+    }
+  ],
+  "holdout": {
+    "takeStartSamples": [
+      24000,
+      132000
+    ],
+    "frames": 360,
+    "events": [
+      [
+        32,
+        "b",
+        "closed",
+        "closed",
+        0,
+        115,
+        7
+      ],
+      [
+        39,
+        "o",
+        "round",
+        "round",
+        0,
+        54,
+        40
+      ],
+      [
+        48,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        6
+      ],
+      [
+        53,
+        "u",
+        "round",
+        "round",
+        0,
+        55,
+        40
+      ],
+      [
+        60,
+        "b",
+        "closed",
+        "closed",
+        0,
+        112,
+        6
+      ],
+      [
+        67,
+        "i",
+        "spread",
+        "spread",
+        0,
+        136,
+        24
+      ],
+      [
+        85,
+        "ɔ",
+        "round",
+        "round",
+        0,
+        55,
+        40
+      ],
+      [
+        99,
+        "ɔ",
+        "round",
+        "round",
+        0,
+        62,
+        36
+      ],
+      [
+        104,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        7
+      ],
+      [
+        109,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        136,
+        22
+      ],
+      [
+        168,
+        "b",
+        "closed",
+        "closed",
+        0,
+        112,
+        6
+      ],
+      [
+        173,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        132,
+        18
+      ],
+      [
+        179,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        6
+      ],
+      [
+        184,
+        "a",
+        "open",
+        "open",
+        0,
+        105,
+        50
+      ],
+      [
+        202,
+        "o",
+        "round",
+        "round",
+        0,
+        63,
+        35
+      ],
+      [
+        205,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        6
+      ],
+      [
+        212,
+        "m",
+        "closed",
+        "closed",
+        0,
+        115,
+        6
+      ],
+      [
+        218,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        135,
+        23
+      ],
+      [
+        229,
+        "b",
+        "closed",
+        "closed",
+        0,
+        115,
+        6
+      ],
+      [
+        233,
+        "e",
+        "spread",
+        "spread",
+        0,
+        132,
+        19
+      ],
+      [
+        241,
+        "b",
+        "closed",
+        "closed",
+        0,
+        112,
+        6
+      ],
+      [
+        256,
+        "b",
+        "closed",
+        "closed",
+        0,
+        111,
+        6
+      ],
+      [
+        260,
+        "i",
+        "spread",
+        "spread",
+        0,
+        136,
+        22
+      ],
+      [
+        262,
+        "ɛ",
+        "spread",
+        "spread",
+        0,
+        136,
+        22
+      ]
+    ],
+    "misses": 0,
+    "delayMisses": 16,
+    "swapMisses": 23,
+    "silentGapsClosed": true,
+    "master": "a8f04b905a7adf010ec66d49c4469a3e827b86de32a0aca5ebca61470deca153",
+    "lines": [
+      "Bố mua bí đỏ cho mẹ.",
+      "Bé Mai ôm mèo bên bờ biển."
+    ],
+    "measure": "4c2d32a1d6e449b90bcdebf2cf9dcaaa7cbe0f2ced51cc0ddd4b64086bbd1780",
+    "cel": "5782eedb64ae2844306c10c8b114574527212f08b5b1f60e91179c160c1c4689"
+  }
+}

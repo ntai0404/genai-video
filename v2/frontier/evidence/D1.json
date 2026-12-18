@@ -1,0 +1,236 @@
+{
+  "scope": "internal experiment",
+  "publication": "NOT_ASSESSED",
+  "inventoryFiles": 218,
+  "inventory": "07a595c2e5ad832f9f57b3ad204f4539ed77098702cf0974966cd8ccc66d2f86",
+  "renderSeconds": 13.625,
+  "technical": {
+    "jobId": "frontier-D",
+    "variantId": "main",
+    "revision": "D1",
+    "master": "4584d561ae7ca783c3005906e726d0b5b616f0b738082248c40ad885554005c0",
+    "before": "e1385b1ddb39b84a17b1773a4ca4a046381467600e552926c260ce572a40ec92",
+    "renderRecord": "bde143e9c94703f38a4282bc19f0fa8ea9f2359ecd2fa2be4367301c00f5da96",
+    "evidenceLevel": "VERIFIED",
+    "verdict": "PASS",
+    "at": "2026-12-18T06:05:01.333018+00:00",
+    "role": "decode and measure",
+    "source": "master.mp4",
+    "sheet": "7bb4921782851dcf6cf86ba798c7931516bb4ba3b30840ca3b133b5a432429a1",
+    "expected": {
+      "width": 1280,
+      "height": 720,
+      "aspect": "16/9",
+      "fps": "30",
+      "seconds": "6",
+      "format": "mp4",
+      "codec": "h264",
+      "quality": {
+        "crf": 16,
+        "minimumKbps": 10
+      },
+      "audio": {
+        "stems": [
+          "bgm",
+          "sfx"
+        ],
+        "codec": "aac",
+        "rate": 48000,
+        "channels": 1,
+        "syncMs": 25,
+        "lufs": [
+          -30,
+          -12
+        ],
+        "truePeakMax": -1
+      },
+      "subtitles": false,
+      "tolerance": "1/40",
+      "intent": {}
+    },
+    "observed": {
+      "black": [],
+      "longestStill": 0,
+      "meanChange": 6.2222,
+      "LUFS": -29.67,
+      "dBTP": -2.6,
+      "audioSamples": 288768,
+      "lagSamples": 0,
+      "bgmPeak": 0.0697,
+      "bgmOffsetSamples": 0,
+      "sfxPeak": 0.7207,
+      "sfxOffsetSamples": 0,
+      "sources": {},
+      "seconds": "6.000000",
+      "pixels": [
+        1280,
+        720
+      ],
+      "fps": "30/1",
+      "codec": "h264",
+      "bitrate_bps": "7049069",
+      "frames": 180,
+      "samples": [
+        0,
+        10,
+        27,
+        28,
+        29,
+        43,
+        57,
+        70,
+        79,
+        90,
+        96,
+        110,
+        124,
+        158,
+        179
+      ],
+      "decode": "full"
+    }
+  },
+  "approval": {
+    "jobId": "frontier-D",
+    "variantId": "main",
+    "revision": "D1",
+    "master": "4584d561ae7ca783c3005906e726d0b5b616f0b738082248c40ad885554005c0",
+    "before": "e1385b1ddb39b84a17b1773a4ca4a046381467600e552926c260ce572a40ec92",
+    "renderRecord": "bde143e9c94703f38a4282bc19f0fa8ea9f2359ecd2fa2be4367301c00f5da96",
+    "verdict": "PASS",
+    "evidenceLevel": "VERIFIED",
+    "technical": "ca22cfa2caa156a7b5c2651851748345f14252ea863a419c951e6575ed6ddc37",
+    "observations": "e320212195ae02755d004f11d26fe98ad0468f36553d47e01127205667172ede",
+    "artistic": "3f14084d2e801197d865e7508779ff8b00231608cd82986c4995f06df18dbfe0"
+  },
+  "creative": {
+    "brief": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Một cú máy 6 giây. Bóng đỏ và vật liệu có chiều sâu. Thấy ánh xiên, phản chiếu và cột thay đổi vị trí. Phong cách thiết kế, chưa đạt quay thật."
+    },
+    "shot:s1": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đã xem 15 mốc và chuỗi 26–31. Bóng đổi hướng gần sàn, các vạch xoay liên tục, cột gần lướt qua cổng xa.",
+      "shot": "s1",
+      "frame": 29
+    },
+    "required:drop": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Đo riêng chín lần chạm còn phân giải được. Biên nảy giảm từ khoảng 1,10 m tới 0,033 m. Không xác nhận được năm nảy nhỏ cuối bằng đỉnh ảnh tách biệt.",
+      "shot": "s1",
+      "frame": 57
+    },
+    "audio": {
+      "verdict": "PASS",
+      "evidenceLevel": "VERIFIED",
+      "finding": "Nghe trọn 6 giây. Tiếng bật trên nền phím thưa, dồn về cuối, có đuôi vang. Đo được 14 lần chạm qua âm thanh, lệch tối đa 0,067 frame."
+    }
+  },
+  "measurements": {
+    "firstSixWithinTwoFrames": true,
+    "expected": [
+      28.67,
+      57.02,
+      79.14,
+      96.39,
+      109.84,
+      120.33,
+      128.52,
+      134.9,
+      139.88,
+      143.77,
+      146.8,
+      149.16,
+      151.0,
+      152.44
+    ],
+    "visibleContacts": [
+      29,
+      57,
+      79,
+      96,
+      110,
+      120,
+      129,
+      135,
+      140
+    ],
+    "audioEvents": [
+      28.74,
+      57.03,
+      79.14,
+      96.42,
+      109.86,
+      120.33,
+      128.52,
+      134.91,
+      139.92,
+      143.76,
+      146.79,
+      149.16,
+      151.02,
+      152.46
+    ],
+    "audioRawMs": [
+      958,
+      1034,
+      1901,
+      1978,
+      2638,
+      2715,
+      3214,
+      3290,
+      3662,
+      3739,
+      4011,
+      4088,
+      4284,
+      4361,
+      4497,
+      4574,
+      4664,
+      4740,
+      4792,
+      4893,
+      4972,
+      5034,
+      5082
+    ],
+    "allAudioFrameError": 0.067,
+    "visibleFrameError": 0.481,
+    "reboundMetres": [
+      1.0982,
+      0.6688,
+      0.4061,
+      0.2449,
+      0.1512,
+      0.09,
+      0.055,
+      0.0332
+    ],
+    "screenXMinMax": [
+      638.5,
+      640.5
+    ],
+    "firstSixMaxFrameError": 0.386,
+    "firstSixAudioMaxFrameError": 0.067,
+    "fiveFrameAudioSlipCaught": true,
+    "screenHighlight": [
+      [
+        0,
+        599
+      ],
+      [
+        90,
+        433
+      ],
+      [
+        179,
+        612
+      ]
+    ]
+  }
+}
