@@ -30,7 +30,7 @@
 
 ## Cùng đề bài và thước đo
 
-**Hồi âm**. Trực đêm trong hải đăng, một nữ điện báo viên trưởng thành chờ tín hiệu. Máy bất ngờ sáng, cô nhận ra lời đáp, mỉm cười rồi ngoảnh ra biển. Một con cá đuối khổng lồ bằng ánh sáng lướt lên khỏi sóng. Tóc bob màu đồng, kẹp trăng khuyết vàng, áo khoác xanh đậm cổ cao, mắt xanh biển. Nguồn vàng trong phòng đối lập ánh ngọc lam từ biển. Toàn bộ hình và âm được phép sáng tạo. Phim không lời để thử khả năng kể bằng diễn xuất. 
+**Hồi âm**. Trực đêm trong hải đăng, một nữ điện báo viên trưởng thành chờ tín hiệu. Máy bất ngờ sáng, cô nhận ra lời đáp, mỉm cười rồi ngoảnh ra biển. Một con cá đuối khổng lồ bằng ánh sáng lướt lên khỏi sóng. Tóc bob màu đồng, kẹp trăng khuyết vàng, áo khoác xanh đậm cổ cao, mắt xanh biển. Nguồn vàng trong phòng đối lập ánh ngọc lam từ biển. Toàn bộ hình và âm được phép sáng tạo. Phim không lời để thử khả năng kể bằng diễn xuất.
 
 | Giây | Bố cục, động tác và âm |
 |---|---|

@@ -1,0 +1,245 @@
+{
+  "assets": {
+    "ref.mp4": {
+      "bytes": 5696129,
+      "sha256": "11d8825b053a283e80048edf9f2465d5f9765d1f7bbd50c009a892fc11ed7937"
+    },
+    "ref6.mp4": {
+      "bytes": 3112859,
+      "sha256": "5e32be2d30c3af0964a09b0c992d7df3daa4eca90cfadaea0794c4485da0576a"
+    },
+    "face.png": {
+      "bytes": 2375101,
+      "sha256": "30d0331b2003fcab71d6cb1eb3c4bed37ba5a50b190587cee233619dcb0ce9ea"
+    },
+    "turn.png": {
+      "bytes": 2420771,
+      "sha256": "620758dca5b83a00296da17bb63d5c9c94fc72118b2f08ad6c04cad36104b491"
+    },
+    "sea.png": {
+      "bytes": 3053809,
+      "sha256": "1e18dd89e6501273e21a1cb4561c4fc7649c01a62b5f91f16cf7149fbea9918a"
+    },
+    "sea2.png": {
+      "bytes": 2828740,
+      "sha256": "9995f4a066c558c2f7f1f01315dfb28e4c8b9335586333b2bcb62ddfd6458954"
+    },
+    "signal.png": {
+      "bytes": 2115892,
+      "sha256": "2a5dd7faac5a63a3fa7ea413287bed37f8600e471f59d17e3946b30beb7d8610"
+    },
+    "bridge.png": {
+      "bytes": 2131298,
+      "sha256": "25095e485a36cfcbf7c7c722e85f45aa014cc49d8d086168d975c400a2114d4b"
+    },
+    "score/mix.wav": {
+      "bytes": 1728044,
+      "sha256": "c06bc90850ca8c543ad37baa79cc5913ebb7369232570ea7cf617100b88cffa8"
+    },
+    "rife.zip": {
+      "bytes": 431540241,
+      "sha256": "d8e4d772d26cd8006ef0ad0bc82eb191b53c68677d1ae2f42506d74cbbbea606"
+    },
+    "tools/rife-ncnn-vulkan-20221029-windows/rife-v4.6/flownet.bin": {
+      "bytes": 10614320,
+      "sha256": "f334ed2260149ce0188a6dcf049844e8b0cdd912e01cbcfb63553157d2508958"
+    },
+    "A.mp4": {
+      "bytes": 4535063,
+      "sha256": "73a1eb951fc5aaea95adaddaef23781c19290fc876a5095bacb7874af6611e82"
+    },
+    "B.mp4": {
+      "bytes": 6055407,
+      "sha256": "927200ed18ab1ee318c50b989c308f8773a40d7e0adea8fb9bdeaa80edc78585"
+    }
+  },
+  "playback": {
+    "A": {
+      "seconds": 6,
+      "elapsed_ms": 6174,
+      "ended": true,
+      "rate": 1,
+      "muted": false,
+      "audioBytes": 193282,
+      "total": 144,
+      "drops": 0,
+      "callbacks": 144,
+      "player": "Chromium 145.0.7632.6",
+      "sha256": "73a1eb951fc5aaea95adaddaef23781c19290fc876a5095bacb7874af6611e82"
+    },
+    "B": {
+      "seconds": 6,
+      "elapsed_ms": 6126,
+      "ended": true,
+      "rate": 1,
+      "muted": false,
+      "audioBytes": 193282,
+      "total": 144,
+      "drops": 0,
+      "callbacks": 144,
+      "player": "Chromium 145.0.7632.6",
+      "sha256": "927200ed18ab1ee318c50b989c308f8773a40d7e0adea8fb9bdeaa80edc78585"
+    },
+    "ref6": {
+      "seconds": 6.006,
+      "elapsed_ms": 5990,
+      "ended": true,
+      "rate": 1,
+      "muted": false,
+      "audioBytes": 147928,
+      "total": 144,
+      "drops": 0,
+      "callbacks": 143,
+      "player": "Chromium 145.0.7632.6",
+      "sha256": "5e32be2d30c3af0964a09b0c992d7df3daa4eca90cfadaea0794c4485da0576a"
+    }
+  },
+  "A": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_frames": "283"
+      }
+    ],
+    "audio_hash": "SHA256=423d1a3c11ad8f0632680df66aba95244bba0f3afdebcad7b85dca8785e4826b",
+    "sync": {
+      "0.5": {
+        "lag_samples": 0,
+        "correlation": 0.9984
+      },
+      "1.125": {
+        "lag_samples": 0,
+        "correlation": 0.9992
+      },
+      "2.38": {
+        "lag_samples": 0,
+        "correlation": 0.9997
+      },
+      "3.3": {
+        "lag_samples": 0,
+        "correlation": 0.9993
+      },
+      "3.65": {
+        "lag_samples": 0,
+        "correlation": 0.9993
+      },
+      "4.25": {
+        "lag_samples": 0,
+        "correlation": 0.9998
+      },
+      "5.18": {
+        "lag_samples": 0,
+        "correlation": 0.9994
+      }
+    }
+  },
+  "B": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_frames": "283"
+      }
+    ],
+    "audio_hash": "SHA256=423d1a3c11ad8f0632680df66aba95244bba0f3afdebcad7b85dca8785e4826b",
+    "sync": {
+      "0.5": {
+        "lag_samples": 0,
+        "correlation": 0.9984
+      },
+      "1.125": {
+        "lag_samples": 0,
+        "correlation": 0.9992
+      },
+      "2.38": {
+        "lag_samples": 0,
+        "correlation": 0.9997
+      },
+      "3.3": {
+        "lag_samples": 0,
+        "correlation": 0.9993
+      },
+      "3.65": {
+        "lag_samples": 0,
+        "correlation": 0.9993
+      },
+      "4.25": {
+        "lag_samples": 0,
+        "correlation": 0.9998
+      },
+      "5.18": {
+        "lag_samples": 0,
+        "correlation": 0.9994
+      }
+    }
+  },
+  "blind": {
+    "sen": {
+      "seconds": 6,
+      "elapsed_ms": 6132,
+      "ended": true,
+      "rate": 1,
+      "muted": false,
+      "audioBytes": 193282,
+      "total": 144,
+      "drops": 0,
+      "callbacks": 144,
+      "player": "Chromium 145.0.7632.6",
+      "sha256": "927200ed18ab1ee318c50b989c308f8773a40d7e0adea8fb9bdeaa80edc78585"
+    },
+    "mai": {
+      "seconds": 6,
+      "elapsed_ms": 6099,
+      "ended": true,
+      "rate": 1,
+      "muted": false,
+      "audioBytes": 193282,
+      "total": 144,
+      "drops": 0,
+      "callbacks": 144,
+      "player": "Chromium 145.0.7632.6",
+      "sha256": "73a1eb951fc5aaea95adaddaef23781c19290fc876a5095bacb7874af6611e82"
+    },
+    "ref": {
+      "seconds": 6.006,
+      "elapsed_ms": 6110,
+      "ended": true,
+      "rate": 1,
+      "muted": false,
+      "audioBytes": 147928,
+      "total": 144,
+      "drops": 0,
+      "callbacks": 144,
+      "player": "Chromium 145.0.7632.6",
+      "sha256": "5e32be2d30c3af0964a09b0c992d7df3daa4eca90cfadaea0794c4485da0576a"
+    }
+  },
+  "audio_test": "mono downmix at 48000 Hz, 200 ms windows around cues, cross-correlation lag vs original stereo mix downmixed identically"
+}
