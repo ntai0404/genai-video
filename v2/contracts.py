@@ -26,7 +26,8 @@ def unique(rows):
     return set(ids)
 def route(options,required):
     extensions={'native-video','3D','phoneme','advanced-realism'}
-    for o in sorted(options,key=lambda c:not c.get('native')):
+    # Rank only work needed for this brief. Installed features have no penalty.
+    for o in sorted(options,key=lambda c:(c.get('extraSteps',0),not c.get('native'))):
         if (not set(required)&extensions and set(required)<=set(o['covers'])
             and o['allowed'] and not o['paid'] and o['quota']!=0 and o['result']=='PASS'
             and o['evidenceLevel']=='VERIFIED'):

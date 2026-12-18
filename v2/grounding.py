@@ -85,13 +85,20 @@ def caption(text, size):
 
 def similarity(reference, actual):
     # Compression changes samples. Compare color and detail, including sparse glyphs.
-    a, b = [np.asarray(im, dtype=np.float32) for im in (reference, actual)]
-    err = np.abs(a-b)
-    left, right = a-a.mean(axis=(0, 1)), b-b.mean(axis=(0, 1))
-    norm = float(np.sqrt((left*left).sum() * (right*right).sum()))
-    corr = float((left*right).sum()) / max(norm, 1e-9)
-    return dict(mae=round(float(err.mean()), 4), correlation=round(corr, 6),
-                badFraction=round(float((err.max(axis=2) > 72).mean()), 6))
+    # Full resolution, every pixel. Recover covariance from the squared distance
+    # instead of allocating several full-size floating-point frames.
+    a,b=[np.ascontiguousarray(im) for im in (reference,actual)]
+    need(a.dtype==b.dtype==np.uint8 and a.shape==b.shape,'reference pixels')
+    n=a.shape[0]*a.shape[1]
+    ma,sa=cv2.meanStdDev(a)
+    mb,sb=cv2.meanStdDev(b)
+    va,vb=float((sa**2).sum()),float((sb**2).sum())
+    distance=cv2.norm(a,b,cv2.NORM_L2SQR)/n-float(((ma-mb)**2).sum())
+    corr=(va+vb-distance)/(2*max((va*vb)**.5,1.e-9))
+    err=cv2.absdiff(a,b)
+    good=cv2.countNonZero(cv2.inRange(err,(0,0,0),(72,72,72)))
+    return dict(mae=round(sum(cv2.mean(err))/3,4),correlation=round(corr,6),
+                badFraction=round((n-good)/n,6))
 
 
 def visual(master, source, use, fps):
@@ -141,16 +148,27 @@ def visual(master, source, use, fps):
                 minCorrelation=min(s['correlation'] for s in scores))
 
 
-def samples(path):
+def samples(path, channels=1):
     return np.frombuffer(sp.check_output(['ffmpeg', '-v', 'error', '-i', str(path),
-        '-map', '0:a:0', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-']), dtype='<f4')
+        '-map', '0:a:0', '-ac', str(channels), '-ar', '48000', '-f', 'f32le', '-']), dtype='<f4')
 
 
 def audio(master, source, use, cue):
     start, end, offset = cue['start'], cue['end'], use['offset']
-    ref = samples(source)[offset:offset+end-start].astype(float)
-    actual = samples(master)[start:end].astype(float)
+    def channels(path):
+        return int(sp.check_output(['ffprobe','-v','error','-select_streams','a:0',
+            '-show_entries','stream=channels','-of','csv=p=0',str(path)]))
+    count = 2 if channels(master) == channels(source) == 2 else 1
+    ref = samples(source,count).reshape(-1,count)[offset:offset+end-start].astype(float)
+    actual = samples(master,count).reshape(-1,count)[start:end].astype(float)
     need(len(ref) == len(actual) == end-start and np.max(np.abs(ref)) > .01, 'audio range')
+    if count == 1:
+        return compare_channel(ref[:,0],actual[:,0],start)
+    return dict(left=compare_channel(ref[:,0],actual[:,0],start),
+                right=compare_channel(ref[:,1],actual[:,1],start))
+
+
+def compare_channel(ref,actual,start):
     scores = []
     for i in range(0, len(ref), 9600):
         a, b = ref[i:i+9600], actual[i:i+9600]

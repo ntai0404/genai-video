@@ -12,3 +12,4 @@ description: Chọn đường khả thi
 - Dừng khi hết quota mà thiếu đường hợp lệ hoặc cần R7.
 - Thay thế — media đã cấp phép hoặc xử lý local.
 - Trước chọn công cụ, tách đối tượng có thật, bản do người dùng chỉ định, dữ kiện phải dẫn nguồn và phần sáng tạo. Tìm bằng công cụ phù hợp, ưu tiên nguồn chính chủ và so bản in, ngôn ngữ, thời điểm. Chỉ tải từ nguồn hợp lệ. Kiểm danh tính và nội dung. Ghi thông tin quyền nếu có. Không yêu cầu giấy phép để thử nội bộ. Nếu truy xuất hỏng, thử nguồn khác cho cùng đối tượng hoặc ghi BLOCKED. Không tạo vật thay thế.
+- So các phương án đủ yêu cầu và thực sự khả dụng. Ghi lý do chọn, phần loại và chi phí phát sinh. Ưu tiên native khi tương đương. Không mặc định chọn phương pháp phức tạp. Đọc v2/README.md mục Chọn cách làm.

@@ -27,5 +27,6 @@ for row in lines:
     wavfile.write(f,48000,(x*24000/max(abs(x))).astype('int16'))
     print(row['text'],len(x)/48000)
 log=attempt('local Vietnamese TTS','Piper 1.9.2 vais1000-medium',lines[0]['id']+'.wav','no native speech interface observed, use pinned local voice and review takes',start,len(lines))
+log['sha256']=sha(log['sample'])
 log['model']={p.name:h for p,h in pins.items()}
 save('voice.json',log)

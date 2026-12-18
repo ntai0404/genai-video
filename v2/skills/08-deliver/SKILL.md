@@ -12,3 +12,4 @@ description: Bàn giao tái dựng
 - Dừng khi digest lệch hoặc đích tồn tại.
 - Thay thế — giữ bản làm việc nội bộ khi chưa có quyết định công bố.
 - Chạy gate rồi deliver trên nguồn hiện tại. Bằng chứng bắt buộc về nguồn và QA thiếu, thay đổi, chưa kiểm, FAIL hoặc BLOCKED đều chặn. Giấy phép chưa rõ chỉ ghi nhận cho việc công bố sau này. Gói internal ghi publication NOT_ASSESSED. Không tự đăng, push media hoặc gửi ra ngoài. Chỉ khi đủ mọi biến thể mới bàn giao nội bộ. verify chỉ kiểm kê. Không dùng công cụ trong gói cũ để mở khóa bản mới.
+- Giao cả SRT rời, nguồn hình từ editor và thông tin phụ thuộc khi dùng. Nêu rõ phạm vi đã kiểm, thành phần tùy chọn, phần thử nghiệm chưa nghiệm thu và nơi lưu gói nội bộ.

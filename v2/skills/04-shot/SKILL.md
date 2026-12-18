@@ -12,3 +12,4 @@ description: Dựng theo biên
 - Dừng khi thiếu asset hoặc khoảng trống ngoài dự tính.
 - Thay thế — xuất frame rời từ editor khác.
 - Giữ bản gốc đã ghim làm chuẩn độc lập. Bản dẫn xuất phải khai parent, parentHash, operation đúng giới hạn chỉnh sửa của brief. Đường Python so vùng [x,y,w,h] trong frames [đầu,cuối), ảnh fit nguyên tỉ lệ hoặc đoạn video excerpt cùng FPS từ offset frame. Không che, lật hoặc vẽ lại chi tiết bắt buộc. Thiếu phép đo phù hợp thì BLOCKED.
+- Dùng scene.py hoặc nhập picture theo v2/README.md. Khai nguồn hình thực trong visual và shotAssets. Giữ log công cụ ngoài, mẫu có hash và liên kết shot. Nội suy tư thế là thử nghiệm tùy chọn, kiểm riêng từng chỗ che khuất và chuyển động nhanh.

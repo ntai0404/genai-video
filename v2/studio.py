@@ -33,8 +33,16 @@ def common(config):
     return dict(jobId=config.get('job',root.name),revision=config.get('revision','r1'),variantId=config.get('variant','main'),schemaVersion=2)
 def config_docs(x):
     w,h=x['width'],x['height']
-    p=dict(width=w,height=h,aspect=x.get('aspect',str(Q(w,h))),fps=x['fps'],seconds=x['seconds'],format='mp4',codec='h264',quality=dict(crf=x.get('crf',17),minimumKbps=x.get('minimumKbps',10)),audio=x.get('audio',False),subtitles=x.get('subtitles',False),tolerance=x.get('tolerance','1/40'),intent=x.get('intent',{}))
-    b=dict(**common(x),prompt=x['prompt'],goal=x['goal'],audience=x.get('audience','người xem thử'),language='vi',channel=x.get('channel','screen'),required=x['required'],freedom=x.get('freedom','bố cục, chất liệu và đường dựng'),usage=x.get('usage','internal'),grounding=x.get('grounding',[]),budget=dict(edit=x.get('edits',3),external=0,native='available subscription only'),defaults=x.get('defaults','H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.'),profile=p,acceptance=x.get('acceptance',x['required']))
+    p=dict(width=w,height=h,aspect=x.get('aspect',str(Q(w,h))),fps=x['fps'],seconds=x['seconds'],format='mp4',codec='h264',quality=dict(crf=x.get('crf',17),minimumKbps=x.get('minimumKbps')),audio=x.get('audio',False),subtitles=x.get('subtitles',False),tolerance=x.get('tolerance','1/40'),intent=x.get('intent',{}))
+    need(known(x.get('choice')) and x['choice'].strip().lower() not in ('x','...','pass','fail'),'method rationale')
+    need(known(x.get('language','vi')),'language')
+    need(x.get('codec','h264')=='h264' and x.get('format','mp4')=='mp4','unsupported local profile')
+    if p['audio']:
+        a=p['audio']
+        need(a['channels'] in (1,2) and a['rate']==48000 and a['codec']=='aac','unsupported audio profile')
+    b=dict(**common(x),prompt=x['prompt'],goal=x['goal'],audience=x.get('audience','người xem thử'),language=x.get('language','vi'),channel=x.get('channel','screen'),required=x['required'],freedom=x.get('freedom','bố cục, chất liệu và đường dựng'),usage=x.get('usage','internal'),grounding=x.get('grounding',[]),budget=dict(edit=x.get('edits',3),external=0,native='available subscription only'),defaults=x.get('defaults','H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.'),profile=p,acceptance=x.get('acceptance',x['required']))
+    minimum=p['quality']['minimumKbps']
+    need(minimum is None or (type(minimum) in (int,float) and 0<minimum<float('inf')),'minimum bitrate')
     need(isinstance(b['acceptance'],list) and b['acceptance'] and all(known(k) for k in b['acceptance']),'acceptance list')
     return b
 def artfiles():
@@ -50,11 +58,15 @@ def assets(x):
     visual=x.get('visual',['scene.py'])
     files=visual+x.get('additional',[])
     rights=x.get('rights',{})
-    need('scene.py' in visual and len(set(files))==len(files) and set(files)==set(rights),'explicit provenance for each asset')
+    need(x.get('picture','scene.py') in visual and len(set(files))==len(files) and set(files)==set(rights),'explicit provenance for each asset')
+    if 'picture' in x:
+        need(rights[x['picture']]['kind']=='video' and x['picture'] not in ('master.mp4','visual.mp4','probe.mp4','candidate.mp4'),'picture input')
     if x.get('audio'):
         for f in ['mix.wav',*(s+'.wav' for s in x['audio']['stems']),*(c['take'] for c in x.get('cues',[]) if 'take' in c)]:
             need(f in files,'untracked audio '+f)
-    if x.get('subtitles'):need({'font.json','vi.srt'}<=set(files),'untracked subtitles')
+    if x.get('subtitles'):
+        from sound import caption_files
+        need(set(caption_files(x['subtitles']))<=set(files),'untracked subtitles')
     rows=[]
     for f in files:
         path=local(root,f)
@@ -82,6 +94,54 @@ def frame(scene,i,p):
     im=scene.frame(i,float(Q(i)/Q(p['fps'])),p['width'],p['height'])
     need(im.size==(p['width'],p['height']),'frame geometry')
     return im.convert('RGB')
+def picture_preview(path,p,n,ids):
+    info=json.loads(cmd('ffprobe','-v','error','-show_entries',
+        'format=format_name:stream=codec_type,codec_name,pix_fmt,width,height,avg_frame_rate,time_base,sample_aspect_ratio:packet=pts',
+        '-of','json',path))
+    need('mp4' in info['format']['format_name'] and len(info['streams'])==1,'picture must be silent MP4')
+    v=info['streams'][0]
+    need((v['codec_type'],v['codec_name'],v['pix_fmt'],v['width'],v['height'],Q(v['avg_frame_rate']))==
+         ('video','h264','yuv420p',p['width'],p['height'],Q(p['fps'])) and
+         v.get('sample_aspect_ratio','1:1')=='1:1','picture profile')
+    pts=sorted(r['pts'] for r in info['packets'])
+    step=Q(v['time_base'])
+    need(len(pts)==n and all(abs(t*step-Q(i)/Q(p['fps']))<=step/2 for i,t in enumerate(pts)),'picture timeline')
+    cap=cv2.VideoCapture(path)
+    samples=[]
+    try:
+        for i in range(n):
+            ok,img=cap.read()
+            need(ok and img.shape[:2]==(p['height'],p['width']),'picture decode')
+            if i in ids:samples.append((i,Image.fromarray(img[:,:,::-1])))
+        need(not cap.read()[0],'extra picture frame')
+    finally:cap.release()
+    return samples
+
+def engine_bindings(x,shots,rows):
+    # Adapters can observe their own work, not infer upstream tools from pixels.
+    local_kind='FFmpeg picture / OpenCV decode' if 'picture' in x else 'Python scene / Pillow frame'
+    overrides=x.get('engines',{})
+    if 'engine' in x:need(set(overrides)!=set(s['id'] for s in shots),'unused engine')
+    need(set(overrides)<=set(s['id'] for s in shots),'unknown engine shot')
+    by_path={a['path']:a for a in rows}
+    claimed={}
+    for a in x.get('attempts',[]):
+        if passed(a):
+            need(a.get('sample') in by_path and by_path[a['sample']]['sha256']==a.get('sha256'),
+                 'operator sample evidence')
+    for shot in shots:
+        engine=overrides.get(shot['id'],x.get('engine',local_kind))
+        if engine==local_kind or (engine=='Pillow' and 'picture' not in x):continue
+        need(known(engine),'engine name')
+        proofs=[a for a in x.get('attempts',[]) if a.get('kind')==engine and passed(a)
+                and a.get('calls',0)>0 and known(a.get('version')) and known(a.get('reason'))
+                and isinstance(a.get('shots'),list) and shot['id'] in a['shots'] and a.get('sample') in shot['assets']
+                and a.get('sample') in by_path and by_path[a['sample']]['kind'] in ('image','video')
+                and by_path[a['sample']]['sha256']==a.get('sha256')]
+        need(len(proofs)==1,'missing engine evidence for '+shot['id'])
+        claimed[shot['id']]=engine
+    return local_kind,claimed
+
 def preview():
     x=read('settings.json')
     b=config_docs(x); p=b['profile']; start=time.monotonic()
@@ -102,12 +162,20 @@ def preview():
     probe(p)
     version=cmd('ffmpeg','-version').decode().splitlines()[0].split(' Copyright')[0]
     log=[attempt('local encode/decode',version,'probe.mp4','offline, available, no external transfer',start)]
-    scene=production()
+    measured,claims=engine_bindings(x,shots,rows)
     ids=samples(x,n)
-    sheet([(i,frame(scene,i,p)) for i in ids],'preview.jpg')
-    versions=f'Python {platform.python_version()}, Pillow {PIL.__version__}, numpy {np.__version__}, OpenCV {cv2.__version__}'
-    log.append(attempt(x.get('engine','Pillow'),versions,'preview.jpg',x['choice'],start))
-    log+=x.get('attempts',[])
+    need(all(type(i)==int and 0<=i<n for i in ids),'preview frame')
+    if 'picture' in x:
+        pairs=picture_preview(x['picture'],p,n,ids)
+    else:
+        scene=production()
+        pairs=[(i,frame(scene,i,p)) for i in ids]
+    sheet(pairs,'preview.jpg')
+    versions=f'Python {platform.python_version()}, Pillow {PIL.__version__}, numpy {np.__version__}, OpenCV {cv2.__version__}, {version}'
+    log.append(attempt(measured,versions,'preview.jpg',x['choice'],start))
+    for a in log:
+        a.update(sha256=sha(a['sample']),by='studio')
+    log+=[dict(a,by='operator') for a in x.get('attempts',[])]
     save('capability-log.json',dict(**common(x),attempts=log))
     validate(root,load(root))
     for f in ['studio.py','contracts.py','grounding.py','restore.md','skills','sound.py']:
@@ -117,10 +185,10 @@ def preview():
         if f=='skills':shutil.copytree(here/f,root/'tools'/f,dirs_exist_ok=True)
         else:shutil.copyfile(here/f,root/f if f=='restore.md' else root/'tools'/f)
     for s in shots:
-        s['engine']=x.get('engines',{}).get(s['id'],x.get('engine','Pillow'))
-        s['source']=x.get('sources',{}).get(s['id'],'scene.py')
+        s['engine']=claims.get(s['id'],measured)
+        s['source']=x.get('sources',{}).get(s['id'],x.get('picture','scene.py'))
         need(s['source'] in [a['path'] for a in rows],'shot source')
-    save('shot.json',dict(shots=shots,source='scene.py',output='master.mp4',version=versions,engine=x.get('engine','Pillow'),command='python -B tools/studio.py render',seed=x.get('seed','deterministic'),profile=p,previewFrames=ids))
+    save('shot.json',dict(shots=shots,source=x.get('picture','scene.py'),output='master.mp4',version=versions,engine=measured,command='python -B tools/studio.py render',seed=x.get('seed','deterministic'),profile=p,previewFrames=ids))
     save('preview.json',dict(frames=ids,revision=common(x)['revision'],hash=sha('preview.jpg'),status='PENDING',snapshot=snapshot()))
     save('preview-review.json',dict(snapshot=snapshot(),verdict='BLOCKED',evidenceLevel='NOT_TESTED',finding=''))
     print(ids)
@@ -150,7 +218,17 @@ def check_preview():
     d=read('preview.json')
     x=read('settings.json')
     x.setdefault('job',read('brief.json')['jobId'])
-    need(read('brief.json')==config_docs(x) and read('asset-manifest.json')['assets']==assets(x),'input declarations')
+    rows=assets(x)
+    need(read('brief.json')==config_docs(x) and read('asset-manifest.json')['assets']==rows,'input declarations')
+    shots=read('timeline.json')['shots']
+    measured,claims=engine_bindings(x,shots,rows)
+    log=read('capability-log.json')['attempts']
+    need(len(log)>=2 and log[2:]==[dict(a,by='operator') for a in x.get('attempts',[])],'capability declarations')
+    for row,(kind,name) in zip(log,[('local encode/decode','probe.mp4'),(measured,'preview.jpg')]):
+        need(row.get('by')=='studio' and passed(row) and row['kind']==kind and row['sample']==name and row['sha256']==sha(name),'capability evidence')
+    shot=read('shot.json')
+    need(shot['engine']==measured and [a['id'] for a in shot['shots']]==[a['id'] for a in shots] and
+         all(a['engine']==claims.get(a['id'],measured) for a in shot['shots']),'shot engine evidence')
     need(d['status']=='PASS' and d['snapshot']==snapshot(),'preview approval')
     review=read('preview-review.json')
     need(d['review']==sha('preview-review.json') and review['snapshot']==d['snapshot'] and decision(review),'preview review')
@@ -182,6 +260,8 @@ def render():
         src=Path(sys.argv[2]); prev=read(src/'revision.json')
         need(visual==prev['visual'] and sha(src/'visual.mp4')==prev['visualHash'],'stale visual')
         shutil.copyfile(src/'visual.mp4','visual.mp4')
+    elif 'picture' in read('settings.json'):
+        shutil.copyfile(read('settings.json')['picture'],'visual.mp4')
     else:
         scene=production()
         with sp.Popen(encoder(p)+['visual.mp4'],stdin=sp.PIPE) as proc:
@@ -189,7 +269,8 @@ def render():
             proc.stdin.close()
             need(proc.wait()==0,'encoder')
     if p['audio']:
-        cmd('ffmpeg','-v','error','-y','-i','visual.mp4','-i','mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','candidate.mp4')
+        bitrate='384k' if p['audio']['channels']==2 else '160k'
+        cmd('ffmpeg','-v','error','-y','-i','visual.mp4','-i','mix.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a',bitrate,'-movflags','+faststart','candidate.mp4')
     else:shutil.copyfile('visual.mp4','candidate.mp4')
     need(before==fingerprint(root,inputs()),'changed during render')
     Path('candidate.mp4').replace('master.mp4')
@@ -205,7 +286,14 @@ def current():
     return dict({k:rev[k] for k in ['jobId','variantId','revision','master','before']},renderRecord=sha('revision.json'))
 def decoded(p,n,ids,output='frames.jpg'):
     cap=cv2.VideoCapture('master.mp4')
-    last=None; pairs=[]; black=[]; still=0; longest=0; diff=[]
+    last=previous=None; pairs=[]; black=[]; still=0; longest=0; diff=[]
+    holds=p.get('intent',{}).get('static',False)
+    if isinstance(holds,list):
+        for start,end in holds:
+            need(type(start)==type(end)==int and 0<=start<end<=n,'static interval')
+    else:
+        need(isinstance(holds,bool),'static intent')
+        holds=[[0,n]] if holds else []
     for i in range(n):
         ok,img=cap.read()
         need(ok,'decode')
@@ -215,9 +303,15 @@ def decoded(p,n,ids,output='frames.jpg'):
         if last is not None:
             delta=float(cv2.absdiff(a,last).mean())
             diff.append(delta)
-            still=still+1 if delta<.04 else 0
+            # Whole-frame averages miss a small pointer on a large screen.
+            # On quiet frames check for local, high-contrast change at full resolution.
+            quiet=delta<.04 and not any(start<i<end for start,end in holds)
+            if quiet:
+                change=cv2.absdiff(previous,img)
+                quiet=np.count_nonzero(cv2.cvtColor(change,cv2.COLOR_BGR2GRAY)>24)<8
+            still=still+1 if quiet else 0
             longest=max(longest,still)
-        last=a
+        previous,last=img,a
     need(not cap.read()[0],'extra frames')
     cap.release()
     sheet(pairs,output)
@@ -234,18 +328,24 @@ def measure(*,recheck=False):
     v=video[0]
     need((v['width'],v['height'],Q(v['avg_frame_rate']),v['codec_name'])==(p['width'],p['height'],Q(p['fps']),p['codec']),'video profile')
     need(abs(Q(info['format']['duration'])-Q(p['seconds']))<=Q(p['tolerance']),'duration')
-    need(int(v['bit_rate'])>=p['quality']['minimumKbps']*1000,'bitrate')
+    picture=read('settings.json').get('picture')
+    if picture:
+        def video_hash(path):
+            return cmd('ffmpeg','-v','error','-i',path,'-map','0:v:0','-c:v','copy','-f','hash','-hash','sha256','-')
+        need(video_hash(picture)==video_hash('master.mp4'),'picture stream changed')
+    minimum=p['quality']['minimumKbps']
+    if minimum is not None:need(int(v['bit_rate'])>=minimum*1000,'bitrate')
     ids=samples(read('settings.json'),n)
     contact=io.BytesIO()
     obs=decoded(p,n,ids,contact)
     need(not obs['black'] or p['intent'].get('black'),'black')
-    need(obs['longestStill']<float(Q(p['fps'])) or p['intent'].get('static'),'freeze')
+    need(obs['longestStill']<float(Q(p['fps'])),'freeze')
     if p['audio'] or p['subtitles']:
         from sound import inspect
         obs.update(inspect(p,audio))
     else:obs.update(sound='N/A silent by brief',subtitles='N/A none requested')
     obs['sources']=ground.compare('master.mp4',docs)
-    obs.update(seconds=info['format']['duration'],pixels=[v['width'],v['height']],fps=v['avg_frame_rate'],codec=v['codec_name'],bitrate_bps=v['bit_rate'],frames=n,samples=ids,decode='full')
+    obs.update(seconds=info['format']['duration'],pixels=[v['width'],v['height']],fps=v['avg_frame_rate'],codec=v['codec_name'],bitrate_bps=v.get('bit_rate'),frames=n,samples=ids,decode='full')
     # Recheck uses the entire measurement path without overwriting evidence.
     if recheck:
         return obs,hashlib.sha256(contact.getbuffer()).hexdigest()
@@ -272,6 +372,8 @@ def form():
     if b['acceptance']!=b['required']:
         for item in b['acceptance']:add('acceptance:'+item)
     for key in shots:add('shot:'+key,key)
+    _,claims=engine_bindings(read('settings.json'),list(shots.values()),read('asset-manifest.json')['assets'])
+    for key in claims:add('engine:'+key,key)
     for u in b['grounding']:add('required:'+u['id'],u['shot'],u.get('sha256'))
     if b['profile']['audio']:add('audio')
     if b['profile']['subtitles']:add('subtitles')

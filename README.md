@@ -59,9 +59,13 @@ Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×72
 ## Phụ thuộc theo yêu cầu
 
 - Đường [studio.py](v2/studio.py) dùng Python, NumPy, Pillow, OpenCV và FFmpeg/ffprobe trên PATH. Đã chạy với FFmpeg 8.0.1 có libx264, AAC và loudnorm. SciPy dùng cho âm thanh. Profile local này xuất MP4 H.264 4:2:0 kích thước chẵn. Có thể soạn shot bằng công cụ khác rồi ghép qua nguồn đã kiểm. Không tự đổi định dạng người dùng yêu cầu.
-- Tiếng Việt có thể dùng bản thu đã xác minh hoặc giọng mới theo brief. Đường Piper tùy chọn cần onnxruntime 1.23.2, Piper 1.9.2 và cặp model VAIS theo [hướng dẫn giọng](studies/01/voice/README.md). Khi dùng venv, cài onnxruntime bằng `& $py -m pip install onnxruntime==1.23.2`, dùng chính `$py` cho lệnh pip cài Piper vào `runs/vo/libs`. Chỉ làm các bước lấy phụ thuộc còn thiếu, bỏ lệnh tạo mẫu khảo sát. Model trong `runs/vo` không theo Git. Nghe lại từng câu. Các WAV trong gói đủ để phát lại mà không tải model. [sound.py](v2/sound.py) dùng Arial Bold của Windows và kiểm hash font khi có phụ đề.
+- Tiếng Việt có thể dùng bản thu đã xác minh hoặc giọng mới theo brief. Đường Piper tùy chọn cần onnxruntime 1.23.2, Piper 1.9.2 và cặp model VAIS theo [hướng dẫn giọng](studies/01/voice/README.md). Khi dùng venv, cài onnxruntime bằng `& $py -m pip install onnxruntime==1.23.2`, dùng chính `$py` cho lệnh pip cài Piper vào `runs/vo/libs`. Chỉ làm các bước lấy phụ thuộc còn thiếu, bỏ lệnh tạo mẫu khảo sát. Model trong `runs/vo` không theo Git. Nghe lại từng câu. Các WAV trong gói đủ để phát lại mà không tải model. [sound.py](v2/sound.py) mặc định dùng Arial Bold của Windows khi gắn chữ. SRT rời không cần font này.
 - Khả năng AI, quyền dùng tài sản và quota phụ thuộc phiên. Thử đúng chức năng cần dùng. Không đưa nội dung riêng tư ra ngoài, không phát sinh phí ngoài hoặc tự công bố. Gói mẫu dùng để đánh giá nội bộ. Chưa xác nhận quyền thương mại.
 - `python -B v2/regress.py ../runs/v021-baseline.txt` xuất baseline V0.1 vào thư mục sạch. So mã ngoài V0.2, trừ hai tài liệu bàn giao README và AGENTS. Cần thư mục runs/ và khả năng cài dependency npm. Xem [kết quả nghiệm thu](v2/FIX-0.2.1.md).
+
+## Chọn cách dựng theo yêu cầu
+
+Đọc [hướng dẫn chọn phương pháp](v2/README.md#method) và [bằng chứng vận hành](v2/PRODUCTION-CHECK.md). Chỉ dùng công đoạn phục vụ đầu ra. Có thể nhập bản dựng hình từ phần mềm bất kỳ, dùng cảnh do agent soạn hoặc kết hợp cả hai trước khi ghép. Đo lại nguồn thật và âm thanh trên master. Không cần cài công cụ anime, GPU, TTS hay font phụ đề cho mọi job.
 
 ## Giới hạn vận hành
 

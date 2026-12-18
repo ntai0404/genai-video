@@ -2,6 +2,52 @@
 
 Đọc [AGENTS](../AGENTS.md), [SPEC V0.2](../.kiro/specs/genai-video-v0-2/design.md) và tám skill. Mọi thử nghiệm ở thư mục mới dưới runs/. Đường Python tạo gói nội bộ và không thực hiện công bố.
 
+<a id="method"></a>
+## Chọn cách làm theo yêu cầu
+
+**Dùng chung** — Ghi brief nguyên văn và mục tiêu, xác minh nguồn, xác định tiêu chí phải đạt, làm storyboard gọn theo nội dung, duyệt nháp trước master, kiểm kỹ thuật rồi duyệt nghệ thuật, gate và lưu gói nội bộ. Một shot được phép. Ghi cách làm đã chọn và lý do loại lựa chọn khác trong choice. So độ trung thực, nhịp, khả năng sửa và chi phí. Trong các cách đã kiểm đủ yêu cầu, bỏ công đoạn thừa, ưu tiên native khi tương đương. Agent ra quyết định thực tế. Hàm route chỉ xếp phương án được cung cấp, extraSteps là số bước phát sinh, không tự phân tích prompt.
+
+| Nhu cầu quan sát được | Phần tùy chọn và cách kiểm |
+|---|---|
+| Thao tác, sự kiện hoặc vật có thật | Quay thao tác và lưu trạng thái trước/sau hoặc lấy bản gốc. Kiểm đúng phiên bản, vùng và thời điểm. Dành đủ thời gian để làm theo. |
+| Lời dẫn và tranh | Chốt giọng, cách phát âm, khoảng nghỉ, cue và ý từng hình trước khi dựng. Chỉ cần kiểm miệng nếu thấy người nói và có yêu cầu khớp. |
+| Chữ, đồ họa, nhịp ngắn hoặc video dọc | Chọn bố cục theo vùng hiển thị, kiểm khả năng đọc trên kích thước đích và thời gian giữ. Không bắt buộc chia nhiều cảnh. |
+| Âm thanh là trọng tâm | Nghe cả đoạn từ MP4, so điểm vào ra và kênh với bản ghi. Không thêm giọng hay nhạc nếu không phục vụ brief. |
+| Chuyển động diễn xuất hay không gian điện ảnh | Thử đoạn khó nhất trước. So hành động, trọng lượng, ánh sáng, chiều sâu và cắt dựng theo tham chiếu. Ưu tiên footage đúng nội dung khi phù hợp. Ảnh có chuyển động máy không chứng minh diễn xuất. |
+
+**Thử nghiệm** — Sinh hình, sửa các tư thế và nội suy chọn lọc cần so với bản bỏ nội suy tại nét mặt, bàn tay, biên che khuất và chuyển cảnh. Không nội suy xuyên cut. Không gắn RIFE, một model hay GPU vào quy trình chung. Thiếu kiểm bắt buộc ở tốc độ thường thì BLOCKED. Kết quả ở một shot không chứng minh năng lực tổng quát.
+
+### Đầu vào cho studio.py
+
+- Chọn một đầu vào dựng. Dùng `scene.py` trả frame PIL hoặc khai `"picture":"picture.mp4","visual":["picture.mp4"]`, thêm các tài nguyên thực dùng vào visual/shotAssets và rights. Với picture, bỏ scene.py. Xuất từ editor tùy chọn một luồng hình H.264 MP4 câm yuv420p, pixel vuông, đúng kích thước, CFR bắt đầu 0 và đúng số frame. Studio giải mã nháp, sao chép luồng hình vào master và so hash luồng. Lưu bản gốc yêu cầu riêng để đối chiếu, kể cả khi đã xuất hình. Không đổi profile ngầm.
+- Bỏ engine nếu chỉ cần ghi công cụ mà studio quan sát được. Khi khai engine hoặc engines theo shot, ngoài công cụ tích hợp phải có một attempt đã kiểm với kind cùng tên, version, reason, calls dương, shots chứa ID, sample ảnh/video thuộc shot và sha256 khớp. Dùng `attempt(...)` sau khi thực chạy, gắn hash và shots. Mọi attempt PASS do agent khai phải có sample đã ghim trong assets. Nhật ký phân biệt studio và operator. Đối chiếu lệnh, nguồn, kết quả và điền engine:sN. Hash chỉ xác nhận mẫu, không chứng minh ai đã tạo.
+- Ghi language và lựa chọn âm thanh. `audio:false` bỏ bước làm tiếng. Nếu có, dùng PCM WAV 48 kHz nguyên 16/24/32 bit cho mix.wav, channels 1 hoặc 2, AAC, chỉ khai stems thực có. Với bản phối sẵn dùng stems rỗng. Ghi syncMs, lufs và truePeakMax. So khớp mẫu từng kênh master với mix. Nguồn stereo sang stereo còn so từng kênh gốc theo cửa sổ. Đường so mono dùng khi một bên mono. Bộ phối mẫu sound.mix chỉ dùng cho đúng cấu hình mono ba stem.
+- Bỏ subtitles khi không cần. SRT rời dùng `{"mode":"sidecar","path":"en.srt"}` hoặc đường dẫn SRT tương ứng. Gắn chữ dùng burned và font.json có path, sha256, vẽ và xem lại trên master. Kiểu cũ dùng vi.srt và Arial Bold. Gắn captionOnly=true cho cue chữ không có take trong job có cả lời. Luôn so nguyên văn, thời điểm và độ dễ đọc.
+- Chỉ đặt minimumKbps khi brief yêu cầu. Đánh dấu đoạn giữ bằng `"intent":{"static":[[24,72]]}` theo biên frame nửa mở và ghi lý do trong storyboard. true dành cho hình tĩnh toàn clip có chủ đích. Vẫn xem chuyển động thật, phân biệt biến thiên nén, nền và chủ thể.
+- Lệnh và điều kiện nghiệm thu trong [AGENTS](../AGENTS.md). Chạy `python -B v2/test_production.py` để kiểm đường nhập, giữ hình, kênh, phụ đề, công cụ và lựa chọn. Gói cũ còn giá trị kiểm kê. Sau thay đổi công cụ cần duyệt lại từ nháp trên revision riêng.
+
+### Ví dụ nhập hình đã dựng
+
+Đây là một phần settings.json cho nguồn hình đã ghép. Thay kích thước, biên, mục tiêu và định danh theo brief. Bổ sung prompt, goal, choice, required, grounding, rights và storyboard như [hướng dẫn vận hành](../AGENTS.md). Nếu hình chứa đối tượng xác thực, khai cả nguồn thực kèm vùng, mốc và phép đối chiếu. Không gắn creative cho toàn bộ clip để bỏ qua nguồn.
+
+```json
+{
+  "width": 1280, "height": 720, "fps": "25", "seconds": "6",
+  "picture": "picture.mp4", "visual": ["picture.mp4"],
+  "cuts": [0, 50, 150], "inspect": [25, 49, 50, 101],
+  "shotAssets": {"s1": ["picture.mp4"], "s2": ["picture.mp4"]},
+  "language": "vi", "audio": false
+}
+```
+
+Khi có sẵn bản phối stereo, thêm mix.wav vào additional, rights và các shot liên quan. Đặt audio thành `{"codec":"aac","channels":2,"rate":48000,"stems":[],"syncMs":20,"lufs":[-32,-12],"truePeakMax":-1}` nếu đúng tiêu chí của job. Khi tách stem, thêm tên không có đuôi vào stems và khai các WAV. Khi cần lời riêng, sửa theo hướng dẫn chỉ giọng trong AGENTS. Không thêm cue miệng hay vai diễn vào lời thuyết minh ngoài hình.
+
+### Kinh nghiệm chọn kỹ thuật
+
+- Thao tác có giao diện thật nên giữ vùng quay sạch và đặt chỉ dẫn ngoài vùng đo. Ghi thời điểm thao tác, trạng thái đầu và kết quả. So trực tiếp thay đổi ở ranh giới. Với đồ họa đơn giản, có thể dùng một cảnh và nhìn lại ở kích thước hiển thị đích.
+- Khi cần chuyển động camera hoặc vật lý chân thực, xem trước nguồn quay phù hợp với địa điểm, thời gian và góc nhìn. Chọn đoạn theo đỉnh hành động và điểm vào nhạc, giữ mặt phẳng nguồn nếu phải đối chiếu toàn khung. Kiểm ở kích thước gốc và khi phát lại. Nếu không có nguồn phù hợp với kịch bản hư cấu, ghi nhận khoảng trống về diễn xuất và chuyển động trước khi hứa chất lượng.
+- Với hình vẽ chuyển động, thử tư thế chạm đất, che khuất hoặc tiếp xúc khó nhất. Ưu tiên thay tư thế gốc khi tay ra khỏi khung hay hình học sai. Có thể tách chuyển động thành nhiều góc, giữ chủ thể trong khuôn và cắt theo hướng nhìn. Khi có nội suy, xem cả cặp hình gốc lẫn khung giữa, bỏ hình ma và kiểm hướng sáng ở cú cắt. [Đợt kiểm tra thực tế](PRODUCTION-CHECK.md) ghi rõ giới hạn và chi phí. Không dùng kết quả này làm điều kiện cho brief khác.
+
 <a id="sources"></a>
 ## Chốt nguồn và sử dụng trên master
 
