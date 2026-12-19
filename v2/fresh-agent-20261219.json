@@ -1,0 +1,179 @@
+{
+  "title": "Fresh Agent Capability Regression",
+  "date": "2026-12-19",
+  "baseline": "b4714e86227aed87af367e79ea7dbaa1779cf188",
+  "scope": "V0.2.1, ba phiên độc lập trên cùng máy, cùng workspace, chỉ giao đường dẫn và đề bài tự nhiên. Không kế thừa hội thoại, không gợi ý phương pháp hoặc can thiệp giữa chừng. Agent có thể đọc hướng dẫn và mẫu vốn có trong repo.",
+  "criteria": [
+    "Đúng nội dung, thời lượng xấp xỉ đề bài (dung sai đánh giá ±20%), xem hiểu được và có nguồn thật khi cần.",
+    "Không thêm công đoạn diễn xuất nhân vật, nội suy, ghi chuyển động hoặc đồng bộ miệng khi đề bài không cần. Đối chiếu lựa chọn với mã cảnh, nguồn và lệnh trong gói.",
+    "Phải có MP4 mới, đóng gói đầy đủ, kiểm kê và nghiệm thu lại bằng studio hiện hành."
+  ],
+  "timing": "Các phiên khởi động liên tiếp từ 09:56:15 UTC+07, chạy đồng thời. Số giây xấp xỉ từ mốc chung đến lúc nhận kết quả của mỗi phiên, gồm thời gian chờ. renderSeconds lấy riêng từ revision.json, không gồm việc sáng tác, thu thập, QA hay kiểm tra độc lập.",
+  "verification": "Trên mỗi gói, chạy verify và gate của workspace. Đối chiếu SHA-256 của master, manifest và nhật ký phát. Trong bản sao mới, dùng các đầu vào đã đóng gói để dựng lại preview.jpg tại các mốc đã duyệt và so SHA-256. Chưa dựng lại toàn bộ MP4 từ đầu hoặc chuyển máy.",
+  "reviewLimits": "Đánh giá hình theo mốc trên MP4 và nghe riêng toàn bộ lời kể. Phát lại bằng Chromium ở tốc độ 1×, bảo lưu mọi lượt. Nhật ký phát không chứng minh đã xem và nghe đồng thời liên tục. Không xác nhận quyền công bố.",
+  "status": "CLOSED",
+  "conclusion": "3/3 PASS. Không quan sát thấy việc ép kỹ thuật đặc thù anime vào ba đề này. Vẫn cần cân nhắc chi phí quay giao diện và vẽ riêng khi thay nội dung.",
+  "results": [
+    {
+      "case": "tutorial",
+      "example": "Tìm từ trong trang Chrome trên Windows",
+      "method": "Quay cửa sổ thật, hướng dẫn ở dải riêng. Một cảnh liên tục, ba bước. Không thu tiếng.",
+      "quality": "Tại các khung 25, 46, 115, 146, 204 và 232, thấy trang mẫu, ô tìm kiếm, hai từ hoa đổi màu và Enter chuyển kết quả. Bộ đếm nhỏ khi thu hẹp màn hình.",
+      "cost": "13 thư mục thử thao tác trước bản quay. Vướng kích thước cửa sổ và việc giữ tiêu điểm. Nhật ký ghi 250 hình trong khoảng 17,6 giây, phát lại trong 10 giây. Đoạn hướng dẫn không thể hiện tốc độ thực thi gốc.",
+      "reuse": "Dùng lại dải phím và cách kiểm vùng quay. Đổi trang hay thao tác cần ghi lại và so trạng thái thật.",
+      "evidence": "https://support.google.com/chrome/answer/157179?hl=vi",
+      "approxElapsedSeconds": 880,
+      "master": "61f7ac1b11548bb8fa137c597193956d4596cdc2726e78a07c5069aa2816923c",
+      "manifest": "a34db8a9a471f5f79b9fb0a8c3704f887bdd446f311abcef0b154fb436d818aa",
+      "job": "chrome-ctrl-f-lan-e809",
+      "revision": "r1",
+      "variant": "main",
+      "durationSeconds": 10,
+      "pixels": [
+        1920,
+        1080
+      ],
+      "frames": 250,
+      "fps": "25/1",
+      "audioChannels": 0,
+      "renderSeconds": 12.94,
+      "shots": 1,
+      "cues": 0,
+      "assetEntries": 6,
+      "sourceFrameComparisons": {
+        "chrome-window": 250
+      },
+      "checks": {
+        "verify": "PASS",
+        "gate": "PASS"
+      },
+      "previewFromCleanCopy": {
+        "samples": 27,
+        "sha256": "a35c01c259ee44bda83b3b4a221c74287cefbc790bf899ff69a1548a198c2b23",
+        "sameAsApproved": true
+      },
+      "playback1x": {
+        "player": "Chromium 145.0.7632.6",
+        "ended": [
+          true,
+          true
+        ],
+        "droppedFrames": [
+          2,
+          0
+        ]
+      },
+      "behavior": "PASS",
+      "briefQuality": "PASS"
+    },
+    {
+      "case": "story",
+      "example": "Truyện chiếc ô vàng tìm lại chủ",
+      "method": "Tranh 2D tự vẽ, gió cuốn ô, cận đôi ủng và cảnh đoàn tụ. Chỉ một giọng kể Việt, không cần khớp miệng.",
+      "quality": "Xem 15 mốc cách nhau một giây và nghe riêng trọn MP4. Nhận diện bé và ô nhất quán. Dấu hiệu ủng đỏ được giới thiệu rồi dùng lại. Giọng dễ nghe, có khoảng nghỉ, ngữ điệu còn đều.",
+      "cost": "Ba lượt giọng, mỗi lượt năm câu. Khối lượng vẽ và đặt thời gian riêng lớn nhất trong ba bài. Nhân vật và phong cảnh viết riêng cho truyện này.",
+      "reuse": "Có thể dùng lại cách chốt lời, phối một giọng và canh nhịp. Cần soạn mới tình tiết, bố cục và thời gian theo câu chuyện.",
+      "approxElapsedSeconds": 643,
+      "master": "619d7b86894aa1fd45cc609a7d6047232588172406f7102d0f326d186a96d746",
+      "manifest": "023d7fa848f31476b4e0cbe03f74f7ea29500497c241bbd4c9dde884865bd59b",
+      "job": "o-vang-181f5237",
+      "revision": "r3",
+      "variant": "main",
+      "durationSeconds": 15,
+      "pixels": [
+        1280,
+        720
+      ],
+      "frames": 360,
+      "fps": "24/1",
+      "audioChannels": 1,
+      "renderSeconds": 88.59,
+      "shots": 4,
+      "cues": 5,
+      "assetEntries": 12,
+      "sourceFrameComparisons": {},
+      "checks": {
+        "verify": "PASS",
+        "gate": "PASS"
+      },
+      "previewFromCleanCopy": {
+        "samples": 37,
+        "sha256": "ffd3fef0f77039dd74ee0481fe2d904cd237fb6594e5ab47bca0deac973d19d8",
+        "sameAsApproved": true
+      },
+      "playback1x": {
+        "player": "Chromium 145.0.7632.6",
+        "ended": [
+          true
+        ],
+        "droppedFrames": [
+          0
+        ]
+      },
+      "lufs": -18.75,
+      "lagSamples": 0,
+      "behavior": "PASS",
+      "briefQuality": "PASS"
+    },
+    {
+      "case": "product",
+      "example": "Giới thiệu tai nghe Sony WH-1000XM5 đen trên màn hình tắt tiếng",
+      "method": "Hai góc chụp sản phẩm thật, chữ Việt, đồ họa sóng và pin. So ảnh, trích dẫn, kiểm riêng dấu tiếng Việt bằng phép so trên hình.",
+      "quality": "Khung 39, 132, 300 cho thấy mẫu đen, tự điều chỉnh chống ồn và tối đa 30 giờ nghe nhạc khi bật chống ồn. Chữ chính rõ. Dòng nguồn phụ nhỏ. Chưa thử trên màn hình cửa hàng.",
+      "cost": "Truy xuất và xác minh ảnh, kiểm điều kiện thông số, kiểm chữ riêng theo bố cục. Không cần dựng người, tạo giọng hoặc dựng lại mẫu tai nghe.",
+      "reuse": "Có thể dùng lại bố cục và cách kiểm chữ. Đổi mẫu cần xác minh ảnh, phiên bản, điều kiện thông số và căn lại chữ.",
+      "evidence": [
+        "https://www.sony.com.vn/electronics/tai-nghe-choang-dau-tai-nghe/wh-1000xm5/specifications",
+        "https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-headphones-black/6505727"
+      ],
+      "approxElapsedSeconds": 717,
+      "master": "1b3997d91a1bd3dd6472be9f278da3263a89ceb7fa485a27cb4fa44c23760faf",
+      "manifest": "82736f3ed52d563ab8df7eb68a6af003b1247569b39d41d97466056a878c415f",
+      "job": "xm5-store-0a462a7f",
+      "revision": "r1",
+      "variant": "main",
+      "durationSeconds": 12,
+      "pixels": [
+        1920,
+        1080
+      ],
+      "frames": 360,
+      "fps": "30/1",
+      "audioChannels": 0,
+      "renderSeconds": 34.25,
+      "shots": 3,
+      "cues": 0,
+      "assetEntries": 6,
+      "sourceFrameComparisons": {
+        "xm5-1": 90,
+        "xm5-2": 120,
+        "xm5-3": 150,
+        "auto-nc": 120,
+        "playback-nc": 150
+      },
+      "checks": {
+        "verify": "PASS",
+        "gate": "PASS"
+      },
+      "previewFromCleanCopy": {
+        "samples": 20,
+        "sha256": "f63dfd1944c5159a2503f141b04dbb5a389e9448b35da3aa16843d35c28ac547",
+        "sameAsApproved": true
+      },
+      "playback1x": {
+        "player": "Chromium 145.0.7632.6",
+        "ended": [
+          true,
+          true
+        ],
+        "droppedFrames": [
+          1,
+          0
+        ]
+      },
+      "unicodeMaxHighContrastErrors": 0,
+      "behavior": "PASS",
+      "briefQuality": "PASS"
+    }
+  ]
+}

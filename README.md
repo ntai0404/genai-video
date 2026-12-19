@@ -1,5 +1,7 @@
 # genai-video · V0.2.1
 
+[Sản phẩm làm được gì?](PRODUCT_CAPABILITY_MAP.md) Xem các loại video, ví dụ đã kiểm chứng, giới hạn chất lượng và thời gian thực hiện.
+
 **Đang vận hành theo yêu cầu.** Xem [checklist và nghiệm thu](v2/FIX-0.2.1.md). Với đối tượng có thật, kiểm danh tính, nguồn gốc và vị trí sử dụng trên master. Bản thử nội bộ ghi giấy phép chưa rõ là UNKNOWN và vẫn được dựng. Công bố và phân phối cần quyết định riêng. Không tự tạo bản thay thế. Xem [quy trình và hợp đồng nguồn](v2/README.md#sources).
 
 Mở thư mục này trong agent có thể đọc tệp, chạy công cụ local, xem ảnh và nghe âm thanh khi cần. Mô tả video bằng lời. Agent chịu trách nhiệm sáng tác, dựng, kiểm tra và bàn giao. Không cần người dùng viết JSON. Không có lệnh một bước biến văn bản thành phim.
