@@ -69,7 +69,7 @@ Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×72
 
 Đọc [hướng dẫn chọn phương pháp](v2/README.md#method) và [bằng chứng vận hành](v2/PRODUCTION-CHECK.md). Chỉ dùng công đoạn phục vụ đầu ra. Có thể nhập bản dựng hình từ phần mềm bất kỳ, dùng cảnh do agent soạn hoặc kết hợp cả hai trước khi ghép. Đo lại nguồn thật và âm thanh trên master. Không cần cài công cụ anime, GPU, TTS hay font phụ đề cho mọi job.
 
-Nếu cần lời Việt mới và máy có VieNeu v3 Turbo, xem [bảng chọn 25 giọng theo nội dung](studies/voice-casting/README.md). Trên máy đã thử, mở `runs/local-acting/listen-turbo-387/index.html` để nghe cùng một câu ở nhiều giọng hoặc so lời riêng với lời trên nhạc.
+Lời Việt mới mặc định dùng [VieNeu v3 Turbo local, 48 kHz](v2/VieNeu.md) khi có môi trường. Tra [25 giọng theo nội dung](studies/voice-casting/README.md), giữ tốc độ gốc và nghe từng take. Trên máy đã thử, mở `runs/local-acting/listen-turbo-387/index.html` để so giọng. Piper là dự phòng cho brief phù hợp một giọng. Bản thu gốc bắt buộc phải giữ nguyên.
 
 ## Giới hạn vận hành
 

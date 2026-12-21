@@ -5,7 +5,10 @@ description: Giữ rõ lời
 # Giữ rõ lời · V0.2.1
 
 - Đầu vào — brief và cue.
-- Khi được phép tạo lời Việt mới và có VieNeu v3 Turbo, tra [bảng thử 25 giọng theo vai](../../../studies/voice-casting/README.md). Ưu tiên giọng người dùng chỉ định. Nếu chưa chỉ định, chọn theo cách diễn và thời gian cảnh, thử câu khó nhất rồi nghe lại chữ đầu, dấu, số và tên riêng. Bảng chỉ gợi ý ứng viên cho cấu hình đã thử.
+- Với lời Việt mới được phép sáng tạo, mặc định dùng [VieNeu v3 Turbo](../../VieNeu.md) qua [local_voice.py](../../local_voice.py) khi môi trường đã sẵn sàng. Tra [25 giọng](../../../studies/voice-casting/README.md) và [casting.json](../../../studies/voice-casting/casting.json). Ưu tiên vai được chỉ định, nghe thử câu khó. Dấu † cần kiểm kỹ âm đầu và âm cuối.
+- Từ thư mục job, thu danh sách `lines.json` ở speed 1. Từ điển chung `--dict` được ghi đè bởi `phoneme_dict.json` của job rồi `phoneme_dict` của câu. So phonemes và nghe A/B, tránh để tag diễn xuất lọt vào SRT. Không dùng style. Mỗi vai có thể có thông số riêng.
+- Khi cần giọng riêng, chỉ `--enroll` sau khi xác minh hash nguồn, quyền sao giọng và đồng ý đúng phạm vi. Hồ sơ ở `runs/local-acting/private-voices`, ngoài SDK và ngoài gói giao. Thiếu xác nhận thì dừng phần sao giọng. Khi thiếu VieNeu, chỉ chọn [Piper](../../take.py) nếu một giọng đáp ứng brief.
+- Nghe từng WAV 48 kHz mono PCM16 và từ chối câu hụt chữ. Trước preview, `--retry id1 id2` chỉ thu lại các câu chỉ định. `--align` tạo cue Rhubarb tùy chọn. Kiểm lại cue, nhạc, phụ đề, bản trộn và ghi nguồn theo WAV mới. Sau preview, lập revision mới. Giữ `voice.json`, các WAV và từ điển job để kiểm lại.
 - Điều kiện — đọc được đầu vào và xác định phạm vi. Với bản thử nội bộ, thiếu giấy phép ghi UNKNOWN, không chặn vì lý do này.
 - Thao tác — Nếu có lời, chốt take trước timeline. Nghe từng người theo dấu, nhịp, cảm xúc. Nếu có nhạc dưới lời, kiểm độ rõ và giảm nhạc khi cần. So nghỉ trên stem với miệng khi thấy người nói.
 - Đầu ra — take, stem, mix, phụ đề được yêu cầu.

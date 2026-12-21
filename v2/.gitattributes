@@ -1,3 +1,4 @@
 /jobs/** -text
 /example/** -text
 /evidence-0.2.1/** -text whitespace=cr-at-eol
+/voice-lock.json text eol=lf

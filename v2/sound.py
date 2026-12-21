@@ -40,7 +40,32 @@ def typeset(im,t,lines,font_path='arialbd.ttf'):
         d.rounded_rectangle((rect[0]-12,rect[1]-7,rect[2]+12,rect[3]+8),10,'#102039')
         d.text((w/2,y),c['text'],anchor='mm',font=font,fill='#fffbee')
     return im
+def recording(lines):
+    """Bind the current script and WAVs before writing any mix. Older voice logs have no take schema."""
+    need(not Path('.voice-busy').exists(), 'recording in progress')
+    if not Path('voice.json').is_file():
+        return None
+    log = read('voice.json')
+    if 'takeSchema' not in log:
+        return log
+    need(log['takeSchema'] == 1 and sha('lines.json') == log['script'], 'stale voice script')
+    sidecar = Path('phoneme_dict.json')
+    need(log['dictionaries'].get('job') == (sha(sidecar) if sidecar.is_file() else None),
+         'stale job dictionary')
+    takes = {t['id']: t for t in log['takes']}
+    need(len(takes) == len(log['takes']) == len(lines) and set(takes) == unique(lines), 'voice inventory')
+    for line in lines:
+        take = takes[line['id']]
+        need(take['path'] == line['id'] + '.wav' and take['text'] == line['text']
+             and take['voice'] == line['voice'] and sha(take['path']) == take['sha256'],
+             'stale voice take ' + line['id'])
+        if 'alignment' in take:
+            cue = Path(take['path']).with_suffix('.mouth.json')
+            need(sha(cue) == take['alignment'] and read(cue)['source'] == take['sha256'], 'stale mouth cues')
+    return log
+
 def mix(x,lines,music,fx,marks,notes):
+    voice = recording(lines)
     n=tick(x['seconds'],S)
     speech=np.zeros(n); duck=np.ones(n); cues=[]; t=np.arange(n)
     need(len(music)==len(fx)==n,'length')
@@ -64,9 +89,12 @@ def mix(x,lines,music,fx,marks,notes):
     font=Path('C:/Windows/Fonts/arialbd.ttf')
     save('font.json',dict(id='Arial Bold',source='Windows Fonts/arialbd.ttf',license='system use, not bundled',credit='Arial',scope=['internal'],sha256=sha(font)))
     extra=['lines.json','score.py','mix.wav','sfx.wav','bgm.wav']+[r['id']+'.wav' for r in lines]
-    if Path('voice.json').is_file():
+    if voice is not None:
         extra.append('voice.json')
-        x.setdefault('attempts',[]).append(read('voice.json'))
+        if voice.get('takeSchema') == 1:
+            if 'job' in voice['dictionaries']:extra.append('phoneme_dict.json')
+            extra.extend(t['id'] + '.mouth.json' for t in voice['takes'] if 'alignment' in t)
+        x.setdefault('attempts',[]).append(voice)
     x['additional']=list(dict.fromkeys(x.get('additional',[])+extra))
     save('settings.json',x)
 def lag(a,b,limit):
