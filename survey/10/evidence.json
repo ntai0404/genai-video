@@ -1,0 +1,473 @@
+{
+  "checked": "2026-12-21",
+  "upstream": "https://github.com/darkzOGx/youtube-automation-agent",
+  "commit": "33900b02ee17389d39e830b4906d90ca61c54fd8",
+  "license": "MIT",
+  "measurements": {
+    "measure10": {
+      "ingest": {
+        "ms": 5,
+        "chars": 193,
+        "points": 3,
+        "source": "https://aa.usno.navy.mil/faq/leap_years",
+        "review": "verified",
+        "claims": 4
+      },
+      "empty": {
+        "ms": 0,
+        "rejected": true,
+        "message": "Provide at least 40 characters of source text or markdown",
+        "code": null
+      },
+      "unsupported": {
+        "ms": 0,
+        "rejected": true,
+        "message": "A supported claim must link to at least one verified source",
+        "code": 400
+      },
+      "counterexample": {
+        "ms": 0,
+        "incorrect": "verified",
+        "pending": "blocked",
+        "none": "not_required"
+      },
+      "template": {
+        "ms": 6,
+        "duration": "7:35",
+        "words": 393,
+        "claims": 0,
+        "exampleMentions": 0
+      },
+      "retry": {
+        "ms": 1,
+        "callsAfterTwoRuns": 2,
+        "reused": true
+      },
+      "noMaster": {
+        "ms": 1,
+        "rejected": true,
+        "message": "A real source MP4 is required before creating Shorts",
+        "code": 409
+      },
+      "r1SEO": {
+        "ms": 5,
+        "tags": 22,
+        "valid": true,
+        "description": "Vì sao có năm nhuận? - In this video, you'll discover vì sao có năm nhuận?:"
+      },
+      "r1Thumb": {
+        "ms": 211,
+        "bytes": 42897,
+        "primary": "NHUẬN?",
+        "secondary": "MUST WATCH"
+      },
+      "r1Draft": {
+        "ms": 1,
+        "duration": 20,
+        "scenes": 4,
+        "approval": [
+          "source approval"
+        ]
+      },
+      "r1Render": {
+        "ms": 28433,
+        "size": 511466,
+        "state": "rendered"
+      },
+      "r1Pack": {
+        "ms": 9,
+        "platforms": [
+          "youtubeShorts",
+          "tiktok",
+          "instagramReels",
+          "xThread",
+          "linkedin"
+        ],
+        "tags": [
+          "#nmnhun",
+          "#lch",
+          "#khoahc",
+          "#Shorts",
+          "#YouTubeShorts"
+        ],
+        "includesSource": false,
+        "title": "Vì sao có năm nhuận?"
+      },
+      "existing": {
+        "ms": 2,
+        "sameTitle": true,
+        "sameMP4": true,
+        "packNew": true,
+        "stillOld": true
+      },
+      "r2SEO": {
+        "ms": 2,
+        "tags": 22,
+        "valid": true,
+        "description": "1900 và 2000 khác nhau ở đâu? - In this video, you'll discover vì sao có nă"
+      },
+      "r2Thumb": {
+        "ms": 301,
+        "bytes": 38702,
+        "primary": "1900",
+        "secondary": "MUST WATCH"
+      },
+      "r2Draft": {
+        "ms": 0,
+        "duration": 20,
+        "scenes": 4,
+        "approval": [
+          "source approval"
+        ]
+      },
+      "r2Render": {
+        "ms": 36232,
+        "size": 534544,
+        "state": "rendered"
+      },
+      "r2Pack": {
+        "ms": 4,
+        "platforms": [
+          "youtubeShorts",
+          "tiktok",
+          "instagramReels",
+          "xThread",
+          "linkedin"
+        ],
+        "tags": [
+          "#nmnhun",
+          "#lch",
+          "#khoahc",
+          "#Shorts",
+          "#YouTubeShorts"
+        ],
+        "includesSource": false,
+        "title": "1900 và 2000 khác nhau ở đâu?"
+      }
+    },
+    "verify10": {
+      "time": {
+        "prep_ms": 843,
+        "render_ms": 32133,
+        "sceneText": [
+          "Một năm theo mùa dài hơn 365 ngày gần sáu giờ.",
+          "Lịch thêm ngày 29 tháng Hai để bù phần lẻ.",
+          "Năm 1900 không chia hết cho 400.",
+          "Năm 2000 chia hết cho 400 nên nhuận."
+        ]
+      },
+      "media": {
+        "year.mp4": {
+          "size_bytes": 98964,
+          "sha256": "7e18961a29254f100c1c88310b5fb15541728da7d36f276a7060ba358f8aff68",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 960,
+              "height": 540,
+              "r_frame_rate": "30/1",
+              "duration": "20.000000",
+              "nb_frames": "600"
+            }
+          ],
+          "format": {
+            "duration": "20.000000"
+          }
+        },
+        "year-voice.mp4": {
+          "size_bytes": 325769,
+          "sha256": "d5ce3fcfda9e7e7e49e7c897d3dce430edc0133f0f123e6331cac1533f8e349c",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 960,
+              "height": 540,
+              "r_frame_rate": "30/1",
+              "duration": "20.000000",
+              "nb_frames": "600"
+            },
+            {
+              "codec_name": "aac",
+              "sample_rate": "48000",
+              "r_frame_rate": "0/0",
+              "duration": "20.000000",
+              "nb_frames": "939"
+            }
+          ],
+          "format": {
+            "duration": "20.000000"
+          }
+        },
+        "r1-short.mp4": {
+          "size_bytes": 511466,
+          "sha256": "110bec003c803f1a2246d4e8cd68401456fb7176286ed274c18167ca06c7bef7",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 1080,
+              "height": 1920,
+              "r_frame_rate": "30/1",
+              "duration": "20.000000",
+              "nb_frames": "600"
+            }
+          ],
+          "format": {
+            "duration": "20.000000"
+          }
+        },
+        "r2-short.mp4": {
+          "size_bytes": 534544,
+          "sha256": "d8cdabaf34ce911955b571dfb5845005bd4e418396af88a75067446b838931f2",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 1080,
+              "height": 1920,
+              "r_frame_rate": "30/1",
+              "duration": "20.000000",
+              "nb_frames": "600"
+            }
+          ],
+          "format": {
+            "duration": "20.000000"
+          }
+        },
+        "voiced.mp4": {
+          "size_bytes": 705474,
+          "sha256": "9d160084b45027db529cd89af5cdff03425970cf0b6f6afa2aca9b2cba1cd3b6",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 1080,
+              "height": 1920,
+              "r_frame_rate": "30/1",
+              "duration": "20.000000",
+              "nb_frames": "600"
+            },
+            {
+              "codec_name": "aac",
+              "sample_rate": "96000",
+              "r_frame_rate": "0/0",
+              "duration": "20.000000",
+              "nb_frames": "1868"
+            }
+          ],
+          "format": {
+            "duration": "20.000000"
+          }
+        },
+        "r1-thumb.jpg": {
+          "size_bytes": 42897,
+          "sha256": "a3c3253a73d0b11274497f7a44fbf31e93e3d4f6d6253a8f1f9c9904534a9b9f",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "mjpeg",
+              "width": 1280,
+              "height": 720,
+              "r_frame_rate": "25/1",
+              "duration": "0.040000"
+            }
+          ],
+          "format": {
+            "duration": "0.040000"
+          }
+        },
+        "r2-thumb.jpg": {
+          "size_bytes": 38702,
+          "sha256": "fad763073681bf16d2e47272e26a9938e9f6ed85ae318d0cbeaab51f8d385530",
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "mjpeg",
+              "width": 1280,
+              "height": 720,
+              "r_frame_rate": "25/1",
+              "duration": "0.040000"
+            }
+          ],
+          "format": {
+            "duration": "0.040000"
+          }
+        }
+      },
+      "r1": {
+        "cues": 14,
+        "text": "Một năm theo mùa dài hơn 365 ngày gần sáu giờ. Lịch thêm ngày 29 tháng Hai để bù phần lẻ. Năm tròn thế kỷ như 1900 thường không nhuận. Nhưng 2000 chia hết cho 400 nên là năm nhuận.",
+        "sha256": "2ef55714f7d22cbd04b7a7cc134158f6eb0a43e523c1b101c2e870bb8e3b7892"
+      },
+      "r2": {
+        "cues": 15,
+        "text": "Một năm theo mùa dài hơn 365 ngày gần sáu giờ. Lịch thêm ngày 29 tháng Hai để bù phần lẻ. Năm 1900 chia hết cho 100 nhưng không chia hết cho 400. Nhưng 2000 chia hết cho 400 nên là năm nhuận.",
+        "sha256": "789d038c55567769e5602bcb662be2b9bc9d86ea797f3755c1fb727b02cfc85b"
+      },
+      "voice": {
+        "cues": 12,
+        "text": "Một năm theo mùa dài hơn 365 ngày gần sáu giờ. Lịch thêm ngày 29 tháng Hai để bù phần lẻ. Năm 1900 không chia hết cho 400. Năm 2000 chia hết cho 400 nên nhuận.",
+        "sha256": "f904ec00208beedd651207540b7e5208e7f94020d15ad552a87c541d6ae57cbd",
+        "cross_scene": [
+          "4\n00:00:04,189 --> 00:00:05,588\nsáu giờ. Lịch",
+          "10\n00:00:14,310 --> 00:00:16,250\n400. Năm 2000"
+        ],
+        "lastCue": "12\n00:00:18,125 --> 00:00:20,000\n400 nên nhuận."
+      },
+      "sourceWav": [
+        3.2391875,
+        2.647125,
+        2.2871875,
+        1.9273125
+      ],
+      "input": {
+        "peak_dBFS": -0.133,
+        "window_ms": 20,
+        "threshold_dBFS": -40,
+        "above_threshold": [
+          [
+            0.0,
+            3.22
+          ],
+          [
+            5.0,
+            7.52
+          ],
+          [
+            10.06,
+            12.28
+          ],
+          [
+            15.0,
+            16.9
+          ]
+        ]
+      },
+      "output": {
+        "peak_dBFS": -1.389,
+        "window_ms": 20,
+        "threshold_dBFS": -40,
+        "above_threshold": [
+          [
+            0.0,
+            3.24
+          ],
+          [
+            5.0,
+            7.52
+          ],
+          [
+            10.06,
+            12.28
+          ],
+          [
+            15.0,
+            16.9
+          ]
+        ]
+      }
+    },
+    "speech10": {
+      "ms": 14921,
+      "words": [
+        "Một năm theo mùa dài hơn ba trăm sáu mươi lăm ngày gần sáu giờ.",
+        "Lịch thêm ngày hai mươi chín tháng hai để bù phần lẻ.",
+        "Năm một nghìn chín trăm không chia hết cho bốn trăm.",
+        "Năm hai nghìn chia hết cho bốn trăm nên nhuận."
+      ]
+    },
+    "controlled10": {
+      "constraints": "Chỉ tiếng Việt, đúng 20 giây, nêu năm 1900 và 2000",
+      "requestedLength": "20 seconds",
+      "sources": [
+        {
+          "title": "Vì sao có năm nhuận?",
+          "url": "https://aa.usno.navy.mil/faq/leap_years",
+          "sourceType": "article",
+          "publisher": "aa.usno.navy.mil",
+          "notes": "- Lịch Gregory thường cho năm chia hết cho 4 thêm một ngày để bù phần lẻ của năm theo mùa.\n- Năm chia hết cho 100 phải chia hết cho 400 mới là năm nhuận.\n- Năm 1900 không nhuận, còn 2000 nhuận."
+        }
+      ],
+      "runs": [
+        {
+          "ms": 4.59,
+          "title": "How to Master Vì sao có năm nhuận? in 30 Days",
+          "duration": "7:35",
+          "claims": 0,
+          "examples": [],
+          "english": true,
+          "placeholder": true
+        },
+        {
+          "ms": 2.57,
+          "title": "The Truth About Vì sao có năm nhuận? (Shocking Results)",
+          "duration": "7:35",
+          "claims": 0,
+          "examples": [],
+          "english": true,
+          "placeholder": true
+        },
+        {
+          "ms": 1.21,
+          "title": "Vì sao có năm nhuận?: Beginner to Expert Guide",
+          "duration": "7:35",
+          "claims": 0,
+          "examples": [],
+          "english": true,
+          "placeholder": true
+        }
+      ]
+    }
+  },
+  "automatedPlayback": {
+    "year": {
+      "time": 20.30520000000298,
+      "rate": 1,
+      "duration": 20,
+      "events": 77,
+      "total": 600,
+      "dropped": 4
+    },
+    "year-voice": {
+      "time": 20.0985,
+      "rate": 1,
+      "duration": 20,
+      "events": 76,
+      "total": 600,
+      "dropped": 0
+    },
+    "r1-short": {
+      "time": 20.19379999999702,
+      "rate": 1,
+      "duration": 20,
+      "events": 76,
+      "total": 600,
+      "dropped": 3
+    },
+    "r2-short": {
+      "time": 20.04739999999851,
+      "rate": 1,
+      "duration": 20,
+      "events": 77,
+      "total": 600,
+      "dropped": 0
+    },
+    "voiced": {
+      "time": 20.26540000000596,
+      "rate": 1,
+      "duration": 20,
+      "events": 77,
+      "total": 600,
+      "dropped": 5
+    }
+  }
+}
