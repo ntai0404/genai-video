@@ -13,6 +13,7 @@ import unicodedata
 from uuid import uuid4
 
 from contracts import local, need, read, save, sha
+from dialogue import caption_text, window
 from voice_profiles import enroll, fingerprint, library
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -128,12 +129,14 @@ def validate(lines, presets, retry=()):
         key = row.get('id')
         need(isinstance(key, str) and re.fullmatch('[a-zA-Z][a-zA-Z0-9_-]{0,62}', key)
              and not Path(key).is_reserved(), 'take id')
-        need(key.lower() not in ids | {'bgm', 'music', 'sfx', 'speech', 'mix'}, 'duplicate or reserved take')
+        need(key.lower() not in ids | {'bgm', 'music', 'sfx', 'speech', 'mix', 'reactions'}, 'duplicate or reserved take')
         ids.add(key.lower())
         need(isinstance(row.get('voice'), str) and row['voice'] in presets, 'unknown voice for ' + key)
         need(isinstance(row.get('text'), str) and row['text'].strip(), 'line')
         controls(row)
-        for suffix in ('.wav', '.mouth.json'):
+        window(row)
+        caption_text(row)
+        for suffix in ('.wav', '.raw.wav', '.mouth.json'):
             target = Path(key + suffix)
             need(not target.is_symlink() and (retry or not target.exists()), 'existing or linked take ' + key)
     need(len(set(retry)) == len(retry) and set(retry) <= {r['id'] for r in lines}, 'unknown or duplicate retry id')
@@ -184,6 +187,12 @@ def previous(lines, pins, retry):
         need(key not in by_id and take.get('id', key) == key and key in ids
              and take['path'] == key + '.wav', 'retry take inventory')
         need(sha(take['path']) == take['sha256'], 'changed take ' + key)
+        raw = Path(key + '.raw.wav')
+        if 'raw' in take:
+            need(take['raw']['path'] == raw.name and raw.is_file() and
+                 sha(raw) == take['raw']['sha256'], 'changed raw take ' + key)
+        else:
+            need(not raw.exists(), 'untracked raw take ' + key)
         cue = Path(key + '.mouth.json')
         if 'alignment' in take:
             need(sha(cue) == take['alignment'] and read(cue)['source'] == take['sha256'], 'stale alignment ' + key)
@@ -218,8 +227,9 @@ def publish(stage, archive):
         raise
 
 
-def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, start=None):
+def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, start=None, asr=None):
     from studio import attempt
+    from mastering import master
     start = time.monotonic() if start is None else start
     need(not any(Path(p).exists() for p in ('preview.json', 'approval.json', 'revision.json', 'master.mp4',
                                            'manifest.json')), 'record in a fresh working revision before preview')
@@ -247,6 +257,7 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
             signature = fingerprint([name, receipt, text, params, mapping])
             prev = existing.get(key, {})
             if retry and key not in retry:
+                need(prev.get('maxSamples') == window(row)[1], 'changed duration, retry ' + key)
                 if 'input' not in prev:  # upgrade an original preset-only log on an unchanged script
                     need(old['script'] == script and name in presets and name == prev['voice']
                          and params == DEFAULTS and not mapping, 'legacy input changed, retry ' + key)
@@ -265,12 +276,16 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
             take = dict(id=key, path=key + '.wav', voice=name, source=receipt, text=text, input=signature, speed=1,
                         settings=params, phoneme_dict=mapping, warnings=notes, **pronunciations(text, mapping))
             takes.append(take)
-            plans.append((take, text, voice, align or 'alignment' in prev))
+            plans.append((take, row, voice, align or 'alignment' in prev))
         if any(plan[-1] for plan in plans):
             need(LIP.is_file() and sha(LIP) == LIP_SHA, 'install pinned Rhubarb first')
-        for take, text, voice, do_align in plans:
+        for take, row, voice, do_align in plans:
             path = stage / take['path']
-            take.update(synthesize(tts, text, voice, take['settings'], take['phoneme_dict'], path))
+            raw = path.with_suffix('.raw.wav')
+            take.update(synthesize(tts, row['text'], voice, take['settings'], take['phoneme_dict'], raw))
+            take.update(master(raw, path, row, asr))
+            for flag in take['flags']:
+                print(f"PRE-QA {take['id']} · {flag} · listen before mixing", file=sys.stderr, flush=True)
             if do_align:
                 take['alignment'] = timing(path)
             print(path.name, take['voice'], round(take['samples']/48000, 3), flush=True)
@@ -302,6 +317,7 @@ def main():
     cli.add_argument('--source', type=Path, help='source and consent JSON for --enroll')
     cli.add_argument('--dict', dest='shared', type=Path, help='dictionary merged before job and line entries')
     cli.add_argument('--align', action='store_true', help='also write Rhubarb timing for new takes')
+    cli.add_argument('--asr-model', type=Path, help='optional local multilingual whisper.cpp .bin for a CPU cross-check')
     cli.add_argument('--retry', action='extend', nargs='+', default=[], metavar='ID', help='replace selected takes only')
     args = cli.parse_args()
     if args.enroll is not None:
@@ -309,8 +325,10 @@ def main():
             cli.error('--enroll NAME requires --source and --reference')
     elif args.source or args.reference:
         cli.error('--source and --reference require --enroll')
-    if (args.list or args.fetch or args.enroll) and (args.retry or args.align or args.shared):
-        cli.error('--align, --dict and --retry are for recording only')
+    if (args.list or args.fetch or args.enroll) and (args.retry or args.align or args.shared or args.asr_model):
+        cli.error('--align, --dict, --asr-model and --retry are for recording only')
+    if args.asr_model and not args.asr_model.is_file():
+        cli.error('supply existing local --asr-model weights')
     start = time.monotonic()
     pins = verify_models(args.fetch, bool(args.enroll))
     if args.fetch:
@@ -340,7 +358,8 @@ def main():
             busy = Path('.voice-busy')
             busy.mkdir()
             try:
-                record(tts, presets, private, pins, retry=args.retry, align=args.align, shared=args.shared, start=start)
+                record(tts, presets, private, pins, retry=args.retry, align=args.align, shared=args.shared, start=start,
+                       asr=args.asr_model)
             finally:
                 busy.rmdir()
     finally:

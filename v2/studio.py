@@ -178,7 +178,7 @@ def preview():
     log+=[dict(a,by='operator') for a in x.get('attempts',[])]
     save('capability-log.json',dict(**common(x),attempts=log))
     validate(root,load(root))
-    for f in ['studio.py','contracts.py','grounding.py','restore.md','skills','sound.py']:
+    for f in ['studio.py','contracts.py','grounding.py','restore.md','skills','sound.py','dialogue.py']:
         if here==root/'tools':continue
         if not (here/f).exists():continue
         (root/'tools').mkdir(exist_ok=True)
@@ -246,7 +246,7 @@ def visual_key(files):
         items.append((f,h))
     return digest(sorted(items))
 def match_tools():
-    for name in ['studio.py','contracts.py','sound.py','grounding.py']:
+    for name in ['studio.py','contracts.py','sound.py','grounding.py','dialogue.py']:
         need(sha(here/name)==sha(Path('tools')/name),'tool drift, preview again')
 def render():
     check_preview()

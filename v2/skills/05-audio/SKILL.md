@@ -1,19 +1,25 @@
 ---
 name: audio
-description: Giữ rõ lời
+description: Dựng và kiểm lời, nhạc, hiệu ứng và phụ đề theo brief
 ---
 # Giữ rõ lời · V0.2.1
 
-- Đầu vào — brief và cue.
-- Với lời Việt mới được phép sáng tạo, mặc định dùng [VieNeu v3 Turbo](../../VieNeu.md) qua [local_voice.py](../../local_voice.py) khi môi trường đã sẵn sàng. Tra [25 giọng](../../../studies/voice-casting/README.md) và [casting.json](../../../studies/voice-casting/casting.json). Ưu tiên vai được chỉ định, nghe thử câu khó. Dấu † cần kiểm kỹ âm đầu và âm cuối.
-- Từ thư mục job, thu danh sách `lines.json` ở speed 1. Từ điển chung `--dict` được ghi đè bởi `phoneme_dict.json` của job rồi `phoneme_dict` của câu. So phonemes và nghe A/B, tránh để tag diễn xuất lọt vào SRT. Không dùng style. Mỗi vai có thể có thông số riêng.
-- Khi cần giọng riêng, chỉ `--enroll` sau khi xác minh hash nguồn, quyền sao giọng và đồng ý đúng phạm vi. Hồ sơ ở `runs/local-acting/private-voices`, ngoài SDK và ngoài gói giao. Thiếu xác nhận thì dừng phần sao giọng. Khi thiếu VieNeu, chỉ chọn [Piper](../../take.py) nếu một giọng đáp ứng brief.
-- Nghe từng WAV 48 kHz mono PCM16 và từ chối câu hụt chữ. Trước preview, `--retry id1 id2` chỉ thu lại các câu chỉ định. `--align` tạo cue Rhubarb tùy chọn. Kiểm lại cue, nhạc, phụ đề, bản trộn và ghi nguồn theo WAV mới. Sau preview, lập revision mới. Giữ `voice.json`, các WAV và từ điển job để kiểm lại.
-- Điều kiện — đọc được đầu vào và xác định phạm vi. Với bản thử nội bộ, thiếu giấy phép ghi UNKNOWN, không chặn vì lý do này.
-- Thao tác — Nếu có lời, chốt take trước timeline. Nghe từng người theo dấu, nhịp, cảm xúc. Nếu có nhạc dưới lời, kiểm độ rõ và giảm nhạc khi cần. So nghỉ trên stem với miệng khi thấy người nói.
-- Đầu ra — take, stem, mix, phụ đề được yêu cầu.
-- Kiểm — Nghe master, đo sync, đỉnh, loudness, vùng chữ. Im lặng bỏ tạo tiếng.
-- Dừng khi câm ngoài ý muốn hoặc sai dấu.
-- Thay thế — dùng thu âm được phép.
-- Phân biệt bản ghi gốc và giọng diễn mới. Không dùng TTS thay bản thu bắt buộc. Ghi nguồn từng take và stem sau trộn, kèm thông tin quyền nếu có. So âm thanh master với nguồn theo cue và offset mẫu 48 kHz. Xác nhận người nói, lời, phiên bản, điều kiện phát biểu, SRT và chữ hiển thị bằng nghe và xem trực tiếp.
-- Chỉ thiết lập các track cần dùng. Cho phép mix mono hoặc stereo 48 kHz, chỉ lời, tiếng hiện trường, nhạc riêng hay không có âm thanh. SRT rời không cần font. Chỉ kiểm miệng khi liên quan. So hai kênh của master stereo với mix.
+## Chọn đúng nguồn
+
+- Đầu vào gồm brief, nguồn và cue. Khi hình đã chốt, kiểm mốc theo frame và hash bản hình trước khi thu. Khi lời dẫn nhịp, chốt thời lượng từ WAV sau hậu kỳ.
+- Nếu cần bản thu xác định, giữ đúng người nói, nội dung, thời điểm và phiên bản. Kiểm nguồn, hash, phép trộn và đối chiếu trên master theo [hợp đồng nguồn](../../README.md#sources). Giấy phép nội bộ chưa rõ ghi UNKNOWN. Không tự tạo giọng thay bản thu bắt buộc.
+- Với lời Việt được sáng tác, mặc định dùng [VieNeu v3 Turbo](../../VieNeu.md) khi đủ môi trường. Tra [bảng giọng](../../../studies/voice-casting/README.md) và [casting.json](../../../studies/voice-casting/casting.json), thử câu khó. Dấu † cần nghe kỹ hai biên. Chỉ dùng [Piper](../../take.py) dự phòng nếu một giọng đáp ứng brief.
+- Chỉ `--enroll` khi xác minh nguồn, đồng ý và quyền sao giọng đúng phạm vi. Giữ hồ sơ riêng ở `runs/local-acting/private-voices`, ngoài SDK và gói giao.
+
+## Thu và duyệt
+
+1. Tạo `lines.json` theo [mẫu](../../VieNeu.md). TTS đọc `text` ở speed 1, không dùng style. Từ điển áp dụng lần lượt `--dict`, `phoneme_dict.json`, `phoneme_dict` của câu. So phonemes, rồi nghe phát âm. Dùng `caption` nếu chữ cần khác lời đọc. Không đưa tag diễn xuất vào phụ đề.
+2. Dùng `slot` hoặc `maxSeconds` khi có giới hạn thật. Chạy [local_voice.py](../../local_voice.py) với `--align` khi cần cue miệng. Công cụ lưu WAV thô và WAV mono PCM16 48 kHz đã trim, cân LUFS, giới hạn đỉnh, co giữ cao độ nếu cần trước khi căn miệng. Nếu cần vượt 1,15× thì rút lời hoặc đổi giọng. Không cắt đuôi để lấp slot.
+3. Đọc `voice.json` gồm `checks`, `flags` và số đo từng câu. ASR tùy chọn chỉ dùng model local có sẵn. Nghe mỗi take, so bản thô khi nghi hụt âm, sai dấu, tên, nhịp hoặc cảm xúc. Dừng khi phát hiện lỗi. Trước preview dùng `--retry id1 id2`, nghe và cập nhật `listening.json` theo hash thực. Sau preview lập revision mới.
+
+## Dựng và kiểm
+
+- Dùng `sound.score` theo [hướng dẫn](../../VieNeu.md) để đưa nguồn đã xác minh, phiếu nghe và các tệp sáng tác đã khai vào `settings.json`. Nhịp mặc định cách 250 ms. Đặt `at`, `slot` hoặc `gap`. Chỉ cho chen lời bằng gap âm hoặc `allowOverlap: true`. Kiểm hai câu vẫn nghe được.
+- Với giọng mono, chỉ thêm stem cần thiết. `music` được hạ dưới lời. `fx` là hiệu ứng. `reactions` đặt tiếng cười, thở hoặc phản ứng tổng hợp có nguồn vào `at` hoặc sau một câu. Không dựa vào tag chưa ổn định. Bỏ hết các tùy chọn trên cho bản chỉ lời. Khi brief không có tiếng, bỏ cả bước làm tiếng. Nguồn stereo dùng đường stereo và kiểm cả hai kênh.
+- Chọn SRT rời, chữ gắn hình bằng `typeset` hoặc tắt chữ. So từng dòng `vi.srt`, ngắt câu dài và vị trí hai dòng chồng trên master. Với nhân vật nhìn thấy miệng, dùng `sound.rhubarb` và atlas chín hình A–H/X ở vị trí cố định. Kiểm từng vùng qua MP4. Giữ `mouthPixel` và RMS cho các job cũ. Không suy diễn đạt âm vị từ việc khớp hình.
+- Đầu ra gồm WAV, log, cue, stem, mix và phụ đề được yêu cầu. Nghe toàn bộ master, đo sync, đỉnh, LUFS và độ rõ dưới nhạc. Không dùng số đo thay nhận xét nghe nhìn. Khi thu lại phải tính lại cue, miệng, phụ đề, mix và QA.

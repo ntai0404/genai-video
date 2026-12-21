@@ -72,7 +72,10 @@ class VoiceTests(unittest.TestCase):
         for t in log['takes']:
             rate, pcm = wavfile.read(t['path'])
             self.assertEqual((rate, pcm.dtype, pcm.shape), (48000, np.int16, (t['samples'],)))
-            self.assertEqual(np.max(np.abs(pcm)), 24000)
+            # The original peak contract is retained on the stored, unmastered take.
+            self.assertEqual(np.max(np.abs(wavfile.read(t['raw']['path'])[1])), 24000)
+            self.assertEqual(np.max(np.abs(pcm)), t['pcmPeak'])
+            self.assertLessEqual(t['after']['truePeakDbtp'], -2)
             self.assertEqual(t['settings'], voice.DEFAULTS)
             self.assertEqual(t['sha256'], sha(t['path']))
         self.assertEqual(sound.recording(self.lines), log)
@@ -106,7 +109,7 @@ class VoiceTests(unittest.TestCase):
                 voice.dictionary(bad)
 
     def test_id_and_input_contract(self):
-        for change in [dict(id='A'), dict(id='../a'), dict(id='music'), dict(id='speech'),
+        for change in [dict(id='A'), dict(id='../a'), dict(id='music'), dict(id='speech'), dict(id='reactions'),
                        dict(voice='missing'), dict(text='')]:
             with self.subTest(change=change), self.assertRaises(ValueError):
                 voice.validate([self.lines[0], dict(self.lines[1], **change)], PRESETS)
@@ -150,6 +153,7 @@ class VoiceTests(unittest.TestCase):
         history = Path(log['history'][0]['archive'])
         self.assertEqual(sha(history / 'voice.json'), old_digest)
         self.assertEqual(sha(history / 'a.wav'), old['sha256'])
+        self.assertEqual(sha(history / 'a.raw.wav'), old['takes'][0]['raw']['sha256'])
         self.assertFalse((history / 'b.wav').exists())
         self.assertEqual(sound.recording(self.lines), log)
 
@@ -171,6 +175,38 @@ class VoiceTests(unittest.TestCase):
             self.run_voice(retry=['a'])
         with self.assertRaises(ValueError):
             sound.recording(self.lines)
+
+    def test_mastering_preqa_and_take_integrity(self):
+        self.lines[0].update(text='Mưa đang rơi ở đây.', caption='Mưa!', maxSeconds=.27)
+        save('lines.json',self.lines)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            log = self.run_voice()
+        a = log['takes'][0]
+        self.assertIn('PRE-QA a',err.getvalue())
+        self.assertIn('FAST_OR_MISSING_WORDS',a['flags'])
+        self.assertEqual(self.tts.calls[0][0], self.lines[0]['text'])
+        self.assertEqual(a['samples'],12960)
+        self.assertGreater(a['timeStretch'],1)
+        self.lines[0]['maxSeconds']=.28
+        save('lines.json',self.lines)
+        with self.assertRaisesRegex(ValueError,'changed duration, retry a'):
+            self.run_voice(retry=['b'])
+        self.lines[0]['maxSeconds']=.27
+        save('lines.json',self.lines)
+        Path('a.raw.wav').write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError,'raw take'):
+            self.run_voice(retry=['a'])
+        with self.assertRaisesRegex(ValueError,'raw take'):
+            sound.recording(self.lines)
+
+    def test_overflow_does_not_publish_partial_take(self):
+        self.lines[1]['maxSeconds']=.1
+        save('lines.json',self.lines)
+        with self.assertRaisesRegex(ValueError,r'b exceeds slot by \d+\.\d+s'):
+            self.run_voice()
+        self.assertEqual(list(Path('.').glob('*.wav')),[])
+        self.assertFalse(Path('voice.json').exists())
 
     def test_retry_rejects_unselected_drift_and_bad_ids(self):
         with self.assertRaises(ValueError):
@@ -256,6 +292,7 @@ class VoiceTests(unittest.TestCase):
     def test_legacy_log_can_be_retried_on_same_script(self):
         log = self.run_voice()
         for take in log['takes']:
+            Path(take['raw']['path']).unlink()  # legacy logs had no raw companion files
             for k in list(take):
                 if k not in {'path', 'voice', 'samples', 'sha256'}:
                     take.pop(k)
