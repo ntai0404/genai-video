@@ -69,6 +69,8 @@ Hai SHA-256 phải khớp, bỏ qua hoa thường. Bản này có H.264 1280×72
 
 Đọc [hướng dẫn chọn phương pháp](v2/README.md#method) và [bằng chứng vận hành](v2/PRODUCTION-CHECK.md). Chỉ dùng công đoạn phục vụ đầu ra. Có thể nhập bản dựng hình từ phần mềm bất kỳ, dùng cảnh do agent soạn hoặc kết hợp cả hai trước khi ghép. Đo lại nguồn thật và âm thanh trên master. Không cần cài công cụ anime, GPU, TTS hay font phụ đề cho mọi job.
 
+Nếu cần lời Việt mới và máy có VieNeu v3 Turbo, xem [bảng chọn 25 giọng theo nội dung](studies/voice-casting/README.md). Trên máy đã thử, mở `runs/local-acting/listen-turbo-387/index.html` để nghe cùng một câu ở nhiều giọng hoặc so lời riêng với lời trên nhạc.
+
 ## Giới hạn vận hành
 
 Đã kiểm chứng sản xuất có agent, với QA hình theo mốc và nghe bản cuối có tiếng. Không suy từ nhãn PASS ra khả năng tự động xem nghe. Giọng và nhạc tổng hợp có thể còn máy móc. Kiểm khép miệng theo năng lượng giọng chưa đạt mức âm vị. Sinh video native, animation 3D, lip-sync âm vị và chuyển động chân thực nâng cao chưa được nghiệm thu. Chưa chứng minh chuyển máy hoặc nhà cung cấp bất kỳ. Dừng khi thiếu điều kiện bắt buộc. Chỉ phát triển khi có nhu cầu hoặc sự cố thực tế.
