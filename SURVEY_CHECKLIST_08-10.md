@@ -9,7 +9,7 @@ Tiếp nối [khảo sát 01–07](SURVEY_CHECKLIST.md). Làm lần lượt theo
 | Mục | Tên trong ảnh | Câu hỏi ưu tiên | Trạng thái |
 | --- | --- | --- | --- |
 | 08 | OpenMontage | Có thể biến tư liệu rời thành bản dựng có thể sửa tới mức nào? | Duyệt tay, ghép đúng 15 s [DOCX](survey/08/OpenMontage.docx) và [số đo](survey/08/evidence.json) |
-| 09 | rea-video | Công cụ nhận dạng đầu vào nào, tạo được gì và cho sửa tới đâu? | NOT_TESTED |
+| 09 | rea-video | Công cụ nhận dạng đầu vào nào, tạo được gì và cho sửa tới đâu? | Phân tích và dựng lại 2/2 bản [DOCX](survey/09/rea-video.docx) và [số đo](survey/09/evidence.json) |
 | 10 | YouTube Automation Agent | Tự làm được những khâu nào từ ý tưởng tới gói video sẵn sàng để người dùng duyệt? | NOT_TESTED |
 
 ## Cách kiểm chứng chung
@@ -35,13 +35,13 @@ Tiếp nối [khảo sát 01–07](SURVEY_CHECKLIST.md). Làm lần lượt theo
 
 ## 09. rea-video
 
-- [ ] Xác nhận chính xác cách viết `rea-video` và repo tương ứng. Không tự đồng nhất với một thư viện hoặc sản phẩm có tên gần giống.
-- [ ] Xác định người dùng cần đưa vào mô tả tự nhiên, dữ liệu, tài nguyên, mẫu hay mã nguồn. Kiểm tra có cần lập trình cho từng video.
-- [ ] Kiểm tra khả năng tạo bố cục, hình, chữ tiếng Việt, chuyển động, lời dẫn, âm thanh và phụ đề. Đánh dấu phần nào cần công cụ khác.
-- [ ] Xác định cách xem nháp, sửa nội dung, đổi thời lượng và xuất tệp. Kiểm tra nếu đổi khổ hình thì bố cục tự thích ứng hay phải làm lại.
-- [ ] **Bài thử dự kiến.** Dùng tiêu đề, ba ý ngắn và ảnh có sẵn để làm video 12 giây giải thích cách tiết kiệm pin điện thoại. Kiểm chính tả, dấu tiếng Việt, bố cục và thời gian đọc.
-- [ ] **Thử sửa.** Thay ý thứ hai bằng một câu dài hơn và thử xuất bản dọc. Kiểm chữ tràn, cắt ảnh và phần phải sửa tay.
-- [ ] So với cách dựng hiện hành, xác định phần có thể dùng lại cho nội dung mới và phần gắn cứng với mẫu. Lưu kết quả tại `survey/09/audit.md`.
+- [x] Xác nhận chính xác cách viết `rea-video` và repo tương ứng. Không tự đồng nhất với một thư viện hoặc sản phẩm có tên gần giống.
+- [x] Xác định người dùng cần đưa vào mô tả tự nhiên, dữ liệu, tài nguyên, mẫu hay mã nguồn. Kiểm tra có cần lập trình cho từng video.
+- [x] Kiểm tra khả năng tạo bố cục, hình, chữ tiếng Việt, chuyển động, lời dẫn, âm thanh và phụ đề. Đánh dấu phần nào cần công cụ khác.
+- [x] Xác định cách xem nháp, sửa nội dung, đổi thời lượng và xuất tệp. Kiểm tra nếu đổi khổ hình thì bố cục tự thích ứng hay phải làm lại.
+- [x] **Bài thử dự kiến.** Dùng tiêu đề, ba ý ngắn và ảnh có sẵn để làm video 12 giây giải thích cách tiết kiệm pin điện thoại. Kiểm chính tả, dấu tiếng Việt, bố cục và thời gian đọc.
+- [x] **Thử sửa.** Thay ý thứ hai bằng một câu dài hơn và thử xuất bản dọc. Kiểm chữ tràn, cắt ảnh và phần phải sửa tay.
+- [x] So với cách dựng hiện hành, xác định phần có thể dùng lại cho nội dung mới và phần gắn cứng với mẫu. Lưu kết quả tại `survey/09/audit.md`.
 
 ## 10. YouTube Automation Agent
 

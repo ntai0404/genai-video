@@ -1,0 +1,211 @@
+{
+  "checked": "2026-12-21",
+  "upstream": "https://github.com/JuneYaooo/rea-video",
+  "commit": "951275620a906f2aa16bd071af1c50aecc89be0d",
+  "license": "Apache-2.0",
+  "measurements": {
+    "measure09": {
+      "tips-input": {
+        "ms": 5156,
+        "sha256": "62654e7dc92273013f1940d526fcccaf53d9567ec31a87474b0c171b2211b28c",
+        "checks": [
+          {
+            "words": 5,
+            "box": {
+              "x": 322.1875,
+              "y": 223.0625,
+              "width": 570.625,
+              "height": 121.875
+            },
+            "fits": true
+          },
+          {
+            "words": 7,
+            "box": {
+              "x": 322.1875,
+              "y": 223.0625,
+              "width": 570.625,
+              "height": 121.875
+            },
+            "fits": true
+          },
+          {
+            "words": 4,
+            "box": {
+              "x": 322.1875,
+              "y": 253.53125,
+              "width": 412.234375,
+              "height": 60.9375
+            },
+            "fits": true
+          }
+        ]
+      },
+      "tips-decompose": {
+        "ms": 20626,
+        "rc": 0
+      },
+      "tips-summary": {
+        "ms": 768,
+        "rc": 1
+      },
+      "tips-code-remake": {
+        "ms": 24110,
+        "rc": 0
+      },
+      "tall-input": {
+        "ms": 4173,
+        "sha256": "7426a802cbcd6535b351b0a4bf2bdc5f52af967854bb78024c465d58816d9117",
+        "checks": [
+          {
+            "words": 5,
+            "box": {
+              "x": 37.796875,
+              "y": 560.5625,
+              "width": 464.40625,
+              "height": 121.875
+            },
+            "fits": true
+          },
+          {
+            "words": 16,
+            "box": {
+              "x": 37.796875,
+              "y": 469.15625,
+              "width": 464.40625,
+              "height": 304.6875
+            },
+            "fits": true
+          },
+          {
+            "words": 4,
+            "box": {
+              "x": 63.875,
+              "y": 591.03125,
+              "width": 412.234375,
+              "height": 60.9375
+            },
+            "fits": true
+          }
+        ]
+      },
+      "tall-decompose": {
+        "ms": 39610,
+        "rc": 0
+      },
+      "tall-summary": {
+        "ms": 526,
+        "rc": 1
+      },
+      "tall-code-remake": {
+        "ms": 24440,
+        "rc": 0
+      }
+    },
+    "verify09": {
+      "tips": {
+        "sha256": "cbd6556f8336ef742b563f154e1e92c9d4a46359b77f02d696e88c509c68f3ff",
+        "input_cuts": [
+          96,
+          192
+        ],
+        "output_cuts": [
+          96,
+          192
+        ],
+        "MAE_8bit_luma": 2.1599,
+        "frames": 288,
+        "bytes": 71503,
+        "compare": 0.999,
+        "times": [
+          0.0,
+          4.0,
+          8.0
+        ],
+        "cutouts": [
+          "../frames/scene_01_layer.png",
+          "../frames/scene_02_layer.png",
+          "../frames/scene_03_layer.png"
+        ],
+        "text": null
+      },
+      "tall": {
+        "sha256": "e947c4b5107cafde9e31d8f25556a200a1b00c68912d3dc256fc5d0fbeedadb7",
+        "input_cuts": [
+          96,
+          192
+        ],
+        "output_cuts": [
+          96,
+          192
+        ],
+        "MAE_8bit_luma": 2.1806,
+        "frames": 288,
+        "bytes": 89278,
+        "compare": 0.998,
+        "times": [
+          0.0,
+          4.0,
+          8.0
+        ],
+        "cutouts": [
+          "../frames/scene_01_layer.png",
+          "../frames/scene_02_layer.png",
+          "../frames/scene_03_layer.png"
+        ],
+        "text": null
+      }
+    },
+    "extra09": {
+      "elapsed": 27.244,
+      "frames": 336,
+      "fps": 24.0,
+      "cuts": [
+        96,
+        240
+      ]
+    }
+  },
+  "automatedPlayback": {
+    "tips": {
+      "time": 12.17180000000447,
+      "rate": 1,
+      "duration": 12,
+      "events": 46,
+      "total": 288,
+      "dropped": 1
+    },
+    "tips-copy": {
+      "time": 12.053,
+      "rate": 1,
+      "duration": 12,
+      "events": 46,
+      "total": 288,
+      "dropped": 0
+    },
+    "tall": {
+      "time": 12.0595,
+      "rate": 1,
+      "duration": 12,
+      "events": 46,
+      "total": 288,
+      "dropped": 0
+    },
+    "tall-copy": {
+      "time": 12.05319999999553,
+      "rate": 1,
+      "duration": 12,
+      "events": 45,
+      "total": 288,
+      "dropped": 0
+    },
+    "extra": {
+      "time": 14.14389999999851,
+      "rate": 1,
+      "duration": 14,
+      "events": 53,
+      "total": 336,
+      "dropped": 4
+    }
+  }
+}
