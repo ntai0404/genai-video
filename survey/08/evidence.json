@@ -1,0 +1,220 @@
+{
+  "checked": "2026-12-21",
+  "upstream": "https://github.com/OpenMontageInc/OpenMontage",
+  "commit": "4daa0566053be270ee6109dee0b0c940bcce7301",
+  "license": "AGPL-3.0",
+  "measurements": {
+    "measure08": {
+      "import": {
+        "ms": 116
+      },
+      "prepare": {
+        "ms": 14352,
+        "webm_sha256": "d029b1f55a3652e08b25e7984e8f4ad95063dcdefc2380bc0367f28d7053edfb"
+      },
+      "A": {
+        "ms": 1898,
+        "ok": true,
+        "start": 0,
+        "error": null
+      },
+      "B": {
+        "ms": 1211,
+        "ok": true,
+        "start": 14,
+        "error": null
+      },
+      "C": {
+        "ms": 1165,
+        "ok": true,
+        "start": 30,
+        "error": null
+      },
+      "check": {
+        "ms": 340,
+        "seq": "CXAB",
+        "ok": true,
+        "error": "",
+        "duration": null,
+        "size": null
+      },
+      "raw": {
+        "ms": 527,
+        "seq": "CXAB",
+        "ok": true,
+        "error": "",
+        "duration": 20.0,
+        "size": 3591385,
+        "sha256": "777a32543d20b1f2b6bcef2d1359df159d70cce12970bfe0a07af69abaf02018",
+        "frames": 480,
+        "same": 480
+      },
+      "dup": {
+        "ms": 488,
+        "seq": "AAB",
+        "ok": true,
+        "error": "",
+        "duration": 15.0,
+        "size": 3241411,
+        "sha256": "98de10a5e615042ca1042f59b358fc24a64e48f4b7a717d0d000f4fa83aaf54f",
+        "frames": 360,
+        "same": 360
+      },
+      "missing": {
+        "ms": 2,
+        "seq": "AZC",
+        "ok": false,
+        "error": "Clip not found: Z.mp4",
+        "duration": null,
+        "size": null
+      },
+      "v1": {
+        "ms": 497,
+        "seq": "ABC",
+        "ok": true,
+        "error": "",
+        "duration": 15.0,
+        "size": 3295635,
+        "sha256": "464f0816a5de2a22f31acaec275e7c60ab12a34f4cdcd051cec74dff927f1fcb",
+        "frames": 360,
+        "same": 360
+      },
+      "D": {
+        "ms": 1250,
+        "ok": true,
+        "start": 2,
+        "error": null
+      },
+      "v2": {
+        "ms": 449,
+        "seq": "DBC",
+        "ok": true,
+        "error": "",
+        "duration": 15.0,
+        "size": 3437145,
+        "sha256": "c01af21727945ddd43a48522aa1b04ff7cc16de9dcf1b006d6ee1d39ee8832cf",
+        "frames": 360,
+        "same": 360
+      },
+      "compare": {
+        "ms": 8100,
+        "same_v1_v2_by_shot": [
+          0,
+          120,
+          120
+        ]
+      }
+    },
+    "rank08": {
+      "model": {
+        "model_id": "openai/clip-vit-base-patch32",
+        "device": "cpu",
+        "dim": 512
+      },
+      "size": 4,
+      "index_ms": 94699,
+      "queries": [
+        {
+          "query": "Rót nước từ bình màu cam vào ấm trà",
+          "target": "A",
+          "results": {
+            "X": 0.28097,
+            "A": 0.24923,
+            "C": 0.24438,
+            "B": 0.23531
+          },
+          "ms": 255
+        },
+        {
+          "query": "Cho trà vào ấm bằng tay",
+          "target": "B",
+          "results": {
+            "X": 0.26763,
+            "C": 0.25262,
+            "A": 0.2291,
+            "B": 0.22445
+          },
+          "ms": 91
+        },
+        {
+          "query": "Ấm trà đang sôi trên lửa",
+          "target": "C",
+          "results": {
+            "X": 0.27111,
+            "C": 0.24967,
+            "A": 0.23894,
+            "B": 0.23508
+          },
+          "ms": 67
+        },
+        {
+          "query": "Pouring water from an orange jug into a teapot",
+          "target": "A",
+          "results": {
+            "A": 0.34687,
+            "C": 0.30063,
+            "B": 0.2553,
+            "X": 0.21324
+          },
+          "ms": 42
+        },
+        {
+          "query": "Adding tea leaves by hand into the kettle",
+          "target": "B",
+          "results": {
+            "C": 0.3256,
+            "A": 0.25888,
+            "B": 0.25538,
+            "X": 0.19429
+          },
+          "ms": 56
+        },
+        {
+          "query": "A close-up of a kettle of tea boiling on a wood fire",
+          "target": "C",
+          "results": {
+            "C": 0.33623,
+            "A": 0.21398,
+            "B": 0.20586,
+            "X": 0.13267
+          },
+          "ms": 64
+        }
+      ]
+    }
+  },
+  "automatedPlayback": {
+    "raw": {
+      "time": 20.31620000000298,
+      "rate": 1,
+      "duration": 20,
+      "events": 76,
+      "total": 480,
+      "dropped": 1
+    },
+    "dup": {
+      "time": 15.04660000000149,
+      "rate": 1,
+      "duration": 15,
+      "events": 57,
+      "total": 360,
+      "dropped": 0
+    },
+    "v1": {
+      "time": 15.04969999999553,
+      "rate": 1,
+      "duration": 15,
+      "events": 57,
+      "total": 360,
+      "dropped": 0
+    },
+    "v2": {
+      "time": 15.05139999999851,
+      "rate": 1,
+      "duration": 15,
+      "events": 57,
+      "total": 360,
+      "dropped": 0
+    }
+  }
+}

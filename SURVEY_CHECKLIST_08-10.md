@@ -1,6 +1,6 @@
 # Khảo sát 08–10 · Công cụ hỗ trợ sản xuất video
 
-**Ngày lập 21/12/2026 · Chưa bắt đầu · 0/3 mục đã khảo sát.**
+**Ngày 21/12/2026. Đã khảo sát 1/3 mục.**
 
 Mục tiêu là trả lời ba câu hỏi cho từng công cụ. Người dùng giao được việc gì? Nhận lại sản phẩm nào? So với [genai-video V0.2.1](PRODUCT_CAPABILITY_MAP.md), công cụ giúp làm thêm việc gì hoặc tiết kiệm công đoạn nào?
 
@@ -8,7 +8,7 @@ Tiếp nối [khảo sát 01–07](SURVEY_CHECKLIST.md). Làm lần lượt theo
 
 | Mục | Tên trong ảnh | Câu hỏi ưu tiên | Trạng thái |
 | --- | --- | --- | --- |
-| 08 | OpenMontage | Có thể biến tư liệu rời thành bản dựng có thể sửa tới mức nào? | NOT_TESTED |
+| 08 | OpenMontage | Có thể biến tư liệu rời thành bản dựng có thể sửa tới mức nào? | Duyệt tay, ghép đúng 15 s [DOCX](survey/08/OpenMontage.docx) và [số đo](survey/08/evidence.json) |
 | 09 | rea-video | Công cụ nhận dạng đầu vào nào, tạo được gì và cho sửa tới đâu? | NOT_TESTED |
 | 10 | YouTube Automation Agent | Tự làm được những khâu nào từ ý tưởng tới gói video sẵn sàng để người dùng duyệt? | NOT_TESTED |
 
@@ -25,13 +25,13 @@ Tiếp nối [khảo sát 01–07](SURVEY_CHECKLIST.md). Làm lần lượt theo
 
 ## 08. OpenMontage
 
-- [ ] Xác định đối tượng sử dụng và công việc chính. Kiểm tra có nhận thư mục media, footage dài, lời kể hoặc yêu cầu bằng văn bản hay không.
-- [ ] Kiểm tra khả năng tìm đoạn phù hợp, chọn điểm cắt, sắp thứ tự và bám lời kể. Ghi ai thực sự đưa ra từng quyết định.
-- [ ] Kiểm tra khả năng giữ đúng tư liệu bắt buộc, bỏ đoạn thừa, xử lý clip trùng và báo rõ khi thiếu cảnh.
-- [ ] Xác định có xuất bản nháp, timeline sửa được, tệp cho trình biên tập khác hay MP4 hoàn chỉnh. Kiểm tra khả năng truy ngược về tệp gốc và thời điểm đã dùng.
-- [ ] **Bài thử dự kiến.** Đưa bốn clip ngắn gồm ba thao tác pha trà và một clip không liên quan vào thứ tự xáo trộn. Yêu cầu đoạn hướng dẫn 15 giây theo đúng trình tự. Kiểm xem công cụ có tự loại clip thừa và giữ đủ ba bước.
-- [ ] **Thử sửa.** Thay riêng đoạn rót trà. Ghi phần phải dựng lại, các cảnh bị ảnh hưởng và thời gian sửa.
-- [ ] Tổng kết công đoạn giảm được so với agent tự chọn và ghép tư liệu. Lưu kết quả tại `survey/08/audit.md`.
+- [x] Xác định đối tượng sử dụng và công việc chính. Kiểm tra có nhận thư mục media, footage dài, lời kể hoặc yêu cầu bằng văn bản hay không.
+- [x] Kiểm tra khả năng tìm đoạn phù hợp, chọn điểm cắt, sắp thứ tự và bám lời kể. Ghi ai thực sự đưa ra từng quyết định.
+- [x] Kiểm tra khả năng giữ đúng tư liệu bắt buộc, bỏ đoạn thừa, xử lý clip trùng và báo rõ khi thiếu cảnh.
+- [x] Xác định có xuất bản nháp, timeline sửa được, tệp cho trình biên tập khác hay MP4 hoàn chỉnh. Kiểm tra khả năng truy ngược về tệp gốc và thời điểm đã dùng.
+- [x] **Bài thử dự kiến.** Đưa bốn clip ngắn gồm ba thao tác pha trà và một clip không liên quan vào thứ tự xáo trộn. Yêu cầu đoạn hướng dẫn 15 giây theo đúng trình tự. Kiểm xem công cụ có tự loại clip thừa và giữ đủ ba bước.
+- [x] **Thử sửa.** Thay riêng đoạn rót trà. Ghi phần phải dựng lại, các cảnh bị ảnh hưởng và thời gian sửa.
+- [x] Tổng kết công đoạn giảm được so với agent tự chọn và ghép tư liệu. Lưu kết quả tại `survey/08/audit.md`.
 
 ## 09. rea-video
 
