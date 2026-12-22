@@ -1,0 +1,25 @@
+{
+  "repo": "dangvansam/viet-asr",
+  "revision": "fe418359e096585707032c023cb4c0b0ff67f43e",
+  "license": "Apache-2.0",
+  "runtime": "sherpa-onnx",
+  "version": "2.0.4",
+  "files": {
+    "decoder.int8.onnx": {
+      "bytes": 4478997,
+      "sha256": "7158b5a057fc56a03df5a95ebc5307d5a58bd67c3180b80c4068056104a9d41c"
+    },
+    "encoder.int8.onnx": {
+      "bytes": 72828389,
+      "sha256": "571b7801b887b1ec65630ef3adcf6c3fed610ccdaf4b8c4f8af9d2bbe558331d"
+    },
+    "joiner.int8.onnx": {
+      "bytes": 4228494,
+      "sha256": "857ed7495ac0d7b109fe881a45ed56e0b54de279adc35c9364bfc721358f599a"
+    },
+    "tokens.txt": {
+      "bytes": 106912,
+      "sha256": "bcf511255ff5a63c6572885accac84265203fba0be304b7243cb912c3975d1e4"
+    }
+  }
+}

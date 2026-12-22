@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import subprocess as sp
 import tempfile
-from difflib import SequenceMatcher
 
 import numpy as np
 from scipy import ndimage, signal
@@ -153,6 +152,23 @@ def normalize(x):
     raise ValueError('true peak above ceiling')
 
 
+def edge_check(raw):
+    """Observe exposed edges before any padding or fades can hide a cut onset."""
+    hop = RATE // 100
+    start = db(np.sqrt(np.mean(raw[:hop] ** 2)))
+    onset = db(np.sqrt(np.mean(raw[:2 * hop] ** 2)))
+    end = db(np.sqrt(np.mean(raw[-hop:] ** 2)))
+    flags = []
+    if start > -38:
+        flags.append('HOT_START')
+    elif onset > -38:
+        flags.append('EARLY_ONSET')
+    if end > -38:
+        flags.append('HOT_END')
+    return dict(first10msDbfs=round(start, 1), first20msDbfs=round(onset, 1),
+                last10msDbfs=round(end, 1)), flags
+
+
 def check_take(text, raw, final):
     hop = RATE // 100
     frames = np.pad(final, (0, -len(final) % hop)).reshape(-1, hop)
@@ -164,17 +180,13 @@ def check_take(text, raw, final):
     units = len(re.findall(r'\w+', clean_text(text), re.UNICODE))
     pace = round(units / duration, 2)
     pause = int(max(np.diff(active), default=1) - 1) * 10
-    start = db(np.sqrt(np.mean(raw[:hop] ** 2)))
-    end = db(np.sqrt(np.mean(raw[-hop:] ** 2)))
+    edges, edge_flags = edge_check(raw)
     flags = []
     if units and pace > 7:
         flags.append('FAST_OR_MISSING_WORDS')
     if units and pace < 2:
         flags.append('SLOW_OR_EXTRA_WORDS')
-    if start > -38:
-        flags.append('HOT_START')
-    if end > -38:
-        flags.append('HOT_END')
+    flags.extend(edge_flags)
     if pause >= 750:
         flags.append('LONG_PAUSE')
     return dict(
@@ -182,14 +194,20 @@ def check_take(text, raw, final):
         syllablesPerSecond=pace,
         activeSpanMs=round(duration * 1000),
         longestPauseMs=pause,
-        first10msDbfs=round(start, 1),
-        last10msDbfs=round(end, 1),
+        **edges,
         proxy='whitespace words, 10 ms energy windows',
     ), flags
 
 
 def asr_check(wav, model, text):
-    """Optional local whisper.cpp weights. Only fixed arguments enter the FFmpeg filter."""
+    """Use the pinned transducer, or a local legacy whisper.cpp file with fixed filter arguments."""
+    from voice_asr import MODELS, VietASR, compare
+    if str(model) in MODELS:
+        model = VietASR(str(model))
+    if isinstance(model, VietASR):
+        return model.check(wav, text)
+    import time
+    start = time.perf_counter()
     model = Path(model).resolve(strict=True)
     need(model.is_file() and model.suffix.lower() == '.bin', 'local whisper.cpp .bin weights required')
     # The model may live on another drive or have spaces in its path. Pass a simple
@@ -225,11 +243,8 @@ def asr_check(wav, model, text):
         )
         heard = (Path(tmp) / 'words.txt').read_text(encoding='utf8').strip()
 
-        def words(s):
-            return re.findall(r'\w+', s.casefold())
-
-        score = SequenceMatcher(None, words(clean_text(text)), words(heard)).ratio()
-        return dict(transcript=heard, similarity=round(score, 3), model=sha(model), engine='ffmpeg whisper CPU')
+        return dict(compare(text, heard), model=sha(model), engine='ffmpeg whisper CPU', wavSha256=sha(wav),
+                    elapsedMs=round(1000 * (time.perf_counter() - start), 2))
 
 
 def master(raw, dest, row, asr=None):
@@ -253,7 +268,8 @@ def master(raw, dest, row, asr=None):
         flags.append('LOUDNESS_OFFSET')
     if asr is not None:
         checks['asr'] = asr_check(dest, asr, row['text'])
-        if checks['asr']['similarity'] < 0.8:
+        flags.extend(checks['asr'].get('flags', ()))
+        if checks['asr']['similarity'] < 0.8 and 'ASR_MISMATCH' not in flags:
             flags.append('ASR_MISMATCH')
     return dict(
         samples=len(pcm),

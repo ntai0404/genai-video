@@ -35,6 +35,34 @@ Expand-Archive -LiteralPath $zip -DestinationPath $root
 if ((Get-FileHash "$root/$pkg/rhubarb.exe").Hash -ne '9e289c6b5939ef6b306a61e8105ec721fd8d52b3ce950d08891ea3cc7df5718d') { throw 'Rhubarb exe' }
 ```
 
+<a id="asr"></a>
+
+## Tùy chọn đối chiếu lời tự động
+
+Dùng các biến ở phần cài đặt. Môi trường dưới đây dùng hai wheel [sherpa-onnx 2.0.4](asr-requirements.txt) cho CPython 3.11 Windows x64. Cài riêng để giữ môi trường TTS hiện có. Chỉ dùng lệnh pip khi thư mục đích còn mới. Không cần cài ASR để ghi âm thông thường.
+
+```powershell
+& $tts -B -m pip install --only-binary=:all: --no-compile --require-hashes --target "$root/asr-lib" -r "$repo/v2/asr-requirements.txt"
+& $tts -B $tool --fetch-asr
+# Tùy chọn kiểm chéo. Lệnh này cũng kiểm lại bộ cơ bản.
+& $tts -B $tool --fetch-asr viet-asr+pho
+```
+
+- [Viet-ASR](asr-lock.json) gồm bốn tệp INT8 và từ vựng, tổng 81.642.792 byte. [PhoWhisper](pho-lock.json) cần thêm gói tải 293.526.794 byte, giữ ba tệp 375.430.916 byte sau khi giải nén. Chừa chỗ cho cả gói tạm và tệp đích. CLI kiểm số byte, SHA-256 và revision, từ chối file sai. Cache ở `runs/local-acting/cache/asr/<revision>`. Chỉ `--fetch-asr` tải model ASR bằng curl.exe.
+- Sau khi tải, thu trong thư mục job bằng **một** trong các lệnh sau thay lệnh thu mặc định. Muốn dùng lại câu chưa đổi, dùng `--retry` trước preview. Muốn kiểm bằng ASR toàn bộ câu trong job mới, bật nó ngay từ lần đầu.
+
+```powershell
+& $tts -B $tool --asr-model viet-asr --suggest-retry
+# Hoặc
+# & $tts -B $tool --asr-model viet-asr+pho --suggest-retry --align
+# Sau khi nghe và xác định câu lỗi
+# & $tts -B $tool --retry ask --suggest-retry
+```
+
+[voice_asr.py](voice_asr.py) đọc WAV đã hậu kỳ, đổi bản sao sang mono 16 kHz trong bộ nhớ. Viet-ASR dùng CPU hai luồng, tìm kiếm chùm tối đa tám nhánh và đệm biên. Máy nhận dạng không nhận trước kịch bản. Bước đối chiếu sau nhận dạng bỏ tag qua `clean_text`, giữ dấu tiếng Việt và so chuỗi từ. Số thông dụng 0–99 được chuẩn hóa thành lời, chuỗi dài hơn và số có 0 ở đầu được tách từng chữ số. Kiểm thủ công ngày giờ, tên riêng, cách đọc số và từ ngoại ngữ.
+
+Ở chế độ `viet-asr+pho`, chỉ chuyển câu nghi sai lời dài tối đa 20 giây sang PhoWhisper ba luồng. Nếu lượt hai có lời và không đề nghị thu lại, lưu `ASR_DISAGREE` cùng cả hai bản chép. Vẫn giữ cảnh báo về biên sóng. Với câu dài hơn ngưỡng, giữ đề nghị đầu và thêm `ASR_VERIFY_TOO_LONG`. Khi thu lại, CLI kế thừa chế độ đã pin nếu nhất quán, chỉ chạy lại cho ID được chọn và giữ kết quả cũ trên câu không đổi.
+
 ## Thu và nghe duyệt
 
 Tạo thư mục mới trong `runs/v2/` theo [AGENTS](../AGENTS.md). Từ đây chạy lệnh tại thư mục job với các biến PowerShell ở trên. Xem [bảng chọn vai](../studies/voice-casting/README.md) và [casting.json](../studies/voice-casting/casting.json). Tên giọng cần đúng dấu. Dấu † trong bảng là cảnh báo cần nghe kỹ từng chữ. `--list` trả tên dùng được trực tiếp trên stdout. Khi thu, các cảnh báo được gửi ra stderr và lưu trong từng take.
@@ -61,10 +89,24 @@ Nếu cần, tạo `phoneme_dict.json` cạnh `lines.json`, ví dụ `{"pixel":"
 # & $tts -B $tool --retry ask answer
 ```
 
-- Mặc định `temperature=0.8`, `top_k=25`, `top_p=0.95`, `repetition_penalty=1.2`, `babble_retries=2`. Tương ứng nhiệt độ ≥ 0, k nguyên 0–1024, p trong (0,1], hệ số lặp > 0 và số lần thử lại nguyên ≥ 0. Tùy chọn cuối điều khiển bộ phát hiện nói thêm của SDK cho đoạn rất ngắn. Nó không sửa được mọi lỗi hụt âm. Không dùng `style`, giữ speed 1. Thử nghiệm tag [cười], [thở dài], [hắng giọng] còn phụ thuộc từng lần thu. Duyệt tiếng thật trước khi chọn. Khi text chứa chỉ dẫn, soạn phụ đề tương ứng, không tự đưa chỉ dẫn kỹ thuật lên màn hình.
+- Mặc định `temperature=0.8`, `top_k=25`, `top_p=0.95`, `repetition_penalty=1.2`, `babble_retries=2`. Tương ứng nhiệt độ ≥ 0, k nguyên 0–1024, p trong (0,1], hệ số lặp > 0 và số lần thử lại nguyên ≥ 0. Tùy chọn cuối điều khiển bộ phát hiện nói thêm của SDK cho đoạn rất ngắn. Nó không sửa được mọi lỗi hụt âm. Không dùng `style`, giữ speed 1. Khi text chứa chỉ dẫn, soạn phụ đề tương ứng hoặc dùng phần lời đã gỡ tag.
 - Lần đầu tạo `<id>.raw.wav` với đỉnh 24.000, `<id>.wav` đã hậu kỳ và `voice.json`. Cả hai tệp là mono PCM16 48 kHz. Dùng ID ASCII bắt đầu bằng chữ, tối đa 63 ký tự gồm chữ, số, gạch ngang hay gạch dưới. Đừng dùng tên hệ thống, music, speech, bgm, sfx, mix, reactions hoặc ID chỉ khác nhau về hoa thường. Kiểm âm đầu, cuối, ngắt, số, tên riêng và diễn xuất từng vai. Chia lời quá dài thành nhiều câu nếu nhịp hoặc phát âm chưa đạt.
 - Trước preview, thu lại với cùng `--dict` nếu ban đầu có dùng. Được sửa câu, giọng và thông số của ID thu lại. Khi đổi từ điển, chọn tất cả ID có chuỗi âm vị thay đổi. Câu không đổi âm vị giữ nguyên WAV và thông tin của lần thu gốc. Danh sách ID phải giữ nguyên. Bản thu đang dùng có một dòng log mỗi ID. `calls` và `elapsed` thuộc lệnh gần nhất. `.voice-history/` giữ log cũ cùng WAV và timing đã thay, ngoài gói giao. Nếu đổi giới hạn thời lượng, chọn lại ID đó. Sau khi thu lại, nghe lại, cập nhật phiếu nghe theo hash mới, chạy lại score và QA. Không khôi phục duyệt từ phiên trước.
 - `--align` tạo `<id>.mouth.json` với hash WAV và cue Rhubarb phonetic. Khi retry một câu đã căn miệng, tự căn lại kể cả khi bỏ cờ. Cue chỉ là hình miệng gợi ý. Khi cần lip-sync, tự đối chiếu hình với âm, không suy ra đã đạt mức âm vị. Sau preview chuyển sang revision mới theo [quy trình](../AGENTS.md). Khi cần dùng lại take, sao chép bộ `lines.json`, từ điển, WAV, timing và `voice.json` cùng lịch sử sang vùng làm việc mới trước khi retry. Nếu tiến trình bị ngắt đột ngột, kiểm tra tiến trình, hash và bản lưu trước khi xử lý khóa `.voice-busy`.
+
+## Cười, thở dài và hắng giọng
+
+```json
+[
+  {"id":"ask","voice":"Quỳnh Anh","text":"Cậu giấu kỹ thật! [cười] Thế mà tớ vẫn tìm ra."},
+  {"id":"answer","voice":"Quốc Tuấn","text":"[thở dài] Lại thua rồi.","cueBank":"low"},
+  {"id":"wrap","voice":"Quỳnh Anh","text":"[hắng giọng] Chơi ván nữa nhé?","cueBank":"high"}
+]
+```
+
+- Chỉ dùng `cueMode` và `cueBank` trên câu có tag và có lời. Mặc định `hybrid` tách lời để TTS đọc từng đoạn với cùng giọng, thông số và từ điển. [vocal_cues.py](vocal_cues.py) chọn một trong hai bộ [mẫu CC0](vocal-cues/sources.json), kiểm SHA-256, giải mã và cắt đúng khoảng đã ghi. Chạy local với sáu MP3 trong repo. `auto` lấy trung vị cao độ ước lượng từ lời, chọn `high` từ 165 Hz và `low` cho trường hợp còn lại. Chọn tay khi cần cố định bộ cho một nhân vật.
+- Trước khi cân toàn câu, mục tiêu từng đoạn là −20 LUFS cho lời, −22 cho cười, −23 cho thở dài và hắng giọng. Khi không đo được LUFS, dùng RMS. Nối chéo 18 ms (864 mẫu). Bản thô của câu ghép đã gồm phản ứng. Đọc `cuePlan` và `composition` trong từng take để biết nguồn, mức âm, bộ đã chọn, điểm nối `rawStart` / `rawEnd` tính bằng mẫu trước trim và co thời gian. Kiểm cả `speechFlags` của đoạn lời trước khi thêm đệm. `sound.score` giữ danh sách nguồn cue.
+- Nghe độ hợp giọng, không gian, âm sát chỗ nối và nhịp câu. Mẫu phản ứng do người khác thu. Khi brief cần đúng chất giọng của nhân vật, dùng bản thu phù hợp đã xác minh. Không ghép lặp bằng `reactions`. Dùng `"cueMode":"native"` khi muốn đối chứng với SDK trên cùng câu. Phản ứng do model tự tạo vẫn có thể thành tiếng nói. Khi chuyển bản cũ có tag sang chế độ ghép cần thu lại những câu đó.
 
 ## Hậu kỳ và kiểm tra từng câu
 
@@ -79,7 +121,9 @@ Nếu cần, tạo `phoneme_dict.json` cạnh `lines.json`, ví dụ `{"pixel":"
 | `checks`, `flags` | Độ dài vùng có tiếng, ước lượng nhịp theo đơn vị từ, mức 10 ms đầu và cuối WAV thô, khoảng ngắt lớn nhất. Thông báo ra stderr ngay sau mỗi câu. |
 
 - `FAST_OR_MISSING_WORDS` trên 7 và `SLOW_OR_EXTRA_WORDS` dưới 2 đơn vị/giây là dấu hiệu cần nghe, không đủ xác định thiếu hoặc thêm chữ. Cách đếm tiếng gần đúng theo từ, kém chính xác với tiếng Anh, số và chữ viết tắt. `LONG_PAUSE` khi ngắt từ 750 ms. `HOT_START` và `HOT_END` khi 10 ms biên lớn hơn −38 dBFS. `LOUDNESS_OFFSET` khi lệch mục tiêu hơn 1 LU.
-- Chỉ khi đã có trọng số Whisper đa ngôn ngữ dạng whisper.cpp `.bin` và bộ lọc tương ứng, thêm `--asr-model "đường-dẫn-model.bin"`. FFmpeg chạy CPU, tiếng Việt, không tải gì. Đọc `checks.asr` gồm bản chép lời, hash model và độ giống theo chuỗi từ. Dưới 0,8 ghi `ASR_MISMATCH`. Nếu cờ đã bật nhưng không chạy được, lệnh báo lỗi. Không yêu cầu cài model cho quy trình thường.
+- `EARLY_ONSET` báo khi 10 ms đầu chưa chạm ngưỡng nhưng 20 ms đầu vượt −38 dBFS. Máy có thể chép đúng chữ đã hụt. Dùng cả kiểm biên và [ASR](#asr). Khi bật ASR, `checks.asr` ghi bản chép, SHA-256, độ giống, chênh lệch theo vị trí, cờ, thời gian và `secondOpinion` nếu có. `ASR_FIRST_WORD` đánh dấu khác đầu câu, `ASR_ONSET` khi có thay đổi phụ âm đầu, `ASR_MISSING` thiếu, `ASR_EXTRA` thừa, `ASR_WORD_CHANGE` thay từ, `ASR_MISMATCH` khi độ giống dưới 0,8. Độ giống từ không đo được độ tự nhiên hoặc trọng âm.
+- `voice.json.preflight` luôn có `flaggedIds`, `retryCandidates`, `transcribedIds` và `listeningRequired`. `--suggest-retry` chỉ in thêm ID ưu tiên nghe. Biên bất thường, mất phụ âm đầu, chèn/xóa từ, chênh số từ lớn khi thay cụm, bản chép rỗng hoặc điểm dưới 0,5 có thể dẫn tới gợi ý. Khác một từ quan trọng có thể chỉ có cờ. Không tự sửa lời hay cấp PASS. Khi không chạy ASR, danh sách vẫn dùng kiểm biên.
+- Vẫn nhận `--asr-model "đường-dẫn-model.bin"` với whisper.cpp đa ngôn ngữ cục bộ và bộ lọc whisper của FFmpeg. Truyền lại đường dẫn khi retry. Cả ba lựa chọn đều dừng nếu không có model hoặc runtime đã yêu cầu.
 - Nghe cả đầu câu, đuôi câu và khoảng chuyển. So trực tiếp với bản thô khi có cảnh báo. Không đổi cảnh báo thành kết luận tự động. Khi lỗi, dùng `--retry` trước preview hoặc revision mới về sau.
 
 ## Đặt lời vào hình và làm phụ đề
@@ -133,6 +177,14 @@ Trong `scene.frame`, truyền hình hiện tại và giây từ đầu phim cho 
 
 Sau khi tính score, duyệt preview, render, QA, nghe và xem master, review, gate rồi deliver nội bộ theo [quy trình](../AGENTS.md).
 
+## Nghe trong VS Code
+
+Dùng Python video, NumPy, SciPy và FFmpeg có libmp3lame. Từ gốc project chạy `python -B v2/audio_preview.py "đường-dẫn/master.mp4"`. Có thể thêm `--out "runs/v2/duyet/ten-rieng.mp4"` ngoài thư mục master và các gói giao. Mặc định là `runs/v2/audio-previews/<SHA-256 master>/listen-mp3.mp4`. Mở tệp in ra bằng trình phát video của editor.
+
+[audio_preview.py](audio_preview.py) nhận H.264 + AAC 48 kHz mono hoặc stereo có tiếng. Sao luồng hình, đổi riêng audio sang MP3 stereo 192 kb/s, so hash hình, thời gian, lệch sóng tối đa 2 ms, tương quan trên 0,95 cho mỗi kênh có tín hiệu và kiểm lại hash master. Đường dẫn đã có file sẽ được xác minh, không ghi đè. Dùng tên mới nếu khác bản. Bản nghe có nén lại, không dùng làm nguồn phối, kiểm master hoặc giao thay master. Khả năng phát phụ thuộc codec của editor cụ thể.
+
+Trên VS Code 1.151.1 đã thử, trình phát mặc định không tự chạy. Khi bật `mediaPreview.video.autoPlay`, trình xem tích hợp tạo thẻ video có `autoplay muted`. Nếu thanh phát đang hiện loa tắt, bật tiếng bằng điều khiển của trình phát. Tạo bản MP3 chỉ xử lý phần thiếu codec. Công cụ không thay đổi cấu hình hoặc âm lượng của người dùng.
+
 ## Thư viện giọng riêng
 
 Chỉ dùng mẫu đã xác minh cho đúng người nói, đúng phạm vi và có quyền sao giọng. Không suy ra đồng ý từ việc có file hay giấy phép phát lại. Clip rõ, một giọng, không nhạc, dài tối đa 8 giây, mono hoặc stereo, ưu tiên WAV. Lưu mẫu và metadata ngoài job bàn giao. Kiểm hash bằng `Get-FileHash -Algorithm SHA256`. Tài liệu JSON cần tất cả trường dưới đây.
@@ -151,6 +203,10 @@ Chỉ dùng mẫu đã xác minh cho đúng người nói, đúng phạm vi và 
 & $tts -B $tool --list
 ```
 
+Với người thật, chọn một đoạn liền 5–8 giây, đủ âm đầu cuối, ít vang, giọng tự nhiên, không nhạc hay người nói khác. Nghe trước, giữ bản gốc riêng. Khi trích đoạn, ghi hash gốc, mốc cắt, hash đoạn dùng và bằng chứng đồng ý sao giọng. Giấy phép bộ dữ liệu không tự chứng minh đồng ý. Kiểm đúng người nói và ngôn ngữ, không dùng `synthetic-test` cho giọng người.
+
+Bước `speaker-permission` trộn về mono, khử thành phần DC, tìm biên bằng cửa 10 ms ở −40 dB so với RMS lớn nhất, giữ đệm tới 120 ms hai bên, chỉnh vùng có tiếng về khoảng −20 dBFS RMS, tăng tối đa 20 dB và chặn đỉnh ở 0,85. Hồ sơ ghi `conditioning` cùng hash PCM tạm. Xem lại mẫu khi có `SHORT_REFERENCE`, `POSSIBLE_CLIPPING` hoặc `CHECK_NOISE_OR_CONTINUOUS_SPEECH`. Mặc định dùng denoiser ONNX. Chỉ thêm `--no-denoise` vào lệnh enroll cho bản đã nghe xác nhận sạch. Đối chiếu ít nhất hai câu mới với gốc, nghe dấu, phụ âm, hơi và nhịp trước khi phối chung.
+
 Trong `lines.json` đặt `"voice":"Vai A"`. Bộ lưu riêng [voice_profiles.py](voice_profiles.py) giữ vector, mã âm thanh, thời điểm, checksum và metadata trong `runs/local-acting/private-voices/`. Không sửa `lib/vieneu/assets/voices_v3_turbo.json`. Mỗi tên chỉ enroll một lần. Giữ hồ sơ riêng tư như dữ liệu giọng nói, giới hạn truy cập trên máy và không đưa vào Git, log công khai hay gói video. CLI kiểm khai báo và hash, người vận hành phải đối chiếu căn cứ thật. Dừng dùng khi rút đồng ý. Gói nội bộ không tự cho phép công bố.
 
-Kiểm hợp đồng từ gốc repo bằng `python -B v2/test_local_voice.py -v` và `python -B v2/test_dialogue.py -v` với Python video cùng FFmpeg. Các test này chạy không cần trọng số. Muốn kết luận về chất lượng giọng phải nghe thêm WAV thật và MP4.
+Chạy `python -B -m unittest discover -s v2 -p "test_*.py" -v` từ gốc repo với Python video và FFmpeg. [Bằng chứng và giới hạn](VOICE-VERIFICATION.md) tách kết quả nghe Anh → Việt khỏi Việt → Việt chưa kiểm chứng. Unit test không đánh giá chất lượng diễn xuất.

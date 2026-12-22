@@ -1,0 +1,26 @@
+{
+  "repo": "quinguyen1502/phowhisper-salony-onnx",
+  "revision": "8cfe14fb3b5b461f9fce0dcd6511d76ddd8ec8a7",
+  "license": "BSD-3-Clause",
+  "runtime": "sherpa-onnx",
+  "version": "2.0.4",
+  "archive": {
+    "name": "phowhisper-small-onnx.tar.gz",
+    "bytes": 293526794,
+    "sha256": "dc9c4a02abc4f13b867538bed2b7a02dc56b7931017029b5b0ebf6bbf5508dc0"
+  },
+  "files": {
+    "phowhisper-small-decoder.int8.onnx": {
+      "bytes": 262200764,
+      "sha256": "cb17d87a2cb39286ff2a949cf2e4cf4046333b758214bcba6d38f942ff7b632e"
+    },
+    "phowhisper-small-encoder.int8.onnx": {
+      "bytes": 112413422,
+      "sha256": "8ce32321ba7ee5e4313984758435376b711faec7016a0a902a0cb47986a20a32"
+    },
+    "phowhisper-small-tokens.txt": {
+      "bytes": 816730,
+      "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+    }
+  }
+}

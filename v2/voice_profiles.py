@@ -76,7 +76,41 @@ def library(folder, presets, pins, selected=None):
     return result
 
 
-def enroll(tts, folder, name, audio, meta, pins, occupied):
+def prepare_reference(wave, rate):
+    """Condition a human take without selecting or stitching different utterances."""
+    import numpy as np
+    x = np.asarray(wave, dtype=float)
+    need(x.ndim == 2 and x.shape[1] in (1, 2) and 0 < len(x) <= 8 * rate
+         and np.isfinite(x).all(), 'reference shape or duration')
+    mono = x.mean(axis=1)
+    mono -= mono.mean()
+    peak = float(np.max(abs(mono)))
+    need(peak > .001, 'silent or phase-cancelled reference')
+    hop = max(1, round(.01 * rate))
+    frames = np.pad(mono, (0, -len(mono) % hop)).reshape(-1, hop)
+    rms = np.sqrt(np.mean(frames ** 2, axis=1))
+    # A conservative relative gate for edits, a separate gate for speech gain.
+    active = np.flatnonzero(rms > rms.max() * .01)
+    guard = round(.12 * rate)
+    left = max(0, int(active[0]) * hop - guard)
+    right = min(len(mono), (int(active[-1]) + 1) * hop + guard)
+    level = float(np.sqrt(np.mean(rms[rms >= rms.max() * .1] ** 2)))
+    gain = min(.1 / level, .85 / peak, 10.)
+    prepared = (mono[left:right] * gain).astype(np.float32)
+    warnings = []
+    if len(prepared) < 5 * rate:
+        warnings.append('SHORT_REFERENCE')
+    if np.max(abs(x)) >= .999:
+        warnings.append('POSSIBLE_CLIPPING')
+    if np.percentile(rms, 10) > .1 * level:
+        warnings.append('CHECK_NOISE_OR_CONTINUOUS_SPEECH')
+    return prepared, dict(rate=rate, channels=x.shape[1], removedHead=left, removedTail=len(mono)-right,
+                          guardMs=120, activeRmsDbfs=round(float(20*np.log10(level)), 2),
+                          gainDb=round(float(20*np.log10(gain)), 2), peak=round(float(abs(prepared).max()), 5),
+                          samples=len(prepared), warnings=warnings)
+
+
+def enroll(tts, folder, name, audio, meta, pins, occupied, *, denoise=True):
     """Encode once and persist speaker vector + codec codes, never the input audio."""
     import numpy as np
     import soundfile as sf
@@ -85,11 +119,11 @@ def enroll(tts, folder, name, audio, meta, pins, occupied):
     need(key not in {name_key(n) for n in occupied}, 'voice name already in use')
     check_source(meta)
     need(audio.is_file() and sha(audio) == meta['sha256'], 'wrong reference audio')
-    need(tts.engine.denoiser is not None, 'ONNX denoiser unavailable')
+    need(not denoise or tts.engine.denoiser is not None, 'ONNX denoiser unavailable')
     limit = 8  # v3 Turbo would silently truncate a longer reference
     info = sf.info(audio)
     need(0 < info.duration <= limit and info.channels in (1, 2), 'reference must be at most 8 seconds, mono or stereo')
-    wav, _ = sf.read(audio, dtype='float32', always_2d=True)
+    wav, rate = sf.read(audio, dtype='float32', always_2d=True)
     need(np.isfinite(wav).all() and np.max(abs(wav.mean(axis=1))) > .001, 'silent or invalid reference')
     need(not folder.is_symlink(), 'private voice library link')
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -98,9 +132,18 @@ def enroll(tts, folder, name, audio, meta, pins, occupied):
     # Keep even the SDK's trimmed temporary reference inside this private directory.
     old = {k: os.environ.get(k) for k in ('HOME', 'USERPROFILE')}
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        reference = audio.resolve()
+        conditioning = None
+        if meta['consent']['basis'] == 'speaker-permission':
+            prepared, conditioning = prepare_reference(wav, rate)
+            reference = Path(tmp).resolve() / 'conditioned.wav'
+            sf.write(reference, prepared, rate, subtype='PCM_16')
+            conditioning['sha256'] = sha(reference)
+            for warning in conditioning['warnings']:
+                print('Reference:', warning)
         try:
             os.environ.update({k: str(Path(tmp).resolve()) for k in old})
-            speaker, codes = tts.encode_reference(str(audio.resolve()), denoise=True)
+            speaker, codes = tts.encode_reference(str(reference), denoise=denoise)
         finally:
             for k, value in old.items():
                 if value is None:
@@ -108,9 +151,11 @@ def enroll(tts, folder, name, audio, meta, pins, occupied):
                 else:
                     os.environ[k] = value
         need(sha(audio) == meta['sha256'], 'reference changed during enrollment')
-        profile = dict(name=name, reference=meta, model=pins, sdk='3.8.7', denoise=True,
+        profile = dict(name=name, reference=meta, model=pins, sdk='3.8.7', denoise=denoise,
                        enrolledAt=datetime.now(timezone.utc).isoformat(), seconds=info.duration,
                        speaker_emb=speaker.tolist(), codes=codes.tolist())
+        if conditioning:
+            profile['conditioning'] = conditioning
         vectors(profile)
         profile['checksum'] = fingerprint(profile)
         staged = Path(tmp) / 'profile.json'

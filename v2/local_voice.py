@@ -1,4 +1,4 @@
-"""Record Vietnamese dialogue locally with VieNeu-TTS v3 Turbo. Only --fetch uses the network."""
+"""Record Vietnamese dialogue locally. Only explicit --fetch / --fetch-asr use the network."""
 import argparse
 import math
 import os
@@ -155,23 +155,42 @@ def timing(wav):
     return sha(dest)
 
 
-def synthesize(tts, text, voice, params, overrides, path):
+def spoken_phones(text, overrides, cues):
+    if not cues or cues['mode'] == 'native':
+        return pronunciations(text, overrides)
+    from vocal_cues import split
+    chunks = [pronunciations(s, overrides) for kind, s in split(text) if kind == 'speech']
+    return dict(phonemes=[p for item in chunks for p in item['phonemes']],
+                dictionaryChanged=any(item['dictionaryChanged'] for item in chunks))
+
+
+def synthesize(tts, text, voice, params, overrides, path, cues=None):
     import numpy as np
     from scipy.io import wavfile
     # In 3.8.7 this guard is an engine property, NOT an infer() keyword.
     sampling = params.copy()
     original = tts.engine.babble_retries
+    extra = {}
+
+    def speak(phrase):
+        result = tts.infer(phrase, voice=voice, phoneme_dict=overrides or None, **sampling)
+        need(result.ndim == 1 and result.size and np.isfinite(result).all(), 'invalid take ' + path.name)
+        need(np.max(abs(result)) > .001, 'silent take ' + path.name)
+        return result
+
     try:
         tts.engine.babble_retries = sampling.pop('babble_retries')
-        x = tts.infer(text, voice=voice, phoneme_dict=overrides or None, **sampling)
+        if cues and cues['mode'] == 'hybrid':
+            from vocal_cues import compose
+            x, extra['composition'] = compose(text, cues, speak)
+        else:
+            x = speak(text)
     finally:
         tts.engine.babble_retries = original
-    need(x.ndim == 1 and x.size and np.isfinite(x).all(), 'invalid take ' + path.name)
     peak = float(np.max(np.abs(x)))
-    need(peak > .001, 'silent take ' + path.name)
     pcm = np.rint((x / peak) * 24000).astype(np.int16)
     wavfile.write(path, 48000, pcm)
-    return dict(samples=len(pcm), sha256=sha(path), sourcePeak=peak, pcmPeak=int(np.abs(pcm).max()))
+    return dict(samples=len(pcm), sha256=sha(path), sourcePeak=peak, pcmPeak=int(np.abs(pcm).max()), **extra)
 
 
 def previous(lines, pins, retry):
@@ -230,6 +249,8 @@ def publish(stage, archive):
 def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, start=None, asr=None):
     from studio import attempt
     from mastering import master
+    from vocal_cues import plan as cue_plan
+    from voice_asr import BUILTIN, MODELS, VietASR, suggestions
     start = time.monotonic() if start is None else start
     need(not any(Path(p).exists() for p in ('preview.json', 'approval.json', 'revision.json', 'master.mp4',
                                            'manifest.json')), 'record in a fresh working revision before preview')
@@ -239,6 +260,15 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
         lines = read(SCRIPT)
         validate(lines, set(presets) | set(private), retry)
         old, existing = previous(lines, pins, retry)
+        previous_checks = [t.get('checks', {}).get('asr', {}) for t in existing.values()]
+        if asr is None and any(previous_checks):
+            need(all(not a or a.get('engine') == 'sherpa-onnx CPU' for a in previous_checks),
+                 'repeat --asr-model for a retake with external weights')
+            modes = {a.get('mode', BUILTIN) for a in previous_checks if a}
+            need(len(modes) == 1, 'repeat --asr-model for mixed ASR modes')
+            asr = modes.pop()
+        if str(asr) in MODELS:
+            asr = VietASR(str(asr))
         need(not DICT.is_symlink(), 'linked job dictionary')
         files = {'shared': shared, 'job': DICT if DICT.exists() else None}
         digests = {k: sha(p) for k, p in files.items() if p}
@@ -254,17 +284,19 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
             voice, receipt = private.get(name, (name, dict(type='preset', bank=PRESET_SHA)))
             params = controls(row)
             mapping = defaults | dictionary(row.get('phoneme_dict', {}))
-            signature = fingerprint([name, receipt, text, params, mapping])
+            cues = cue_plan(row)
+            base = [name, receipt, text, params]
+            signature = fingerprint(base + [mapping] + ([cues] if cues else []))
             prev = existing.get(key, {})
             if retry and key not in retry:
                 need(prev.get('maxSamples') == window(row)[1], 'changed duration, retry ' + key)
                 if 'input' not in prev:  # upgrade an original preset-only log on an unchanged script
-                    need(old['script'] == script and name in presets and name == prev['voice']
+                    need(not cues and old['script'] == script and name in presets and name == prev['voice']
                          and params == DEFAULTS and not mapping, 'legacy input changed, retry ' + key)
                 elif prev['input'] != signature:
                     # A dictionary edit elsewhere is harmless only if the actual phone stream is unchanged.
-                    original = fingerprint([name, receipt, text, params, prev.get('phoneme_dict', {})])
-                    need(prev['input'] == original and prev.get('phonemes') == pronunciations(text, mapping)['phonemes'],
+                    original = fingerprint(base + [prev.get('phoneme_dict', {})] + ([cues] if cues else []))
+                    need(prev['input'] == original and prev.get('phonemes') == spoken_phones(text, mapping, cues)['phonemes'],
                          'changed input, retry ' + key)
                 takes.append(dict(prev, id=key, input=prev.get('input', signature), text=text))
                 continue
@@ -274,7 +306,9 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
                 print('WARNING:', message, file=sys.stderr, flush=True)
                 notes.append(message)
             take = dict(id=key, path=key + '.wav', voice=name, source=receipt, text=text, input=signature, speed=1,
-                        settings=params, phoneme_dict=mapping, warnings=notes, **pronunciations(text, mapping))
+                        settings=params, phoneme_dict=mapping, warnings=notes, **spoken_phones(text, mapping, cues))
+            if cues:
+                take['cuePlan'] = cues
             takes.append(take)
             plans.append((take, row, voice, align or 'alignment' in prev))
         if any(plan[-1] for plan in plans):
@@ -282,8 +316,13 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
         for take, row, voice, do_align in plans:
             path = stage / take['path']
             raw = path.with_suffix('.raw.wav')
-            take.update(synthesize(tts, row['text'], voice, take['settings'], take['phoneme_dict'], raw))
+            take.update(synthesize(tts, row['text'], voice, take['settings'], take['phoneme_dict'], raw,
+                                   take.get('cuePlan')))
             take.update(master(raw, path, row, asr))
+            if 'composition' in take:
+                for edge in take['composition']['speechFlags']:
+                    if edge not in take['flags']:
+                        take['flags'].append(edge)
             for flag in take['flags']:
                 print(f"PRE-QA {take['id']} · {flag} · listen before mixing", file=sys.stderr, flush=True)
             if do_align:
@@ -303,31 +342,46 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
         log.update(takeSchema=1, sha256=takes[0]['sha256'], takes=takes, rate=48000, channels=1, format='int16',
                    model=pins, lock=sha(LOCK), script=script, dictionaries=digests, history=history,
                    provider='CPUExecutionProvider', inferenceThreads=4, offline=True)
+        log['preflight'] = suggestions(takes)
+        log['preflight']['transcribedIds'] = [t['id'] for t in takes if 'asr' in t.get('checks', {})]
+        if isinstance(asr, VietASR):
+            log['preflight']['asrInitMs'] = asr.init_ms
         save(stage / LOG, log)
         publish(stage, archive)
 
 
 def main():
+    from voice_asr import BUILTIN, MODELS, WITH_PHO, verify, verify_pho
     cli = argparse.ArgumentParser(description=__doc__)
     group = cli.add_mutually_exclusive_group()
     group.add_argument('--fetch', action='store_true', help='download missing pinned models, including cloning')
+    group.add_argument('--fetch-asr', nargs='?', const=BUILTIN, choices=MODELS,
+                       help='download and verify pinned Vietnamese ASR files, optionally with a second opinion')
     group.add_argument('--list', action='store_true', help='list presets and private voices')
     group.add_argument('--enroll', metavar='NAME', help='create an internal private profile from authorized audio')
     cli.add_argument('--reference', type=Path, help='reference clip for --enroll, up to 8 seconds')
     cli.add_argument('--source', type=Path, help='source and consent JSON for --enroll')
+    cli.add_argument('--no-denoise', action='store_true', help='only for a verified clean enrollment reference')
     cli.add_argument('--dict', dest='shared', type=Path, help='dictionary merged before job and line entries')
     cli.add_argument('--align', action='store_true', help='also write Rhubarb timing for new takes')
-    cli.add_argument('--asr-model', type=Path, help='optional local multilingual whisper.cpp .bin for a CPU cross-check')
+    cli.add_argument('--asr-model', type=Path, help='viet-asr, viet-asr+pho (pinned CPU) or a local whisper.cpp .bin')
+    cli.add_argument('--suggest-retry', action='store_true', help='print priority take IDs to check before retaking')
     cli.add_argument('--retry', action='extend', nargs='+', default=[], metavar='ID', help='replace selected takes only')
     args = cli.parse_args()
     if args.enroll is not None:
         if not args.enroll or not args.source or not args.reference:
             cli.error('--enroll NAME requires --source and --reference')
-    elif args.source or args.reference:
-        cli.error('--source and --reference require --enroll')
-    if (args.list or args.fetch or args.enroll) and (args.retry or args.align or args.shared or args.asr_model):
-        cli.error('--align, --dict, --asr-model and --retry are for recording only')
-    if args.asr_model and not args.asr_model.is_file():
+    elif args.source or args.reference or args.no_denoise:
+        cli.error('--source, --reference and --no-denoise require --enroll')
+    if (args.list or args.fetch or args.fetch_asr or args.enroll) and (
+            args.retry or args.align or args.shared or args.asr_model or args.suggest_retry):
+        cli.error('--align, --dict, --asr-model, --suggest-retry and --retry are for recording only')
+    if args.fetch_asr:
+        print(verify(fetch=True))
+        if args.fetch_asr == WITH_PHO:
+            print(verify_pho(fetch=True))
+        return
+    if args.asr_model and str(args.asr_model) not in MODELS and not args.asr_model.is_file():
         cli.error('supply existing local --asr-model weights')
     start = time.monotonic()
     pins = verify_models(args.fetch, bool(args.enroll))
@@ -352,7 +406,8 @@ def main():
                 print(name)
                 print(f'Private voice · internal only · {name}', file=sys.stderr)
         elif args.enroll:
-            digest = enroll(tts, PRIVATE, args.enroll, args.reference, read(args.source), pins, presets | set(private))
+            digest = enroll(tts, PRIVATE, args.enroll, args.reference, read(args.source), pins,
+                            presets | set(private), denoise=not args.no_denoise)
             print('Enrolled', args.enroll, digest)
         else:
             busy = Path('.voice-busy')
@@ -360,6 +415,9 @@ def main():
             try:
                 record(tts, presets, private, pins, retry=args.retry, align=args.align, shared=args.shared, start=start,
                        asr=args.asr_model)
+                if args.suggest_retry:
+                    ids = read(LOG)['preflight']['retryCandidates']
+                    print('Listen first. Suggested retakes:', '--retry ' + ' '.join(ids) if ids else 'none')
             finally:
                 busy.rmdir()
     finally:

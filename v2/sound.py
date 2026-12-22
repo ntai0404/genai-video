@@ -437,8 +437,18 @@ def score(plan, *, creator, authored, review='listening.json', **options):
         paths = [take['path']]
         if 'raw' in take:
             paths.append(take['raw']['path'])
+        reactions = [seg['source'] for seg in take.get('composition', {}).get('segments', []) if 'source' in seg]
+        if reactions:
+            source += ' / hybrid speech with CC0 cues'
         for path in paths:
-            register(path, 'audio', source, 'generated')
+            mastered = reactions and path == take['path']
+            register(path, 'audio', source, 'derived' if mastered else 'generated')
+            if reactions:
+                rights[path].update(cueSources=reactions, credit=creator + ' / ' + ', '.join(
+                    r['publisher'] for r in reactions), rightsEvidence='voice.json / ' + key + ' / composition')
+            if mastered:
+                rights[path].update(parent=take['raw']['path'], parentHash=take['raw']['sha256'],
+                                    operation='master')
         if 'alignment' in take:
             path = key + '.mouth.json'
             register(path, 'support', read(path)['engine'] + ' / ' + take['sha256'], 'generated')

@@ -1,0 +1,90 @@
+{
+  "high": {
+    "laugh": {
+      "path": "151223.mp3",
+      "sha256": "851fb7e81dad4152734b199eae6eb32950c780e57e7630d645c9b0772b9c4ee3",
+      "bytes": 28544,
+      "source": "https://freesound.org/people/OwlStorm/sounds/151223/",
+      "publisher": "OwlStorm",
+      "download": "https://cdn.freesound.org/previews/151/151223_140737-hq.mp3",
+      "license": "CC0-1.0",
+      "acquiredAt": "2026-12-22T02:11:07.211487+00:00",
+      "trimMs": [
+        0,
+        1135
+      ]
+    },
+    "sigh": {
+      "path": "663651.mp3",
+      "sha256": "8017681a1b65f97ced98ff339fc6be87c38cad7dd19176e5b68f218585dd64a1",
+      "bytes": 34896,
+      "source": "https://freesound.org/people/monsterthing/sounds/663651/",
+      "publisher": "monsterthing",
+      "download": "https://cdn.freesound.org/previews/663/663651_6113906-hq.mp3",
+      "license": "CC0-1.0",
+      "acquiredAt": "2026-12-22T02:11:38.207422+00:00",
+      "trimMs": [
+        225,
+        1910
+      ]
+    },
+    "throat": {
+      "path": "822496.mp3",
+      "sha256": "90b20c634b68b85a777d008c5769f71250f64c637744bba6c9fe26e5064c887f",
+      "bytes": 67776,
+      "source": "https://freesound.org/people/soumen59/sounds/822496/",
+      "publisher": "soumen59",
+      "download": "https://cdn.freesound.org/previews/822/822496_5902819-hq.mp3",
+      "license": "CC0-1.0",
+      "acquiredAt": "2026-12-22T02:11:45.825967+00:00",
+      "trimMs": [
+        680,
+        1840
+      ]
+    }
+  },
+  "low": {
+    "laugh": {
+      "path": "458101.mp3",
+      "sha256": "98050d7d4028ba5ea114082867fff2befdffc212142b7dfb6e65454b8670fc6c",
+      "bytes": 21963,
+      "source": "https://freesound.org/people/hsmith1986/sounds/458101/",
+      "publisher": "hsmith1986",
+      "download": "https://cdn.freesound.org/previews/458/458101_6799967-hq.mp3",
+      "license": "CC0-1.0",
+      "acquiredAt": "2026-12-22T02:14:04.299228+00:00",
+      "trimMs": [
+        60,
+        980
+      ]
+    },
+    "sigh": {
+      "path": "318088.mp3",
+      "sha256": "db9afdea908087c845d7bddb7d2f4d38e280f1c222c4e99a419c6a52a7865f91",
+      "bytes": 63868,
+      "source": "https://freesound.org/people/Drkvixn91/sounds/318088/",
+      "publisher": "Drkvixn91",
+      "download": "https://cdn.freesound.org/previews/318/318088_5057106-hq.mp3",
+      "license": "CC0-1.0",
+      "acquiredAt": "2026-12-22T02:13:57.832762+00:00",
+      "trimMs": [
+        5,
+        1710
+      ]
+    },
+    "throat": {
+      "path": "704174.mp3",
+      "sha256": "592800651a4f846768d8bc72366749c59c91e9caa5b298c17060ef0395102ef4",
+      "bytes": 13776,
+      "source": "https://freesound.org/people/magicjoshua/sounds/704174/",
+      "publisher": "magicjoshua",
+      "download": "https://cdn.freesound.org/previews/704/704174_6893335-hq.mp3",
+      "license": "CC0-1.0",
+      "acquiredAt": "2026-12-22T02:11:43.744271+00:00",
+      "trimMs": [
+        145,
+        780
+      ]
+    }
+  }
+}
