@@ -6,3 +6,9 @@
 /pho-lock.json text eol=lf
 /vocal-cues/*.json text eol=lf
 /vocal-cues/*.mp3 binary
+/kokoro-lock.json text eol=lf
+/acting-lock.json text eol=lf
+/kaggle-voice-requirements.txt text eol=lf
+/vocal-cues/*.wav binary
+/voice-anchors/*.wav binary
+/voxcpm2-build/*.diff -text whitespace=-blank-at-eol,cr-at-eol

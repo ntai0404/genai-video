@@ -1,5 +1,6 @@
-"""Record Vietnamese dialogue locally. Only explicit --fetch / --fetch-asr use the network."""
+"""Record multilingual takes offline. Downloads require --fetch, remote acting requires two opt-ins."""
 import argparse
+from contextlib import ExitStack
 import math
 import os
 from pathlib import Path
@@ -15,6 +16,7 @@ from uuid import uuid4
 from contracts import local, need, read, save, sha
 from dialogue import caption_text, window
 from voice_profiles import enroll, fingerprint, library
+import voice_engines as engines
 
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT / 'runs/local-acting'
@@ -34,24 +36,39 @@ LOG = Path('voice.json')
 HISTORY = Path('.voice-history')
 
 
-def verify_models(fetch=False, cloning=False):
+def model_path(repo, rev, name):
+    base = local(HUB, 'models--' + repo.replace('/', '--'))
+    return local(base, f'snapshots/{rev}/{name}')
+
+
+def choose_precision(requested=None):
+    need(requested in (None, 'int8', 'fp32'), 'unknown VieNeu precision')
+    if requested:
+        return requested
+    rows = [r for r in read(LOCK) if r[2].startswith('onnx_int8/')]
+    # An incomplete download is not an INT8 installation. A complete but corrupt one must fail verification.
+    return 'int8' if rows and all(model_path(*r[:3]).is_file() for r in rows) else 'fp32'
+
+
+def verify_models(fetch=False, cloning=False, precision=None):
+    precision = choose_precision(precision)
+    if precision == 'int8':
+        need(any(r[2].startswith('onnx_int8/') for r in read(LOCK)), 'INT8 lock missing')
     pins = {}
     for repo, rev, name, size, digest in read(LOCK):
+        if not fetch and ((name.startswith('onnx_int8/') and precision != 'int8')
+                          or (name.startswith('onnx_update/') and precision != 'fp32')):
+            continue
         base = local(HUB, 'models--' + repo.replace('/', '--'))
-        dest = local(base, f'snapshots/{rev}/{name}')
+        dest = model_path(repo, rev, name)
         if not dest.exists() and not dest.is_symlink():
             # Existing preset-only caches can be used before the next --fetch.
             if not fetch and not cloning and name in ('denoiser.onnx', 'speaker_encoder.onnx'):
                 continue
             need(fetch, f'missing {name} (run --fetch)')
-            dest.parent.mkdir(exist_ok=True, parents=True)
-            with tempfile.TemporaryDirectory(dir=dest.parent) as folder:
-                part = Path(folder) / 'download'
-                sp.run(['curl.exe', '--proto', '=https', '--proto-redir', '=https', '-fsSL', '--retry', '2',
-                        f'https://huggingface.co/{repo}/resolve/{rev}/{name}', '-o', part], check=True)
-                need(part.stat().st_size == size and sha(part) == digest, name + ' download')
-                part.rename(dest)
-        need(dest.is_file() and dest.stat().st_size == size and sha(dest) == digest, name + ' model')
+            engines.download(f'https://huggingface.co/{repo}/resolve/{rev}/{name}', dest,
+                             dict(bytes=size, sha256=digest))
+        engines.checked(dest, dict(bytes=size, sha256=digest))
         ref = base / 'refs/main'
         if fetch and not ref.exists():
             ref.parent.mkdir(exist_ok=True)
@@ -61,16 +78,26 @@ def verify_models(fetch=False, cloning=False):
     return pins
 
 
-def load_tts():
+def offline_vieneu():
     os.environ.update(HF_HOME=str(ROOT / 'cache'), HF_HUB_CACHE=str(HUB), HUGGINGFACE_HUB_CACHE=str(HUB),
                       HF_HUB_OFFLINE='1', HF_HUB_DISABLE_TELEMETRY='1', TRANSFORMERS_OFFLINE='1',
                       OMP_NUM_THREADS='4')
-    sys.path.insert(0, str(LIB))
+    if str(LIB) not in sys.path:
+        sys.path.insert(0, str(LIB))
     from importlib.metadata import version
     need(version('vieneu') == '3.8.7', 'VieNeu package version')
-    need(sha(LIB / 'vieneu/assets/voices_v3_turbo.json') == PRESET_SHA, 'modified SDK voice bank')
+    bank = LIB / 'vieneu/assets/voices_v3_turbo.json'
+    need(sha(bank) == PRESET_SHA, 'modified SDK voice bank')
+    return bank
+
+
+def load_tts(precision='fp32'):
+    offline_vieneu()
     from vieneu import Vieneu
-    tts = Vieneu(mode='v3turbo', backend='onnx', device='cpu', threads=4)
+    folder = 'onnx_int8' if precision == 'int8' else 'onnx_update'
+    repo, rev, *_ = next(r for r in read(LOCK) if r[2].startswith(folder + '/'))
+    tts = Vieneu(mode='v3turbo', backend='onnx', device='cpu', threads=4, precision=precision,
+                 onnx_dir=str(model_path(repo, rev, folder)))
     need(tts.sample_rate == 48000 and tts.backend == 'onnx'
          and tts.engine.sess_pre.get_providers() == ['CPUExecutionProvider'], 'expected ONNX CPU 48 kHz')
     return tts
@@ -131,9 +158,18 @@ def validate(lines, presets, retry=()):
              and not Path(key).is_reserved(), 'take id')
         need(key.lower() not in ids | {'bgm', 'music', 'sfx', 'speech', 'mix', 'reactions'}, 'duplicate or reserved take')
         ids.add(key.lower())
-        need(isinstance(row.get('voice'), str) and row['voice'] in presets, 'unknown voice for ' + key)
+        engine = row.get('engine', 'vieneu')
+        need(engine in engines.ENGINES, 'unknown engine for ' + key)
+        need(isinstance(row.get('voice'), str) and row['voice'].strip(), 'voice for ' + key)
         need(isinstance(row.get('text'), str) and row['text'].strip(), 'line')
+        need('precision' not in row, 'set VieNeu --precision on the command line')
         controls(row)
+        if engine == 'vieneu':
+            need(row['voice'] in presets, 'unknown voice for ' + key)
+            need(row.get('kaggle', False) is False and 'instruct' not in row, 'VieNeu is local without instruct')
+        else:
+            need(not (set(DEFAULTS) | {'phoneme_dict'}).intersection(row), 'VieNeu-only controls on ' + key)
+            engines.describe(row)
         window(row)
         caption_text(row)
         for suffix in ('.wav', '.raw.wav', '.mouth.json'):
@@ -164,40 +200,49 @@ def spoken_phones(text, overrides, cues):
                 dictionaryChanged=any(item['dictionaryChanged'] for item in chunks))
 
 
-def synthesize(tts, text, voice, params, overrides, path, cues=None):
+def raw_take(text, path, cues, generate):
     import numpy as np
     from scipy.io import wavfile
-    # In 3.8.7 this guard is an engine property, NOT an infer() keyword.
-    sampling = params.copy()
-    original = tts.engine.babble_retries
-    extra = {}
 
     def speak(phrase):
-        result = tts.infer(phrase, voice=voice, phoneme_dict=overrides or None, **sampling)
+        result = generate(phrase)
         need(result.ndim == 1 and result.size and np.isfinite(result).all(), 'invalid take ' + path.name)
         need(np.max(abs(result)) > .001, 'silent take ' + path.name)
         return result
 
-    try:
-        tts.engine.babble_retries = sampling.pop('babble_retries')
-        if cues and cues['mode'] == 'hybrid':
-            from vocal_cues import compose
-            x, extra['composition'] = compose(text, cues, speak)
-        else:
-            x = speak(text)
-    finally:
-        tts.engine.babble_retries = original
+    extra = {}
+    if cues and cues['mode'] == 'hybrid':
+        from vocal_cues import compose
+        x, extra['composition'] = compose(text, cues, speak)
+    else:
+        x = speak(text)
     peak = float(np.max(np.abs(x)))
     pcm = np.rint((x / peak) * 24000).astype(np.int16)
     wavfile.write(path, 48000, pcm)
     return dict(samples=len(pcm), sha256=sha(path), sourcePeak=peak, pcmPeak=int(np.abs(pcm).max()), **extra)
 
 
+def synthesize(tts, text, voice, params, overrides, path, cues=None):
+    # In 3.8.7 this guard is an engine property, not an infer() keyword.
+    sampling = params.copy()
+    original = tts.engine.babble_retries
+    try:
+        tts.engine.babble_retries = sampling.pop('babble_retries')
+        return raw_take(text, path, cues, lambda phrase: tts.infer(
+            phrase, voice=voice, phoneme_dict=overrides or None, **sampling))
+    finally:
+        tts.engine.babble_retries = original
+
+
 def previous(lines, pins, retry):
     if not retry:
         return {}, {}
     log = read(LOG)
-    need(log['version'] == VERSION and log['model'] == pins and log['rate'] == 48000, 'different voice engine')
+    # The top-level model pins only describe VieNeu. Adding the first or replacing the last
+    # VieNeu line may change {} ↔ pins, but a retained VieNeu take must still match its model.
+    keep_vi = any(t.get('engine', 'vieneu') == 'vieneu' and Path(t['path']).stem not in retry for t in log['takes'])
+    need((log['version'] == VERSION or log.get('engineSchema') == 1) and log['rate'] == 48000
+         and (log['model'] == pins or (not keep_vi and bool(log['model']) != bool(pins))), 'different voice engine')
     need(len(log['takes']) == len(lines), 'retry cannot add or remove lines')
     ids = {row['id'] for row in lines}
     by_id = {}
@@ -246,7 +291,56 @@ def publish(stage, archive):
         raise
 
 
-def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, start=None, asr=None):
+def render_plans(plans, tts, stage, kaggle):
+    """Validate the entire batch before any transfer. Remote rows cannot include a private profile or cue."""
+    remote = [take for take, *_ in plans if take['settings'].get('kaggle')]
+    need(bool(remote) == kaggle, 'remote acting requires both --kaggle and kaggle:true on selected acting lines')
+    need(not any('cuePlan' in t for t in remote), 'record remote acting without tags, add reactions locally')
+    models = {}
+    for take, *_ in plans:
+        key = take['engine']
+        if key != 'vieneu' and not take['settings'].get('kaggle') and key not in models:
+            models[key] = engines.verify(key)
+    if remote:
+        from voice_kaggle import run
+        results = run(remote)
+
+    # Keep GGUF processes out of the RAM footprint of both ONNX sessions and ASR.
+    # Only the render order changes. Logs, mastering, captions and mix keep script order.
+    def priority(plan):
+        take = plan[0]
+        return {'vieneu': 1, 'kokoro': 2}.get(take['engine'], 0)
+
+    kokoro = None
+    with ExitStack() as resources:
+        for take, row, voice, _ in sorted(plans, key=priority):
+            engine = take['engine']
+            raw = (stage / take['path']).with_suffix('.raw.wav')
+            params = take['settings']
+            cues = take.get('cuePlan')
+            if engine == 'vieneu':
+                if tts is None:
+                    tts = load_tts(take['precision'])
+                    resources.callback(tts.close)
+                take.update(spoken_phones(row['text'], take['phoneme_dict'], cues), lock=sha(LOCK))
+                data = synthesize(tts, row['text'], voice, params, take['phoneme_dict'], raw, cues)
+            else:
+                if engine == 'kokoro' and kokoro is None:
+                    kokoro = engines.kokoro(models[engine])
+
+                def speak(text):
+                    if params['kaggle']:
+                        audio, take['worker'] = results[take['id']]
+                        return audio
+                    if engine == 'kokoro':
+                        return kokoro(text, voice, params)
+                    return engines.acting(engine, models[engine], text, voice, params)
+                data = raw_take(row['text'], raw, cues, speak)
+            take.update(data)
+
+
+def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, start=None, asr=None,
+           precision='fp32', kaggle=False):
     from studio import attempt
     from mastering import master
     from vocal_cues import plan as cue_plan
@@ -267,28 +361,42 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
             modes = {a.get('mode', BUILTIN) for a in previous_checks if a}
             need(len(modes) == 1, 'repeat --asr-model for mixed ASR modes')
             asr = modes.pop()
-        if str(asr) in MODELS:
-            asr = VietASR(str(asr))
+        if not any(row.get('engine', 'vieneu') in ('vieneu', 'voxcpm2') for row in lines):
+            asr = None
         need(not DICT.is_symlink(), 'linked job dictionary')
         files = {'shared': shared, 'job': DICT if DICT.exists() else None}
         digests = {k: sha(p) for k, p in files.items() if p}
         defaults = {}
+        has_vi = any(row.get('engine', 'vieneu') == 'vieneu' for row in lines)
         for path in files.values():
-            if path:
+            if path and has_vi:
                 defaults.update(dictionary(read(path)))
-        warnings = flagged()
+        warnings = flagged() if has_vi else set()
         plans = []
         takes = []
         for row in lines:
             key, name, text = row['id'], row['voice'], row['text']
-            voice, receipt = private.get(name, (name, dict(type='preset', bank=PRESET_SHA)))
-            params = controls(row)
-            mapping = defaults | dictionary(row.get('phoneme_dict', {}))
+            engine = row.get('engine', 'vieneu')
+            prev = existing.get(key, {})
+            unchanged = retry and key not in retry
+            if engine == 'vieneu':
+                voice, receipt = private.get(name, (name, dict(type='preset', bank=PRESET_SHA)))
+                params = controls(row)
+                mapping = defaults | dictionary(row.get('phoneme_dict', {}))
+                bits = prev.get('precision', 'fp32') if unchanged else precision
+                language = 'vi'
+            else:
+                params, receipt = engines.describe(row)
+                voice, mapping = name, {}
+                bits, language = receipt['precision'], params['language']
             cues = cue_plan(row)
+            # Reuse the exact recorded cut on a retained take across cue-library upgrades.
+            if unchanged and cues and cues['mode'] == 'hybrid' and prev.get('cuePlan', {}).get('lock'):
+                cues['lock'] = prev['cuePlan']['lock']
             base = [name, receipt, text, params]
             signature = fingerprint(base + [mapping] + ([cues] if cues else []))
-            prev = existing.get(key, {})
-            if retry and key not in retry:
+            if unchanged:
+                need(prev.get('engine', 'vieneu') == engine, 'changed engine, retry ' + key)
                 need(prev.get('maxSamples') == window(row)[1], 'changed duration, retry ' + key)
                 if 'input' not in prev:  # upgrade an original preset-only log on an unchanged script
                     need(not cues and old['script'] == script and name in presets and name == prev['voice']
@@ -296,29 +404,32 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
                 elif prev['input'] != signature:
                     # A dictionary edit elsewhere is harmless only if the actual phone stream is unchanged.
                     original = fingerprint(base + [prev.get('phoneme_dict', {})] + ([cues] if cues else []))
-                    need(prev['input'] == original and prev.get('phonemes') == spoken_phones(text, mapping, cues)['phonemes'],
+                    need(engine == 'vieneu' and prev['input'] == original and prev.get('phonemes') == spoken_phones(text, mapping, cues)['phonemes'],
                          'changed input, retry ' + key)
-                takes.append(dict(prev, id=key, input=prev.get('input', signature), text=text))
+                takes.append(dict(prev, id=key, input=prev.get('input', signature), text=text,
+                                  engine=engine, precision=bits, language=language))
                 continue
             notes = []
-            if name in warnings:
+            if engine == 'vieneu' and name in warnings:
                 message = f'{key} · {name} † có nguy cơ hụt âm hoặc sai lời. Nghe lại đầu và cuối câu.'
                 print('WARNING:', message, file=sys.stderr, flush=True)
                 notes.append(message)
             take = dict(id=key, path=key + '.wav', voice=name, source=receipt, text=text, input=signature, speed=1,
-                        settings=params, phoneme_dict=mapping, warnings=notes, **spoken_phones(text, mapping, cues))
+                        settings=params, phoneme_dict=mapping, warnings=notes, engine=engine, precision=bits,
+                        language=language, version=VERSION if engine == 'vieneu' else receipt['version'])
             if cues:
                 take['cuePlan'] = cues
             takes.append(take)
             plans.append((take, row, voice, align or 'alignment' in prev))
         if any(plan[-1] for plan in plans):
             need(LIP.is_file() and sha(LIP) == LIP_SHA, 'install pinned Rhubarb first')
-        for take, row, voice, do_align in plans:
+        render_plans(plans, tts, stage, kaggle)
+        if str(asr) in MODELS and any(t['language'] == 'vi' for t, *_ in plans):
+            asr = VietASR(str(asr))
+        for take, row, _, do_align in plans:
             path = stage / take['path']
             raw = path.with_suffix('.raw.wav')
-            take.update(synthesize(tts, row['text'], voice, take['settings'], take['phoneme_dict'], raw,
-                                   take.get('cuePlan')))
-            take.update(master(raw, path, row, asr))
+            take.update(master(raw, path, row, asr if take['language'] == 'vi' else None))
             if 'composition' in take:
                 for edge in take['composition']['speechFlags']:
                     if edge not in take['flags']:
@@ -337,11 +448,23 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
             previous(lines, pins, retry)
             archive = HISTORY / uuid4().hex
             history = history + [dict(replaced=list(retry), previousLog=sha(LOG), archive=archive.as_posix())]
-        log = attempt('local Vietnamese TTS', VERSION, takes[0]['path'],
-                      'Local synthesis only. Listen to each take before mixing.', start, len(plans))
-        log.update(takeSchema=1, sha256=takes[0]['sha256'], takes=takes, rate=48000, channels=1, format='int16',
-                   model=pins, lock=sha(LOCK), script=script, dictionaries=digests, history=history,
-                   provider='CPUExecutionProvider', inferenceThreads=4, offline=True)
+        offline = not any(t.get('settings', {}).get('kaggle') for t in takes)
+        versions = list(dict.fromkeys(t.get('version', VERSION) for t in takes))
+        bits = {t['precision'] for t in takes}
+        providers = sorted({'Kaggle T4' if t.get('settings', {}).get('kaggle') else
+                            {'qwen3': 'GGUF CPU', 'voxcpm2': 'GGUF CPU + Vulkan'}.get(t['engine'], 'CPUExecutionProvider')
+                            for t in takes})
+        log = attempt('local TTS' if offline else 'TTS with explicit Kaggle acting', ' + '.join(versions),
+                      takes[0]['path'], 'Listen to each take before mixing.', start, len(plans))
+        log.update(takeSchema=1, engineSchema=1, sha256=takes[0]['sha256'], takes=takes, rate=48000,
+                   channels=1, format='int16', model=pins, script=script, dictionaries=digests, history=history,
+                   provider=' + '.join(providers), offline=offline, precision=bits.pop() if len(bits) == 1 else 'mixed')
+        if has_vi:
+            log['lock'] = sha(LOCK)
+        log['engines'] = {k: sorted({t['precision'] for t in takes if t['engine'] == k})
+                          for k in dict.fromkeys(t['engine'] for t in takes)}
+        if offline:
+            log['inferenceThreads'] = 4
         log['preflight'] = suggestions(takes)
         log['preflight']['transcribedIds'] = [t['id'] for t in takes if 'asr' in t.get('checks', {})]
         if isinstance(asr, VietASR):
@@ -351,10 +474,17 @@ def record(tts, presets, private, pins, *, retry=(), align=False, shared=None, s
 
 
 def main():
+    # Standalone Kokoro / GGUF jobs also need the shared numpy, scipy, Pillow and OpenCV install.
+    for lib in (LIB, engines.ROOT / 'lib'):
+        if lib.is_dir() and str(lib) not in sys.path:
+            sys.path.insert(0, str(lib))
     from voice_asr import BUILTIN, MODELS, WITH_PHO, verify, verify_pho
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     group = cli.add_mutually_exclusive_group()
-    group.add_argument('--fetch', action='store_true', help='download missing pinned models, including cloning')
+    group.add_argument('--fetch', nargs='?', const='vieneu', choices=engines.ENGINES,
+                       help='verify/download pinned files for one engine, default VieNeu FP32 + INT8 + cloning')
+    cli.add_argument('--precision', choices=('int8', 'fp32'), help='VieNeu CPU, default INT8 when installed')
+    cli.add_argument('--kaggle', action='store_true', help='private T4 for selected acting lines marked kaggle:true')
     group.add_argument('--fetch-asr', nargs='?', const=BUILTIN, choices=MODELS,
                        help='download and verify pinned Vietnamese ASR files, optionally with a second opinion')
     group.add_argument('--list', action='store_true', help='list presets and private voices')
@@ -374,8 +504,8 @@ def main():
     elif args.source or args.reference or args.no_denoise:
         cli.error('--source, --reference and --no-denoise require --enroll')
     if (args.list or args.fetch or args.fetch_asr or args.enroll) and (
-            args.retry or args.align or args.shared or args.asr_model or args.suggest_retry):
-        cli.error('--align, --dict, --asr-model, --suggest-retry and --retry are for recording only')
+            args.retry or args.align or args.shared or args.asr_model or args.suggest_retry or args.kaggle):
+        cli.error('--align, --dict, --asr-model, --suggest-retry, --kaggle and --retry are for recording only')
     if args.fetch_asr:
         print(verify(fetch=True))
         if args.fetch_asr == WITH_PHO:
@@ -384,20 +514,25 @@ def main():
     if args.asr_model and str(args.asr_model) not in MODELS and not args.asr_model.is_file():
         cli.error('supply existing local --asr-model weights')
     start = time.monotonic()
-    pins = verify_models(args.fetch, bool(args.enroll))
     if args.fetch:
-        print(pins)
+        print(verify_models(fetch=True) if args.fetch == 'vieneu' else engines.verify(args.fetch, fetch=True))
         return
-    tts = load_tts()
+    rows = [] if (args.list or args.enroll) else read(SCRIPT)
+    need(isinstance(rows, list) and all(isinstance(row, dict) for row in rows), 'expected a list of lines')
+    vi_rows = [r for r in rows if r.get('engine', 'vieneu') == 'vieneu']
+    need(not args.precision or vi_rows or args.list or args.enroll, '--precision applies to VieNeu only')
+    precision = choose_precision(args.precision) if vi_rows or args.list or args.enroll else None
+    tts, presets, private, pins = None, set(), {}, {}
     try:
-        presets = {name for label, name in tts.list_preset_voices()}
-        # Expired or unrelated profiles must not disable a preset-only session.
-        selected = None if args.list else set()
-        if not (args.list or args.enroll):
-            rows = read(SCRIPT)
-            need(isinstance(rows, list), 'expected a list of lines')
-            selected = {r['voice'] for r in rows if isinstance(r, dict) and isinstance(r.get('voice'), str)} - presets
-        private = library(PRIVATE, presets, pins, selected)
+        if vi_rows or args.list or args.enroll:
+            pins = verify_models(cloning=bool(args.enroll), precision=precision)
+            if args.list or args.enroll:
+                tts = load_tts(precision)
+                presets = {name for label, name in tts.list_preset_voices()}
+            else:
+                presets = set(read(offline_vieneu())['presets'])
+            selected = None if args.list else {r['voice'] for r in vi_rows if isinstance(r.get('voice'), str)} - presets
+            private = library(PRIVATE, presets, pins, selected)
         if args.list:
             # Keep stdout copyable: each line must be accepted verbatim by lines.json.
             for _, name in tts.list_preset_voices():
@@ -414,14 +549,15 @@ def main():
             busy.mkdir()
             try:
                 record(tts, presets, private, pins, retry=args.retry, align=args.align, shared=args.shared, start=start,
-                       asr=args.asr_model)
+                       asr=args.asr_model, precision=precision, kaggle=args.kaggle)
                 if args.suggest_retry:
                     ids = read(LOG)['preflight']['retryCandidates']
                     print('Listen first. Suggested retakes:', '--retry ' + ' '.join(ids) if ids else 'none')
             finally:
                 busy.rmdir()
     finally:
-        tts.close()
+        if tts is not None:
+            tts.close()
 
 
 if __name__ == '__main__':

@@ -1,26 +1,26 @@
 """Compose tagged speech and small, pinned CC0 reactions before final mastering."""
 import re
 import subprocess as sp
+import sys
 import unicodedata
 from pathlib import Path
 
 import numpy as np
 from scipy import signal
+from scipy.io import wavfile
 
 from contracts import local, need, read, sha
-from dialogue import RATE, TAG
+from dialogue import RATE, TAG, TAGS
 from mastering import edge_check, levels, protect_edges
 
 ROOT = Path(__file__).with_name('vocal-cues')
 LOCK = ROOT / 'sources.json'
 FADE = round(.018 * RATE)
-TAGS = {
-    'laugh': ('cười', 'cuoi', 'chuckle', '<|emotion_1|>'),
-    'sigh': ('thở dài', 'tho dai', 'sigh', '<|emotion_2|>'),
-    'throat': ('hắng giọng', 'hang giong', 'clear throat', '<|emotion_3|>'),
-}
-# Relative to the dialogue. Breathing should not compete with a stressed syllable.
-OFFSET = {'speech': 0., 'laugh': -2., 'sigh': -3., 'throat': -3.}
+# Relative to dialogue. Leave space for the words even on an emphatic reaction.
+OFFSET = dict(speech=0., chuckle=-3., laugh=-2., scoff=-3., sigh=-3., throat=-3., gasp=-3.,
+              sob=-3., yawn=-4., cough=-4., um=-3., wow=-2., pant=-4.)
+NATIVE = ('cười', 'cuoi', 'chuckle', 'thở dài', 'tho dai', 'sigh', 'hắng giọng', 'hang giong',
+          'clear throat', '<|emotion_1|>', '<|emotion_2|>', '<|emotion_3|>')
 
 
 def split(text):
@@ -52,26 +52,34 @@ def plan(row):
     mode = row.get('cueMode', 'hybrid')
     bank = row.get('cueBank', 'auto')
     need(mode in ('hybrid', 'native') and bank in ('auto', 'low', 'high'), 'cue mode or bank')
+    match = row.get('cueMatch', 'none')
+    need(match in ('none', 'praat', 'rubber'), 'cueMatch must be none, praat or rubber')
     if not TAG.search(text):
-        need('cueBank' not in row and 'cueMode' not in row, 'cue options require a tag')
+        need(not {'cueBank', 'cueMode', 'cueMatch'}.intersection(row), 'cue options require a tag')
         return None
-    split(text)
+    parts = split(text)
     if mode == 'native':
-        need(bank == 'auto', 'native tags do not use a cue bank')
+        need(bank == 'auto' and match == 'none', 'native tags do not use a cue bank or pitch matching')
+        need(row.get('engine', 'vieneu') == 'vieneu' and all(
+            token.strip('[] ').casefold() in NATIVE for kind, token in parts if kind != 'speech'),
+            'native tags are only available for legacy VieNeu reactions')
         return dict(mode=mode)
-    return dict(mode=mode, bank=bank, lock=sha(LOCK))
+    result = dict(mode=mode, bank=bank, lock=sha(LOCK))
+    if match != 'none':
+        result['match'] = match
+    return result
 
 
 def cue(meta):
     path = local(ROOT, meta['path'])
     need(meta['license'] == 'CC0-1.0' and not path.is_symlink() and path.is_file()
          and path.stat().st_size == meta['bytes'] and sha(path) == meta['sha256'], 'invalid vocal cue source')
-    wave = sp.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'mp3', '-i', str(path),
-                   '-ac', '1', '-ar', str(RATE), '-f', 'f32le', '-'], stdout=sp.PIPE, check=True)
-    samples = np.frombuffer(wave.stdout, '<f4').astype(float)
-    a, b = (round(t * RATE / 1000) for t in meta['trimMs'])
-    need(0 <= a < b <= len(samples) and np.isfinite(samples).all(), 'invalid vocal cue range')
-    x = samples[a:b]
+    rate, samples = wavfile.read(path)
+    need(rate == meta['rate'] and rate in (44100, RATE) and samples.dtype == np.int16
+         and samples.ndim == 1 and len(samples) > 2 * FADE, 'invalid vocal cue PCM')
+    x = samples.astype(float) / 32768
+    if rate != RATE:
+        x = signal.resample_poly(x, 160, 147)
     # Round off both cut points before the crossfade, including tags at either edge.
     x[:FADE] *= np.linspace(0, 1, FADE)
     x[-FADE:] *= np.linspace(1, 0, FADE)
@@ -96,12 +104,68 @@ def pitch(segments):
     return round(float(np.median(estimates)), 1) if estimates else None
 
 
+def _f0(pm, samples):
+    track = pm.Sound(samples, 24000).to_pitch_ac(time_step=.01, pitch_floor=65, pitch_ceiling=540)
+    hz = track.selected_array['frequency']
+    voiced = hz[hz > 0]
+    return (float(np.median(voiced)) if len(voiced) >= 6 else 0.), len(voiced) / max(1, len(hz))
+
+
+def _rubber(x, ratio, formants):
+    filt = f'rubberband=pitch={ratio:.6f}:formant={formants}:pitchq=quality'
+    proc = sp.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'f32le', '-ar', '24000', '-ac', '1',
+                   '-i', 'pipe:0', '-af', filt, '-f', 'f32le', 'pipe:1'],
+                  input=x.astype('<f4').tobytes(), capture_output=True, timeout=30)
+    need(not proc.returncode, 'cueMatch requires FFmpeg with the rubberband filter')
+    return np.frombuffer(proc.stdout, '<f4')
+
+
+def match_pitch(cut, speech, method):
+    """Survey BALANCE, conditions B to C. Never process the speaker or change dialogue timing."""
+    lib = str(ROOT.parents[1] / 'runs/voice-runtime/lib')
+    if lib not in sys.path:
+        sys.path.insert(0, lib)
+    try:
+        import parselmouth as pm
+    except ImportError as exc:
+        raise ValueError('install praat-parselmouth for cueMatch (see VieNeu.md)') from exc
+    x = signal.resample_poly(cut[FADE:-FADE], 1, 2)
+    base, fraction = _f0(pm, x)
+    target, _ = _f0(pm, signal.resample_poly(speech, 1, 2))
+    voiced = base > 0 and fraction >= .2
+    ratio = float(np.clip((target or 202) / (base or 192), .85, 1.17)) if voiced else 1.055
+    form = float(np.clip(ratio**.55, .93, 1.09))
+    fallback = None
+    if method == 'rubber':
+        algo, form = 'rubberband-preserved', 1.
+        y = _rubber(x, ratio, 'preserved')
+    else:
+        if voiced:
+            try:
+                algo = 'praat'
+                y = pm.praat.call(pm.Sound(x, 24000), 'Change gender', 65., 540., form,
+                                  base * ratio, 1., 1.).values[0]
+            except pm.PraatError:
+                fallback = 'Praat error'
+        else:
+            fallback = 'low voicing'
+        if fallback:
+            algo, form = 'rubberband-shifted', ratio
+            y = _rubber(x, ratio, 'shifted')
+    need(.7 * len(x) < len(y) < 1.3 * len(x) and np.isfinite(y).all(), 'invalid matched cue')
+    result = signal.resample_poly(y.astype(float), 2, 1)
+    return np.pad(result, FADE), dict(algorithm=algo, fallback=fallback, pitchFactor=ratio,
+                                     formantFactor=form, localF0Hz=base, voiceF0Hz=target,
+                                     voicedFraction=round(fraction, 3))
+
+
 def compose(text, config, speak):
     """Use actual speech, never a name or a speaker ID, to estimate the vocal register."""
     need(config['lock'] == sha(LOCK), 'cue source lock changed')
     parts = split(text)
     speech = [speak(s) for kind, s in parts if kind == 'speech']
     hz = pitch(speech)
+    target = np.concatenate(speech)[:RATE * 12] if 'match' in config else None
     bank = config['bank']
     if bank == 'auto':
         bank = 'high' if hz and hz >= 165 else 'low'
@@ -121,6 +185,8 @@ def compose(text, config, speak):
         else:
             item['source'] = sources[kind]
             x = cue(sources[kind])
+            if target is not None:
+                x, item['match'] = match_pitch(x, target, config['match'])
         measured = levels(x)
         value = measured['lufs']
         ref = value if value is not None else measured['rmsDbfs']

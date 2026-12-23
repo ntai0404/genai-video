@@ -6,12 +6,25 @@ import unicodedata
 from contracts import Q, need, tick
 
 RATE = 48000
-# Also cover aliases accepted by the 3.8.7 phonemizer.
-TAG = re.compile(
-    r'\[\s*(?:cười|cuoi|chuckle|thở\s+dài|tho\s+dai|sigh|hắng\s+giọng|hang\s+giong|clear\s+throat)\s*\]'
-    r'|<\s*\|\s*emotion_[^>]*>',
-    re.I,
-)
+# One vocabulary for synthesis, ASR comparison, automatic captions and explicit SRT checks.
+TAGS = {
+    'chuckle': ('cười nhẹ', 'cuoi nhe', 'cười khúc khích', 'cuoi khuc khich', 'chuckle', 'soft laugh', 'giggle'),
+    'laugh': ('cười', 'cuoi', 'cười phá', 'cuoi pha', 'cười phá lên', 'cuoi pha len', 'cười lớn', 'cuoi lon',
+              'laugh', 'laughter', 'burst out laughing', 'loud laugh', 'guffaw', '<|emotion_1|>'),
+    'scoff': ('cười khẩy', 'cuoi khay', 'hừ', 'hu', 'scoff', 'snicker', 'sneer'),
+    'sigh': ('thở dài', 'tho dai', 'sigh', '<|emotion_2|>'),
+    'throat': ('hắng giọng', 'hang giong', 'throat', 'clear throat', 'clears throat', 'throat clearing', '<|emotion_3|>'),
+    'gasp': ('giật mình', 'giat minh', 'gasp', 'startled', 'startle'),
+    'sob': ('nức nở', 'nuc no', 'nghẹn', 'nghen', 'sob', 'sobbing'),
+    'yawn': ('ngáp', 'ngap', 'yawn', 'yawning'),
+    'cough': ('ho', 'cough', 'coughing'),
+    'um': ('ngập ngừng', 'ngap ngung', 'ừm', 'um', 'uh', 'hesitate', 'hesitation'),
+    'wow': ('trầm trồ', 'tram tro', 'wow', 'awe', 'amazed'),
+    'pant': ('hụt hơi', 'hut hoi', 'thở gấp', 'tho gap', 'pant', 'panting', 'out of breath', 'breathless'),
+}
+_ALIASES = '|'.join(re.escape(name).replace(r'\ ', r'\s+') for names in TAGS.values()
+                    for name in names if not name.startswith('<'))
+TAG = re.compile(r'\[\s*(?:' + _ALIASES + r')\s*\]|<\s*\|\s*emotion_[^>]*>', re.I)
 
 
 def clean_text(text):

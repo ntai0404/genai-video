@@ -100,9 +100,20 @@ def recording(lines):
             take['path'] == line['id'] + '.wav'
             and take['text'] == line['text']
             and take['voice'] == line['voice']
+            and take.get('engine', 'vieneu') == line.get('engine', 'vieneu')
             and sha(local(Path.cwd(), take['path'])) == take['sha256'],
             'stale voice take ' + line['id'],
         )
+        if log.get('engineSchema') == 1:
+            remote = line.get('kaggle', False)
+            need(isinstance(remote, bool) and remote == ('worker' in take)
+                 and remote == take.get('settings', {}).get('kaggle', False), 'wrong worker ' + line['id'])
+            if line.get('engine', 'vieneu') == 'vieneu':
+                need(take.get('precision') in ('int8', 'fp32'), 'missing VieNeu precision')
+            else:
+                source = take['source']
+                need(source['engine'] == line['engine'] and source['precision'] == take['precision']
+                     and take['settings'].get('instruct') == line.get('instruct'), 'stale actor settings')
         if 'raw' in take:
             raw = take['raw']
             need(
@@ -112,6 +123,8 @@ def recording(lines):
         if 'alignment' in take:
             cue = Path(take['path']).with_suffix('.mouth.json')
             need(sha(cue) == take['alignment'] and read(cue)['source'] == take['sha256'], 'stale mouth cues')
+    if log.get('engineSchema') == 1:
+        need(log['offline'] is (not any('worker' in t for t in takes.values())), 'worker provenance mismatch')
     return log
 
 
@@ -433,7 +446,7 @@ def score(plan, *, creator, authored, review='listening.json', **options):
     timed = {}
     for take in log['takes']:
         key = take['id']
-        source = log['version'] + ' / ' + take['voice'] + ' / voice.json'
+        source = take.get('version', log['version']) + ' / ' + take['voice'] + ' / voice.json'
         paths = [take['path']]
         if 'raw' in take:
             paths.append(take['raw']['path'])
@@ -443,6 +456,9 @@ def score(plan, *, creator, authored, review='listening.json', **options):
         for path in paths:
             mastered = reactions and path == take['path']
             register(path, 'audio', source, 'derived' if mastered else 'generated')
+            if 'worker' in take:
+                rights[path].update(channel='external', locatorId='private-kaggle-' + take['worker']['run'],
+                                    worker=take['worker'])
             if reactions:
                 rights[path].update(cueSources=reactions, credit=creator + ' / ' + ', '.join(
                     r['publisher'] for r in reactions), rightsEvidence='voice.json / ' + key + ' / composition')

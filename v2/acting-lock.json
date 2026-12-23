@@ -1,0 +1,223 @@
+{
+  "qwen3": {
+    "repo": "audio-cpp/audio.cpp-gguf",
+    "revision": "3992b70f14da9eea86d85097c0105619177096c2",
+    "files": {
+      "Qwen3-TTS-12Hz-1.7B-CustomVoice-GGUF/qwen3-tts-12hz-1.7b-customvoice-q8_0.gguf": {
+        "bytes": 2817055200,
+        "sha256": "c8ac3f94b6e73f137c0e7ecc9270bc8faec7a476ff799b87e48844d1d0987ac3"
+      }
+    },
+    "version": "Qwen3-TTS 12Hz 1.7B CustomVoice / audio.cpp v0.9.9 CPU",
+    "precision": "q8_0",
+    "rate": 24000,
+    "runtime": {
+      "source": "https://github.com/0xShug0/audio.cpp/tree/488cdc6f4b2e16ce01f000c5d93e717e70c0ff76",
+      "exe": "audiocpp_cli.exe",
+      "files": {
+        "audiocpp_cli.exe": {
+          "bytes": 39521792,
+          "sha256": "30049f5e17df250482a03ebb77930d5014934818a7af51e37aff3339cc2fde36"
+        },
+        "msvcp140.dll": {
+          "bytes": 557728,
+          "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+        },
+        "msvcp140_1.dll": {
+          "bytes": 35952,
+          "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+        },
+        "msvcp140_2.dll": {
+          "bytes": 280200,
+          "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+        },
+        "msvcp140_atomic_wait.dll": {
+          "bytes": 50304,
+          "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+        },
+        "msvcp140_codecvt_ids.dll": {
+          "bytes": 31872,
+          "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+        },
+        "vcomp140.dll": {
+          "bytes": 193152,
+          "sha256": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164"
+        },
+        "vcruntime140.dll": {
+          "bytes": 124544,
+          "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+        },
+        "vcruntime140_1.dll": {
+          "bytes": 49792,
+          "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+        },
+        "vcruntime140_threads.dll": {
+          "bytes": 38528,
+          "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+        },
+        "model_specs/qwen3_tts.json": {
+          "bytes": 23774,
+          "sha256": "4279d82d5dc9a4b19c1e3932ee1a9ff3d7a5e458e8977435582f235ae4dac496"
+        },
+        "LICENSE": {
+          "bytes": 10468,
+          "sha256": "3cc2aeaa1aba58eb57d8d539e79a9527dd128f7664ffa1a680be4d63e6813791"
+        }
+      },
+      "release": {
+        "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.9/audio-v0.9.9-bin-windows-x64-cpu.zip",
+        "bytes": 40423811,
+        "sha256": "a1c073ad7432b6be30cea5c0067faeb474f53464fcc0bbc9a615c4bb1debfd52"
+      }
+    },
+    "kaggle": {
+      "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+      "precision": "float16",
+      "files": [
+        {
+          "name": "config.json",
+          "sha256": "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9",
+          "bytes": 4908
+        },
+        {
+          "name": "generation_config.json",
+          "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa",
+          "bytes": 245
+        },
+        {
+          "name": "merges.txt",
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "bytes": 1671839
+        },
+        {
+          "name": "model.safetensors",
+          "sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137",
+          "bytes": 3833402552
+        },
+        {
+          "name": "preprocessor_config.json",
+          "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119",
+          "bytes": 127
+        },
+        {
+          "name": "speech_tokenizer/config.json",
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167",
+          "bytes": 2336
+        },
+        {
+          "name": "speech_tokenizer/configuration.json",
+          "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd",
+          "bytes": 76
+        },
+        {
+          "name": "speech_tokenizer/model.safetensors",
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+          "bytes": 682293092
+        },
+        {
+          "name": "speech_tokenizer/preprocessor_config.json",
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb",
+          "bytes": 234
+        },
+        {
+          "name": "tokenizer_config.json",
+          "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670",
+          "bytes": 7344
+        },
+        {
+          "name": "vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "bytes": 2776833
+        }
+      ]
+    }
+  },
+  "voxcpm2": {
+    "repo": "DennisHuang648/VoxCPM2-GGUF",
+    "revision": "169f64d8b98bbaab1761e4ca3a83e6af653456cc",
+    "files": {
+      "VoxCPM2-BaseLM-Q8_0.gguf": {
+        "bytes": 1727309920,
+        "sha256": "0113177abd11303503bf0b705e1613ec5f0a8508cc74a7dfd0f99312b962a962"
+      },
+      "VoxCPM2-Acoustic-F16.gguf": {
+        "bytes": 1825096352,
+        "sha256": "5bde898488ad635ff55d24da53543768fa33d5e5cdc538ce190e5ef831038e85"
+      }
+    },
+    "version": "VoxCPM2 / GGUF CPU + Vulkan",
+    "precision": "q8_0+f16",
+    "rate": 48000,
+    "runtime": {
+      "source": "https://github.com/tc-mb/llama.cpp-omni/tree/934382acac27b2ae483caaa6d057f28739b26e4c",
+      "exe": "voxcpm2-cli.exe",
+      "files": {
+        "voxcpm2-cli.exe": {
+          "bytes": 62373888,
+          "sha256": "f19a9201062a045e83015948f1f05df56a462fbb619a467d4d89364972d3ab93"
+        }
+      },
+      "patches": {
+        "port-win.diff": "0df31fe76dc3c0ffdcbaceb55b37a08dd0d4506990909661ab748051e34af866",
+        "short-path.diff": "f9a1e7bf945ba1cf075e524f0d9b9da7c38b0dc54067ad1916e9f483187c2bcb"
+      }
+    },
+    "kaggle": {
+      "repo": "openbmb/VoxCPM2",
+      "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+      "precision": "float32",
+      "files": [
+        {
+          "name": "audiovae.pth",
+          "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+          "bytes": 376951122
+        },
+        {
+          "name": "config.json",
+          "sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c",
+          "bytes": 4336
+        },
+        {
+          "name": "model.safetensors",
+          "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d",
+          "bytes": 4580080592
+        },
+        {
+          "name": "special_tokens_map.json",
+          "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76",
+          "bytes": 1632
+        },
+        {
+          "name": "tokenization_voxcpm2.py",
+          "sha256": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729",
+          "bytes": 2895
+        },
+        {
+          "name": "tokenizer.json",
+          "sha256": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20",
+          "bytes": 3676772
+        },
+        {
+          "name": "tokenizer_config.json",
+          "sha256": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b",
+          "bytes": 5059
+        }
+      ]
+    },
+    "anchor": {
+      "path": "vi-neutral.wav",
+      "bytes": 368684,
+      "sha256": "5758342d4929329987145e46545dac1b35ef61eaaf3c23852bc72888cdfd9492",
+      "origin": "generated",
+      "source": "openbmb/VoxCPM2",
+      "revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+      "text": "Sáng nay, tôi ngồi cạnh cửa sổ, nhìn dòng người đi qua con phố nhỏ.",
+      "instruct": "Vietnamese woman, clear natural northern Vietnamese accent, age thirty, warm mid register, calm everyday conversation",
+      "reference": null,
+      "seed": 387,
+      "scope": "internal",
+      "evidence": "emotion-survey-387/kaggle/batch1-out/vox-results.json#vox-vi-anchor-neutral"
+    }
+  }
+}

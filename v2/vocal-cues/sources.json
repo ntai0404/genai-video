@@ -1,90 +1,510 @@
 {
-  "high": {
-    "laugh": {
-      "path": "151223.mp3",
-      "sha256": "851fb7e81dad4152734b199eae6eb32950c780e57e7630d645c9b0772b9c4ee3",
-      "bytes": 28544,
-      "source": "https://freesound.org/people/OwlStorm/sounds/151223/",
-      "publisher": "OwlStorm",
-      "download": "https://cdn.freesound.org/previews/151/151223_140737-hq.mp3",
-      "license": "CC0-1.0",
-      "acquiredAt": "2026-12-22T02:11:07.211487+00:00",
-      "trimMs": [
-        0,
-        1135
-      ]
-    },
-    "sigh": {
-      "path": "663651.mp3",
-      "sha256": "8017681a1b65f97ced98ff339fc6be87c38cad7dd19176e5b68f218585dd64a1",
-      "bytes": 34896,
-      "source": "https://freesound.org/people/monsterthing/sounds/663651/",
-      "publisher": "monsterthing",
-      "download": "https://cdn.freesound.org/previews/663/663651_6113906-hq.mp3",
-      "license": "CC0-1.0",
-      "acquiredAt": "2026-12-22T02:11:38.207422+00:00",
-      "trimMs": [
-        225,
-        1910
-      ]
-    },
-    "throat": {
-      "path": "822496.mp3",
-      "sha256": "90b20c634b68b85a777d008c5769f71250f64c637744bba6c9fe26e5064c887f",
-      "bytes": 67776,
-      "source": "https://freesound.org/people/soumen59/sounds/822496/",
-      "publisher": "soumen59",
-      "download": "https://cdn.freesound.org/previews/822/822496_5902819-hq.mp3",
-      "license": "CC0-1.0",
-      "acquiredAt": "2026-12-22T02:11:45.825967+00:00",
-      "trimMs": [
-        680,
-        1840
-      ]
-    }
-  },
   "low": {
-    "laugh": {
-      "path": "458101.mp3",
-      "sha256": "98050d7d4028ba5ea114082867fff2befdffc212142b7dfb6e65454b8670fc6c",
-      "bytes": 21963,
-      "source": "https://freesound.org/people/hsmith1986/sounds/458101/",
-      "publisher": "hsmith1986",
-      "download": "https://cdn.freesound.org/previews/458/458101_6799967-hq.mp3",
+    "chuckle": {
+      "path": "chuckle-low.wav",
+      "bytes": 125288,
+      "sha256": "22df23bfd7c4df280a97fcfe825b43d1a383625144b7a4c03ad5e287729f1961",
+      "rate": 44100,
+      "label": "Cười nhẹ",
+      "detail": "Hơi phòng",
+      "sourceTrimSeconds": [
+        0,
+        1.42
+      ],
+      "originalSha256": "0098d0af5367129438b8b06bbac90858f8a0b12ae4a0ffc206d4564646b93cb1",
+      "source": "https://freesound.org/people/jodybruchon/sounds/459455/",
+      "publisher": "jodybruchon",
+      "download": "https://cdn.freesound.org/previews/459/459455_7872308-hq.mp3",
       "license": "CC0-1.0",
-      "acquiredAt": "2026-12-22T02:14:04.299228+00:00",
-      "trimMs": [
-        60,
-        980
-      ]
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:27.231196+00:00",
+      "pageHash": "a2aefd5d84ba58d54bc7fd01cc2ecd06dbd4369d5acbf9e5398531a4c33eb14a",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "laugh": {
+      "path": "laugh-low.wav",
+      "bytes": 172916,
+      "sha256": "24960ee48e063bcd7de7c0847541398ee04b22e00f1b5f09824fe41f77a219b1",
+      "rate": 44100,
+      "label": "Cười phá lên",
+      "detail": "Cười xé, khá khàn",
+      "sourceTrimSeconds": [
+        0.26,
+        2.22
+      ],
+      "originalSha256": "6ecefa42f83e10b0255a951d70299c962ca84acf408fe46831c0a8b3fa1217ab",
+      "source": "https://freesound.org/people/fattirewhitey/sounds/259514/",
+      "publisher": "fattirewhitey",
+      "download": "https://cdn.freesound.org/previews/259/259514_4838185-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:27.379456+00:00",
+      "pageHash": "d5075e4c30726cce3a75048da1b28a260e3e09d13992e353077fe73cbb2faa0a",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "scoff": {
+      "path": "scoff-low.wav",
+      "bytes": 77660,
+      "sha256": "d974987937f684510ab4b4a20edf0e0ca6abc51439d935fffb6852ff2f5b2c5f",
+      "rate": 44100,
+      "label": "Cười khẩy / hừ",
+      "detail": "Ha ha giả lả",
+      "sourceTrimSeconds": [
+        0.17,
+        1.05
+      ],
+      "originalSha256": "a09bbb527d1eac6b12c4f45ead068787fbabd9da9820594fa1d8805aa682c0ef",
+      "source": "https://freesound.org/people/esperar/sounds/170782/",
+      "publisher": "esperar",
+      "download": "https://cdn.freesound.org/previews/170/170782_377731-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:20:09.123253+00:00",
+      "pageHash": "f45ced322fbc9a7c4e71718621595927ac995cebdab8c2959f060266828a125e",
+      "use": "SFX only, no speaker extraction or cloning"
     },
     "sigh": {
-      "path": "318088.mp3",
-      "sha256": "db9afdea908087c845d7bddb7d2f4d38e280f1c222c4e99a419c6a52a7865f91",
-      "bytes": 63868,
+      "path": "sigh-low.wav",
+      "bytes": 131462,
+      "sha256": "f3d692f66371a0b77af50f399a3961016495fd79bd050c20d2f24bfbd8398f39",
+      "rate": 44100,
+      "label": "Thở dài",
+      "detail": "Trầm, có đuôi phòng",
+      "sourceTrimSeconds": [
+        0,
+        1.49
+      ],
+      "originalSha256": "db9afdea908087c845d7bddb7d2f4d38e280f1c222c4e99a419c6a52a7865f91",
       "source": "https://freesound.org/people/Drkvixn91/sounds/318088/",
       "publisher": "Drkvixn91",
       "download": "https://cdn.freesound.org/previews/318/318088_5057106-hq.mp3",
       "license": "CC0-1.0",
-      "acquiredAt": "2026-12-22T02:13:57.832762+00:00",
-      "trimMs": [
-        5,
-        1710
-      ]
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:27.786856+00:00",
+      "pageHash": "9d091c989fe9f91ad31a4ad50487ca24a30e81543257a86c41f2e2bff7e3605d",
+      "use": "SFX only, no speaker extraction or cloning"
     },
     "throat": {
-      "path": "704174.mp3",
-      "sha256": "592800651a4f846768d8bc72366749c59c91e9caa5b298c17060ef0395102ef4",
-      "bytes": 13776,
+      "path": "throat-low.wav",
+      "bytes": 73004,
+      "sha256": "941866d46e1c304794f629ceb86ec2e3a43c08cdec32f9c37afeb7303fd5c8ef",
+      "rate": 48000,
+      "label": "Hắng giọng",
+      "detail": "Một nhịp gọn",
+      "sourceTrimSeconds": [
+        0.1,
+        0.86
+      ],
+      "originalSha256": "592800651a4f846768d8bc72366749c59c91e9caa5b298c17060ef0395102ef4",
       "source": "https://freesound.org/people/magicjoshua/sounds/704174/",
       "publisher": "magicjoshua",
       "download": "https://cdn.freesound.org/previews/704/704174_6893335-hq.mp3",
       "license": "CC0-1.0",
-      "acquiredAt": "2026-12-22T02:11:43.744271+00:00",
-      "trimMs": [
-        145,
-        780
-      ]
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:28.054813+00:00",
+      "pageHash": "27bf69b45a9d2ce028270386bca04ff5e700234ea63343d3a33ef43e96d764ba",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "gasp": {
+      "path": "gasp-low.wav",
+      "bytes": 56684,
+      "sha256": "b03688891de19291f6d3e85347a7d6dfda42200dfb8d89f55cad8e5b5e558d94",
+      "rate": 48000,
+      "label": "Giật mình",
+      "detail": "Ngắn, có tiếng cổ",
+      "sourceTrimSeconds": [
+        0.02,
+        0.61
+      ],
+      "originalSha256": "5d6b4cf6c9eafebd4ec7d33159629e4895ff0b7ba6ee27f2df9a8fb75223ed87",
+      "source": "https://freesound.org/people/jawbutch/sounds/344407/",
+      "publisher": "jawbutch",
+      "download": "https://cdn.freesound.org/previews/344/344407_4986214-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:42.080740+00:00",
+      "pageHash": "9a1f9f49bef2d3f92e915e367217359cb7144bf7bfb643af6046d52484f13381",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "sob": {
+      "path": "sob-low.wav",
+      "bytes": 358136,
+      "sha256": "6f7c9db3e51a276d93b9cc963da178cc3deae2421403d8d058585768f32056d7",
+      "rate": 44100,
+      "label": "Nức nở / nghẹn",
+      "detail": "Hơi đứt, tránh cắt giữa nhịp",
+      "sourceTrimSeconds": [
+        1.88,
+        5.94
+      ],
+      "originalSha256": "786985fd1a83c59a99490c954279311329d6d35d2c3c5dc1cadd184f830007f0",
+      "source": "https://freesound.org/people/SnowFightStudios/sounds/643669/",
+      "publisher": "SnowFightStudios",
+      "download": "https://cdn.freesound.org/previews/643/643669_12064174-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:59.635503+00:00",
+      "pageHash": "66976ac31440c51bc09375996bd95f91e67f23688988b8d789fbde06a693a076",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "yawn": {
+      "path": "yawn-low.wav",
+      "bytes": 163244,
+      "sha256": "837ee55295b8b62cd9b8e5d3c04a350f69fe8d0d48bf2a08149233d13c46bd53",
+      "rate": 48000,
+      "label": "Ngáp",
+      "detail": "Ngáp to có âm hữu thanh",
+      "sourceTrimSeconds": [
+        0.0,
+        1.7
+      ],
+      "originalSha256": "0381832c1921f71dceb95d169e76f4683ff39c1b65c82841f4a842a77a97eb91",
+      "source": "https://freesound.org/people/aldenroth2/sounds/272030/",
+      "publisher": "aldenroth2",
+      "download": "https://cdn.freesound.org/previews/272/272030_5165013-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:09:42.711142+00:00",
+      "pageHash": "1af887e2ee58ed44bb3c705013b4082cdc75133e05aa734dfbe967774fd932f4",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "cough": {
+      "path": "cough-low.wav",
+      "bytes": 80684,
+      "sha256": "f8c1f9d1eca26452ee908cc4eab4a62f68b0357f637e70f93d525358fecbaa66",
+      "rate": 48000,
+      "label": "Ho",
+      "detail": "Hai tiếng trầm",
+      "sourceTrimSeconds": [
+        0,
+        0.84
+      ],
+      "originalSha256": "353f16e334d167e69f83d6db29ce7668a161b7387d543a5476ed797d84c318a3",
+      "source": "https://freesound.org/people/aldenroth2/sounds/272029/",
+      "publisher": "aldenroth2",
+      "download": "https://cdn.freesound.org/previews/272/272029_5165013-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:09:49.400127+00:00",
+      "pageHash": "42d42efb7aa076c131f859965e52a75724663c40c5a424da0fa719ab918a7e07",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "um": {
+      "path": "um-low.wav",
+      "bytes": 65580,
+      "sha256": "2c6ccdd97870b2bff05c8f213fe14e995f0d9c847ad14a75c3b3f4270c0fb72c",
+      "rate": 44100,
+      "label": "Ngập ngừng",
+      "detail": "Hmm nghi vấn",
+      "sourceTrimSeconds": [
+        0,
+        0.75
+      ],
+      "originalSha256": "f48a3e5631eed76e470d10f0627407da64b290c471ce01554f6d4e72842ba539",
+      "source": "https://freesound.org/people/VSE00/sounds/867879/",
+      "publisher": "VSE00",
+      "download": "https://cdn.freesound.org/previews/867/867879_18606270-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:10:02.586847+00:00",
+      "pageHash": "01c3928d6986be31952e84a490e59d41d24ef284b0dcb1875aac0287e3df146a",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "wow": {
+      "path": "wow-low.wav",
+      "bytes": 124844,
+      "sha256": "447aae7c9290a166dd8a1847624fa47353b438ae26ca55a5a64869d0857595e8",
+      "rate": 48000,
+      "label": "Trầm trồ",
+      "detail": "Wow tròn, rơi giọng",
+      "sourceTrimSeconds": [
+        0.02,
+        1.32
+      ],
+      "originalSha256": "b172579d01db378c0cbe525e9d8cf6b49c95b40a4f542b5fb5fef47d1ba168df",
+      "source": "https://freesound.org/people/ahab2000/sounds/398933/",
+      "publisher": "ahab2000",
+      "download": "https://cdn.freesound.org/previews/398/398933_909016-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:10:33.410200+00:00",
+      "pageHash": "7b3b28df589300e68cfe6ee4df9949b9ab0036b26520962f2d4fc26e9371f34c",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "pant": {
+      "path": "pant-low.wav",
+      "bytes": 187028,
+      "sha256": "0fc6c52ab8a75a58256471b5beacfb1f3ae193c263b2e2242da09eb36da86cef",
+      "rate": 44100,
+      "label": "Hụt hơi / thở gấp",
+      "detail": "Thở thành nhịp, ồn nhẹ",
+      "sourceTrimSeconds": [
+        0.87,
+        2.99
+      ],
+      "originalSha256": "4eaf32c3a9036fd72116c984d52f17071047eac44e47bf3113d5cbab822af5d0",
+      "source": "https://freesound.org/people/njjjjjjjjjjjjjjjjjjjjjjjj/sounds/566400/",
+      "publisher": "njjjjjjjjjjjjjjjjjjjjjjjj",
+      "download": "https://cdn.freesound.org/previews/566/566400_10435241-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:10:58.584035+00:00",
+      "pageHash": "97b912184d0c1b9b2f986d87d19fb054b815ef34cc17e9248158982d2d45ef68",
+      "use": "SFX only, no speaker extraction or cloning"
+    }
+  },
+  "high": {
+    "chuckle": {
+      "path": "chuckle-high.wav",
+      "bytes": 83564,
+      "sha256": "4fcded6a2a6a85561431613d73b65670e74b92faff4e3c4df3033ff92ebe0507",
+      "rate": 48000,
+      "label": "Cười nhẹ",
+      "detail": "Cười mũi, ngắn",
+      "sourceTrimSeconds": [
+        0.21,
+        1.08
+      ],
+      "originalSha256": "0fdf2b68ec29ce019009cd478bba27fa6a78adfdc79a4d0e7c484429576913e0",
+      "source": "https://freesound.org/people/Kalibrk/sounds/433921/",
+      "publisher": "Kalibrk",
+      "download": "https://cdn.freesound.org/previews/433/433921_3618969-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:20:32.569612+00:00",
+      "pageHash": "e86bc417fb54a97acfa599f00db8b7049a4957578d1f8386fc65c01ad1bc1744",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "laugh": {
+      "path": "laugh-high.wav",
+      "bytes": 286694,
+      "sha256": "511c328452777545301aebf7e99f8297aea83702958d97457c9192a9ff2feaec",
+      "rate": 44100,
+      "label": "Cười phá lên",
+      "detail": "Cười bật, lấy hơi giữa",
+      "sourceTrimSeconds": [
+        0.01,
+        3.26
+      ],
+      "originalSha256": "dcce2f6d33bd244b8872e66d436f57fc83e86130a0deac3790be20e564d57248",
+      "source": "https://freesound.org/people/rdneubauer/sounds/93775/",
+      "publisher": "rdneubauer",
+      "download": "https://cdn.freesound.org/previews/93/93775_1441763-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:20:28.571835+00:00",
+      "pageHash": "59dba076a18c5781891145bb2b834af57a129d108226d9c43b8d3407797febdd",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "scoff": {
+      "path": "scoff-high.wav",
+      "bytes": 67244,
+      "sha256": "b85ae118b167aa4b0b60510956f17ab41a95167edb0149b1a3511d75af45f67b",
+      "rate": 48000,
+      "label": "Cười khẩy / hừ",
+      "detail": "Hừ ngắn, gần khinh khỉnh hơn cười",
+      "sourceTrimSeconds": [
+        0.27,
+        0.97
+      ],
+      "originalSha256": "261e9fce3d30766441b01ecea1158a263ccdc01bac40e43b13dcce87148a4ba1",
+      "source": "https://freesound.org/people/kanyonwyvern/sounds/727359/",
+      "publisher": "kanyonwyvern",
+      "download": "https://cdn.freesound.org/previews/727/727359_15125504-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:09:27.038433+00:00",
+      "pageHash": "5f461a9cc08b2aab9fd4cf1f836021b06535ed15a2855eb99fec95aa53a0b537",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "sigh": {
+      "path": "sigh-high.wav",
+      "bytes": 162284,
+      "sha256": "bd70feb3dfc5ccbb0fabc67eb58178f6eed0867c8ceafdd28e628634685ac307",
+      "rate": 48000,
+      "label": "Thở dài",
+      "detail": "Thở bật và xả",
+      "sourceTrimSeconds": [
+        0.22,
+        1.91
+      ],
+      "originalSha256": "8017681a1b65f97ced98ff339fc6be87c38cad7dd19176e5b68f218585dd64a1",
+      "source": "https://freesound.org/people/monsterthing/sounds/663651/",
+      "publisher": "monsterthing",
+      "download": "https://cdn.freesound.org/previews/663/663651_6113906-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:27.519561+00:00",
+      "pageHash": "1f88baa28c99ca00d91166f47b80d95258bfeee832191fce626a5b663a79e687",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "throat": {
+      "path": "throat-high.wav",
+      "bytes": 114284,
+      "sha256": "4ccc1da243492e4934ecbfea0e7d38ae6e44edc35726efb78e1b79e302097263",
+      "rate": 48000,
+      "label": "Hắng giọng",
+      "detail": "Hai nhịp",
+      "sourceTrimSeconds": [
+        0.66,
+        1.85
+      ],
+      "originalSha256": "90b20c634b68b85a777d008c5769f71250f64c637744bba6c9fe26e5064c887f",
+      "source": "https://freesound.org/people/soumen59/sounds/822496/",
+      "publisher": "soumen59",
+      "download": "https://cdn.freesound.org/previews/822/822496_5902819-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:27.921936+00:00",
+      "pageHash": "5afa0da3235603071b6894fc022d10e5343c3f00b0715b9c931cdc677da74532",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "gasp": {
+      "path": "gasp-high.wav",
+      "bytes": 60902,
+      "sha256": "acc4e8ed471f67fe9473335674d80cb1b0aab293ad40a5faedce321ea752e7d4",
+      "rate": 44100,
+      "label": "Giật mình",
+      "detail": "Hít mạnh, cao",
+      "sourceTrimSeconds": [
+        0.08,
+        0.77
+      ],
+      "originalSha256": "d49bfabb3789caf19a08fad8bc6df5bce55d5f967d3212e6613f2f4d40654709",
+      "source": "https://freesound.org/people/slamaxu/sounds/509883/",
+      "publisher": "slamaxu",
+      "download": "https://cdn.freesound.org/previews/509/509883_9238038-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:31.406880+00:00",
+      "pageHash": "921dd9f96e402efa91b05c07bcda36ef0e07abc09acfe4c4e233afd57f373fc2",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "sob": {
+      "path": "sob-high.wav",
+      "bytes": 301688,
+      "sha256": "1adea24f47fe57321b1b11ccfe7053a4e3a87d8d8c773b613e9370c0dd97ae17",
+      "rate": 44100,
+      "label": "Nức nở / nghẹn",
+      "detail": "Rền, nghẹn, nguồn gắn nhãn nữ trẻ. Chỉ dùng hiệu ứng.",
+      "sourceTrimSeconds": [
+        0.07,
+        3.49
+      ],
+      "originalSha256": "f997924a61626da08466b8c9c70ff952f7ee63f639960a526747755af49b2d11",
+      "source": "https://freesound.org/people/9voltfan/sounds/776321/",
+      "publisher": "9voltfan",
+      "download": "https://cdn.freesound.org/previews/776/776321_13922306-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:08:55.234660+00:00",
+      "pageHash": "4061bbd1a1e7c09a5dc9cc286ea605055229d503ecb14c2b08374db8c2e34da7",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "yawn": {
+      "path": "yawn-high.wav",
+      "bytes": 239084,
+      "sha256": "98e27f3fe34693acefeb032a1748a1021344cd66a128c2ef68c454274e990ea2",
+      "rate": 48000,
+      "label": "Ngáp",
+      "detail": "Rè nhẹ và có tiếng nền",
+      "sourceTrimSeconds": [
+        0.37,
+        2.86
+      ],
+      "originalSha256": "78ad553bb085a59d046c28775c0798782535fa73c7e73c9d061acdddb5b392d8",
+      "source": "https://freesound.org/people/Danieka/sounds/221519/",
+      "publisher": "Danieka",
+      "download": "https://cdn.freesound.org/previews/221/221519_4119778-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:09:38.910161+00:00",
+      "pageHash": "8fdef365aa5df59d4e387a609bdad0173dd66a60599b82b64960f60c014bf1f0",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "cough": {
+      "path": "cough-high.wav",
+      "bytes": 94418,
+      "sha256": "e1e82f153f8337635ec63f4c2916c29aee84c2c8f380aabfc1d0689a156b9afb",
+      "rate": 44100,
+      "label": "Ho",
+      "detail": "Hai tiếng cao",
+      "sourceTrimSeconds": [
+        0.02,
+        1.09
+      ],
+      "originalSha256": "8e019dfb7af6e4441c8304c0e705ef61e6610a8bcaf50d5230e2404c2adc6703",
+      "source": "https://freesound.org/people/OwlStorm/sounds/151213/",
+      "publisher": "OwlStorm",
+      "download": "https://cdn.freesound.org/previews/151/151213_140737-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:09:46.289097+00:00",
+      "pageHash": "6ec14a8060e1bc1bf2c7b23beff0f9630661d445ea2fef69690f3b24cdf4d247",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "um": {
+      "path": "um-high.wav",
+      "bytes": 94678,
+      "sha256": "1af3d21e80b4558d8c2ee58752813154512681ffdc51ec229194bcdb4c343a76",
+      "rate": 44100,
+      "label": "Ngập ngừng",
+      "detail": "Uhm hướng Anh, có hơi đuôi",
+      "sourceTrimSeconds": [
+        0.03,
+        1.11
+      ],
+      "originalSha256": "319363718c434de4fa159d96e138ea47ea8128f1c1881147f05f4374cdd735ff",
+      "source": "https://freesound.org/people/MaryDSava/sounds/516898/",
+      "publisher": "MaryDSava",
+      "download": "https://cdn.freesound.org/previews/516/516898_11324659-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:09:55.988307+00:00",
+      "pageHash": "9caf3a669bdd831c5ada20992d1065ecd56b866be5831ba83697fcb563511590",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "wow": {
+      "path": "wow-high.wav",
+      "bytes": 97964,
+      "sha256": "3ce36c26593efe2d8678ea5d016288a0c329755407572f444dec9c511a25957d",
+      "rate": 48000,
+      "label": "Trầm trồ",
+      "detail": "Wow giọng thấp, hơi phẳng",
+      "sourceTrimSeconds": [
+        0.01,
+        1.03
+      ],
+      "originalSha256": "4c34449cd6b75088c219f6a3caab6761f0f955feb7240df51ed26927fdc2ba1c",
+      "source": "https://freesound.org/people/Lunardrive/sounds/48981/",
+      "publisher": "Lunardrive",
+      "download": "https://cdn.freesound.org/previews/48/48981_120830-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:10:29.905961+00:00",
+      "pageHash": "9294ebfe6516e53bb35df5731fa67505002408fd3b21f5c75d3364c3332601f8",
+      "use": "SFX only, no speaker extraction or cloning"
+    },
+    "pant": {
+      "path": "pant-high.wav",
+      "bytes": 193964,
+      "sha256": "35f8898c292fb121de20d1307642d07a5749c1c7d920ac391a05a0640b0cf67e",
+      "rate": 48000,
+      "label": "Hụt hơi / thở gấp",
+      "detail": "Thở do chạy, nhanh",
+      "sourceTrimSeconds": [
+        0.28,
+        2.3
+      ],
+      "originalSha256": "1c83c68220736e8b739c21dd02c0d2e868a835ecf0570c800597683405c9918e",
+      "source": "https://freesound.org/people/MelvinJaepel/sounds/435468/",
+      "publisher": "MelvinJaepel",
+      "download": "https://cdn.freesound.org/previews/435/435468_6125359-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verified": "2026-12-22T04:10:43.945893+00:00",
+      "pageHash": "979c0a8d42cbdc549394163d8da9a7924aec951967aa4b2609731ce24a5f048b",
+      "use": "SFX only, no speaker extraction or cloning"
     }
   }
 }

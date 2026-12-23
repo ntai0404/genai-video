@@ -1,10 +1,51 @@
-# Lồng tiếng Việt trên CPU · V0.2.1
+# Lồng tiếng đa ngôn ngữ · V0.2.1
 
-Dùng cho lời mới được phép sáng tạo. Khi brief cần bản thu xác định, giữ nguyên bản thu theo [hợp đồng nguồn](README.md#sources). Khi máy có đủ môi trường, mặc định chọn VieNeu v3 Turbo. Nếu thiếu và một giọng đã đủ, có thể dùng [Piper](../studies/01/voice/README.md) qua [take.py](take.py) ở thư mục mới. Đừng đổi giọng đã được yêu cầu, gộp nhiều vai hoặc thay giọng thật bằng TTS.
+Dùng cho lời mới được phép sáng tạo. Khi brief cần bản thu xác định, giữ nguyên bản thu theo [hợp đồng nguồn](README.md#sources). Với lời Việt mới, mặc định chọn VieNeu v3 Turbo trên CPU. Nếu thiếu và một giọng đã đủ, có thể dùng [Piper](../studies/01/voice/README.md) qua [take.py](take.py) ở thư mục mới. Đừng đổi giọng đã được yêu cầu, gộp nhiều vai hoặc thay giọng thật bằng TTS.
+
+<a id="routing"></a>
+## Chọn đường cho từng câu
+
+| Tầng | Ngôn ngữ | `engine` và giọng khởi đầu | Cách chạy đã kiểm tại máy |
+| --- | --- | --- | --- |
+| Thuyết minh nhanh | VI | `vieneu` · Quỳnh Anh, Mai Anh | SDK 3.8.7, ONNX CPU, INT8 khi đủ bộ, FP32 dự phòng hoặc đối chứng |
+| Thuyết minh nhanh | EN | `kokoro` · af_heart, af_nicole, af_sky, af_bella, am_michael, bf_emma | Kokoro-82M v1.0 FP32, eSpeak NG và ONNX CPU |
+| Thuyết minh nhanh | ES | `kokoro` · ef_dora | Cùng phiên Kokoro, phát âm tiếng Tây Ban Nha |
+| Diễn xuất chọn lọc | EN trước, rồi thử ngôn ngữ khác | `qwen3` · Ryan | CustomVoice 1.7B Q8_0, audio.cpp CPU, điều khiển bằng `instruct` |
+| Diễn xuất chọn lọc | VI | `voxcpm2` · design hoặc vi-neutral | BaseLM Q8_0 CPU và Acoustic F16 qua Vulkan, đã chạy với Iris Xe |
+
+Ví dụ cho `lines.json` dưới đây minh họa nhiều vai. Có thể bỏ những dòng không cần. Chỉ dùng các engine đã chuẩn bị. Tên và ngôn ngữ của từng vai phải khớp. `--list` liệt kê riêng VieNeu. Bỏ `engine` vẫn dùng VieNeu, kể cả khi câu có tiếng Anh. Giữ cùng bộ giọng trong một vai trừ khi đã nghe và duyệt thay đổi.
+
+```json
+[
+  {"id":"ask","voice":"Quỳnh Anh","text":"[cười nhẹ] Mình đi thôi!","cueMatch":"praat"},
+  {"id":"en","engine":"kokoro","language":"en","voice":"af_heart","text":"To go, please."},
+  {"id":"es","engine":"kokoro","language":"es","voice":"ef_dora","text":"Para llevar, por favor."},
+  {"id":"stop","engine":"qwen3","language":"en","voice":"Ryan","text":"Wait! Don't open that door!","instruct":"Urgent, sharp attack on the first word."},
+  {"id":"warn","engine":"voxcpm2","language":"vi","voice":"vi-neutral","text":"Khoan đã! Vẫn còn người ở trong đó!","instruct":"女性，焦急，大声警告，语速稍快"}
+]
+```
+
+- Mọi engine đi qua cùng bước kiểm tín hiệu, lưu WAV thô, mastering, kiểm tra trước khi nghe, căn miệng tùy chọn và `sound.score`. Tệp đích đều mono PCM16 48 kHz. Kokoro và Qwen3 dùng lọc đa pha từ 24 lên 48 kHz. Phép đổi này không phục hồi dải tần đã mất.
+- Đọc `voice.json` theo `takes[].engine`, `precision`, `language`, `version`, `source`, `settings`, `raw`, `sha256` và `flags`. Xem `engines` để biết độ chính xác từng đường khi giá trị chung là `mixed`. Các lượt thu lại giữ nguyên thông tin của câu không đổi. Từ điển và thông số lấy mẫu của VieNeu chỉ áp dụng cho VieNeu. Đối chiếu ASR Việt chỉ chạy trên câu VI.
+- Kokoro nhận 2–509 âm vị mỗi đoạn. Chọn `bf_emma` cho giọng Anh, các giọng `af_` và `am_` cho giọng Mỹ. Với ES dùng `ef_dora`. Tách câu dài. Nếu phát âm tên riêng chưa đúng, điều chỉnh lời đọc, giữ chữ chính xác ở `caption` và nghe lại.
+- Câu diễn xuất cần `instruct` ngắn và một dòng lời. Ưu tiên 1–2 câu ngắn, nghe lại phát âm, từ cuối, khoảng thở và độ đúng ý. Qwen3 cho phép mã en, es, fr, de, it, pt, ru, zh, ja, ko. Danh sách chấp nhận đầu vào không đảm bảo chất lượng từng ngôn ngữ. Thử EN trước. VoxCPM2 dùng `design` cho giọng do chỉ dẫn tạo hoặc `vi-neutral` với [mẫu neo tổng hợp](voice-anchors/vi-neutral.wav) cục bộ, nguồn trong [lock](acting-lock.json). Không nhận file giọng tùy ý. Neo không đảm bảo cùng diễn viên giữa các câu. Không tự thay ngữ điệu bằng ngân hàng mã tham chiếu.
+
+### Kiểm lời ở câu cao trào
+
+Trong ví dụ trên, chỉ dẫn cho VoxCPM2 có nghĩa là nữ, khẩn trương, cảnh báo lớn tiếng, hơi nhanh. Với chính câu “Khoan đã! Vẫn còn người ở trong đó!”, đã so bốn cách thu local cùng seed 387, năm bước khuếch tán và cùng bản GGUF. Chỉ dẫn tiếng Việt thử ở hai lượt đầu là “Nữ, lo lắng, gọi to để ngăn bạn lại.”. Cả ngôn ngữ lẫn cách diễn đạt chỉ dẫn đều thay đổi ở hai lượt sau.
+
+| Giọng | Chỉ dẫn | Nghe và đối chiếu với VietASR |
+| --- | --- | --- |
+| `design` | Tiếng Việt | Thiếu “đó” cả ở WAV thô. Loại. |
+| `vi-neutral` | Tiếng Việt | Có “đó”, âm đầu yếu, ASR chép thành “Hoàn”. Thu lại. |
+| `design` | Theo ví dụ | Đủ đuôi câu, từ đầu nghe gần “khoảng”, có tiếng phụ trong khoảng nghỉ. Chưa chọn. |
+| `vi-neutral` | Theo ví dụ | Nghe đủ lời, ASR khớp, chọn cho câu này. |
+
+Đây là đối chiếu một câu. Chưa suy ra được chỉ dẫn bằng ngôn ngữ nào tốt hơn nói chung. Dùng `--asr-model viet-asr --suggest-retry` nếu đã cài. Nghe cả câu và so WAV thô với bản hậu kỳ. Khi mất chữ, sửa chỉ dẫn hoặc chọn lại giọng phù hợp rồi `--retry` đúng ID. Hai đường diễn xuất ghim seed nên chạy lại nguyên đầu vào có thể lặp lỗi. Duyệt lại màu giọng với những câu của cùng vai. Không tự đổi giọng sau khi đã khóa nhân vật.
 
 ## Cài đặt một lần
 
-Đã kiểm trên Windows x64 với Python 3.11.9, PowerShell, CPU ONNX và FP32. Đặt FFmpeg và ffprobe trên PATH. Cần bộ lọc `loudnorm` cho mọi take. Với cửa sổ thời gian chặt, ưu tiên `rubberband`, dự phòng `atempo`. Kiểm bằng `ffmpeg -hide_banner -filters | Select-String "loudnorm|rubberband|atempo|whisper"`. Không cần bộ lọc `whisper` khi bỏ đối chiếu ASR. Mở PowerShell tại gốc project. Dùng Python đã xác minh. Các lệnh cài dành cho thư mục mới. Khi đã cài, chạy kiểm tra từ bước `--fetch` hoặc `--list`. Kiểm mã thoát sau từng lệnh, dừng nếu khác 0. Chỉ cài đặt và tải model cần Internet.
+Đã kiểm trên Windows x64 với Python 3.11.9, PowerShell, ONNX CPU với INT8 và FP32. Đặt FFmpeg và ffprobe trên PATH. Cần bộ lọc `loudnorm` cho mọi take. Với cửa sổ thời gian chặt, ưu tiên `rubberband`, dự phòng `atempo`. Kiểm bằng `ffmpeg -hide_banner -filters | Select-String "loudnorm|rubberband|atempo|whisper"`. Không cần bộ lọc `whisper` khi bỏ đối chiếu ASR. Mở PowerShell tại gốc project. Dùng Python đã xác minh. Các lệnh cài dành cho thư mục mới. Khi đã cài, chạy kiểm tra từ bước `--fetch` hoặc `--list`. Kiểm mã thoát sau từng lệnh, dừng nếu khác 0. Thu local sau khi cài và tải model không cần Internet.
 
 ```powershell
 $repo = (Get-Location).Path
@@ -22,8 +63,9 @@ $env:HF_HUB_OFFLINE = '1'
 ```
 
 - [SDK 3.8.7](https://pypi.org/project/vieneu/3.8.7/), wheel SHA-256 `bc117105dc0206fa61132a777def858c917044c830509e17c80123c76dbf36e2`. `--no-deps` áp dụng riêng cho SDK sau khi đã cài [các phụ thuộc cho đường CPU](voice-requirements.txt). Không cần PyTorch hoặc GPU. CLI thêm lib vào đường dẫn Python. Dùng môi trường video của [README](../README.md) cho score, studio và FFmpeg.
-- [voice-lock.json](voice-lock.json) chứa repo, revision, đường dẫn, byte và SHA-256 cho 20 tệp, tổng 636.971.419 byte. [v3 Turbo b5daee79](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7) gồm speaker_encoder.onnx và denoiser.onnx. MOSS là codec âm thanh của đường này. `--fetch` dùng curl.exe qua HTTPS, kiểm rồi mới nhận file thiếu vào `runs/local-acting/cache/hub`. Nếu sai hash hoặc refs/main, kiểm tra đúng cache và sửa tệp lỗi trước khi tiếp tục. CLI không tự ghi đè tệp hỏng. Cache cũ thiếu hai model bổ sung vẫn cho thu preset. Enroll cần cả hai.
-- Chạy lại từ cache hoàn toàn local. Không đưa câu thoại, audio tham chiếu, mã giọng hoặc nội dung riêng lên dịch vụ. CLI kiểm ngân hàng giọng gốc của SDK, ép offline và kiểm CPUExecutionProvider, 48 kHz. Mỗi WAV đã thu là đầu vào được pin, sinh lại có thể khác dù cùng tham số. Phát lại gói đã bàn giao không cần cài model.
+- [voice-lock.json](voice-lock.json) chứa repo, revision, đường dẫn, byte và SHA-256 cho 27 tệp, tổng 802.467.567 byte, gồm 7 tệp `onnx_int8` thêm 165.496.148 byte. [v3 Turbo b5daee79](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo/tree/b5daee790bf7f94da74232259b4d8388dd2b80a7) gồm speaker_encoder.onnx và denoiser.onnx. MOSS là codec âm thanh của đường này. `--fetch` dùng curl.exe qua HTTPS, kiểm rồi mới nhận file thiếu vào `runs/local-acting/cache/hub`. Nếu sai hash hoặc refs/main, kiểm tra đúng cache và sửa tệp lỗi trước khi tiếp tục. CLI không tự ghi đè tệp hỏng. Cache cũ thiếu hai model bổ sung vẫn cho thu preset. Enroll cần cả hai.
+- Không chỉ định `--precision` sẽ dùng INT8 nếu có đủ bảy tệp, FP32 nếu thiếu. `--precision int8` yêu cầu đủ bộ và `--precision fp32` ép đối chứng. Sai hash ở bộ được chọn thì dừng. `--fetch` giữ tệp cũ hợp lệ và bổ sung phần thiếu của cả hai. Trên CPU khác hãy nghe thử INT8 và đối chiếu FP32 trước khi chọn.
+- Mặc định chạy lại từ cache hoàn toàn local. Không đưa audio tham chiếu, mã giọng hoặc nội dung riêng lên dịch vụ. CLI kiểm ngân hàng giọng gốc của SDK, ép offline và kiểm CPUExecutionProvider, 48 kHz. Mỗi WAV đã thu là đầu vào được pin, sinh lại có thể khác dù cùng tham số. Phát lại gói đã bàn giao không cần cài model.
 - Tùy chọn Rhubarb cho `--align`. Tải và giải nén nguyên thư mục, giữ cả tài nguyên đi kèm. Bỏ qua khi đã có bản đúng.
 
 ```powershell
@@ -34,6 +76,37 @@ if ((Get-FileHash -Algorithm SHA256 $zip).Hash -ne '62fa416a8d5e382a3828ee4bef35
 Expand-Archive -LiteralPath $zip -DestinationPath $root
 if ((Get-FileHash "$root/$pkg/rhubarb.exe").Hash -ne '9e289c6b5939ef6b306a61e8105ec721fd8d52b3ce950d08891ea3cc7df5718d') { throw 'Rhubarb exe' }
 ```
+
+## Cài thêm khi cần
+
+Đặt [các phụ thuộc chung](voice-requirements.txt) ở `$lib` như trên. Với máy chỉ thu Kokoro hoặc GGUF, không cần wheel VieNeu hoặc model của VieNeu. Các backend bổ sung dùng `runs/voice-runtime/`, không đọc thư mục khảo sát.
+
+```powershell
+$runtime = Join-Path $repo 'runs/voice-runtime'
+& $tts -m pip install --only-binary=:all: --no-deps --no-compile --target "$runtime/lib" -r "$repo/v2/voice-extra-requirements.txt"
+& $tts -B $tool --fetch kokoro
+# Chỉ tải engine diễn xuất cần dùng
+& $tts -B $tool --fetch qwen3
+& $tts -B $tool --fetch voxcpm2
+```
+
+- [Lock Kokoro](kokoro-lock.json) ghim tokenizer, graph FP32 và bảy giọng. [Phụ thuộc bổ sung](voice-extra-requirements.txt) có phonemizer 3.4.0, espeakng-loader 0.2.4, praat-parselmouth 0.4.7 và psutil. Kiểm ONNX Runtime 1.23.2. Thư mục model có dạng `models/<engine>/<revision>/` dưới `$runtime`.
+- [Lock diễn xuất](acting-lock.json) ghim từng GGUF, runtime, neo và checkpoint riêng của T4. `--fetch qwen3` kiểm hoặc tải GGUF cùng bản Windows x64 CPU của audio.cpp v0.9.9, chỉ giải nén tệp đã ghim. `--fetch voxcpm2` tải hai GGUF và **kiểm** bản dựng Vulkan tại `$runtime/bin/voxcpm2/voxcpm2-cli.exe`. Không có bản dựng phù hợp thì dừng. Các model và executable nằm ngoài Git. Trong một lệnh thu nhiều engine, CLI chạy từng câu GGUF trước khi mở phiên VieNeu và Kokoro. Sau khi tạo WAV thô mới nạp ASR nếu được yêu cầu, hậu kỳ và ghi log theo thứ tự kịch bản. Mỗi tiến trình GGUF cần tối thiểu 3,85 GB RAM khả dụng khi khởi động, dừng khi dưới 475 MB hoặc quá 650 giây mỗi lần gọi. Đây là ngưỡng bảo vệ. Khi thiếu RAM, giải phóng tài nguyên rồi chạy lại. Không có bản thu dở được công bố vào job.
+- Để phục hồi VoxCPM2 trên chính máy này, giữ bản exe đã kiểm. Để dựng lại từ nguồn dùng [commit 934382ac](https://github.com/tc-mb/llama.cpp-omni/tree/934382acac27b2ae483caaa6d057f28739b26e4c), Visual Studio 2022 x64, CMake, Vulkan SDK, `glslc` và driver Vulkan. Từ checkout sạch của commit trên chạy các lệnh dưới. Chỉ build đích VoxCPM2. Hai bản vá hỗ trợ Windows, stdin UTF-8, bốn luồng và đường dẫn build ngắn. Nếu hash khác vì máy hoặc compiler khác thì cần review bản dựng và kiểm lại trước khi thay pin. Không bỏ qua kiểm hash hoặc tự nhận binary mới.
+
+```powershell
+git apply --ignore-space-change "$repo/v2/voxcpm2-build/port-win.diff" "$repo/v2/voxcpm2-build/short-path.diff"
+$env:CL = '/MP2 /utf-8'
+cmake -S . -B build/vk -G "Visual Studio 17 2022" -A x64 -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_APP=OFF -DLLAMA_OPENSSL=OFF -DGGML_CUDA=OFF -DGGML_VULKAN=ON -DGGML_NATIVE=ON -DGGML_CCACHE=OFF -DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TOOLS=ON
+cmake --build build/vk --config Release --target voxcpm2-cli --parallel 2
+Get-FileHash -Algorithm SHA256 build/vk/bin/Release/voxcpm2-cli.exe
+```
+
+## Worker Kaggle T4 tùy chọn
+
+1. Chỉ khi người dùng cho phép gửi đúng nội dung ra ngoài, xem cả `text` và `instruct` từng câu. Lệnh mặc định không khởi chạy Kaggle. Đặt `"kaggle":true` ở câu `qwen3` hoặc `voxcpm2` dùng `design` và chạy `& $tts -B $tool --kaggle` với tên cờ đầy đủ. Thiếu một trong hai điều kiện thì dừng. Khi retry, cờ chỉ cần cho những câu được thu lại trên T4.
+2. Cần Kaggle CLI, tài khoản có GPU và Internet trên worker, cấu hình cục bộ hợp lệ tại `~/.kaggle` hoặc `KAGGLE_CONFIG_DIR`. Với token riêng cần cả `KAGGLE_USERNAME`. Không đưa secret vào script hoặc job. Kiểm xác thực trước khi gửi. Lỗi quyền, cấu hình, quota, thời hạn, T4, hash hoặc đầu ra đều dừng, không đổi engine ngầm. Kiểm tra tên phiên riêng đã in trước khi thử lại nếu gián đoạn.
+3. [Launcher](voice_kaggle.py) tạo script riêng với đúng năm trường nội dung gồm engine, language, voice, text và instruct, cùng mã worker và thông số công khai. Không gửi tên job, caption, mẫu âm, profile hay cue. Dữ liệu được duyệt có thể còn trong phiên riêng trên Kaggle. Không dùng với tài liệu cấm chuyển. [Worker](voice_worker.py) kiểm GPU T4, [hash các gói](kaggle-voice-requirements.txt), checkpoint đầy đủ và trả WAV với biên nhận. Qwen3 dùng FP16, VoxCPM2 FP32 trên GPU. Kết quả có thể khác bản GGUF. Kiểm `offline`, `worker`, từng WAV và buộc nghe lại. Đường mới đã test mô phỏng, chưa gửi job production thật.
 
 <a id="asr"></a>
 
@@ -89,24 +162,33 @@ Nếu cần, tạo `phoneme_dict.json` cạnh `lines.json`, ví dụ `{"pixel":"
 # & $tts -B $tool --retry ask answer
 ```
 
-- Mặc định `temperature=0.8`, `top_k=25`, `top_p=0.95`, `repetition_penalty=1.2`, `babble_retries=2`. Tương ứng nhiệt độ ≥ 0, k nguyên 0–1024, p trong (0,1], hệ số lặp > 0 và số lần thử lại nguyên ≥ 0. Tùy chọn cuối điều khiển bộ phát hiện nói thêm của SDK cho đoạn rất ngắn. Nó không sửa được mọi lỗi hụt âm. Không dùng `style`, giữ speed 1. Khi text chứa chỉ dẫn, soạn phụ đề tương ứng hoặc dùng phần lời đã gỡ tag.
+- Riêng VieNeu mặc định `temperature=0.8`, `top_k=25`, `top_p=0.95`, `repetition_penalty=1.2`, `babble_retries=2`. Tương ứng nhiệt độ ≥ 0, k nguyên 0–1024, p trong (0,1], hệ số lặp > 0 và số lần thử lại nguyên ≥ 0. Tùy chọn cuối điều khiển bộ phát hiện nói thêm của SDK cho đoạn rất ngắn. Nó không sửa được mọi lỗi hụt âm. Không dùng `style`, giữ speed 1. Khi text chứa chỉ dẫn, soạn phụ đề tương ứng hoặc dùng phần lời đã gỡ tag.
 - Lần đầu tạo `<id>.raw.wav` với đỉnh 24.000, `<id>.wav` đã hậu kỳ và `voice.json`. Cả hai tệp là mono PCM16 48 kHz. Dùng ID ASCII bắt đầu bằng chữ, tối đa 63 ký tự gồm chữ, số, gạch ngang hay gạch dưới. Đừng dùng tên hệ thống, music, speech, bgm, sfx, mix, reactions hoặc ID chỉ khác nhau về hoa thường. Kiểm âm đầu, cuối, ngắt, số, tên riêng và diễn xuất từng vai. Chia lời quá dài thành nhiều câu nếu nhịp hoặc phát âm chưa đạt.
 - Trước preview, thu lại với cùng `--dict` nếu ban đầu có dùng. Được sửa câu, giọng và thông số của ID thu lại. Khi đổi từ điển, chọn tất cả ID có chuỗi âm vị thay đổi. Câu không đổi âm vị giữ nguyên WAV và thông tin của lần thu gốc. Danh sách ID phải giữ nguyên. Bản thu đang dùng có một dòng log mỗi ID. `calls` và `elapsed` thuộc lệnh gần nhất. `.voice-history/` giữ log cũ cùng WAV và timing đã thay, ngoài gói giao. Nếu đổi giới hạn thời lượng, chọn lại ID đó. Sau khi thu lại, nghe lại, cập nhật phiếu nghe theo hash mới, chạy lại score và QA. Không khôi phục duyệt từ phiên trước.
 - `--align` tạo `<id>.mouth.json` với hash WAV và cue Rhubarb phonetic. Khi retry một câu đã căn miệng, tự căn lại kể cả khi bỏ cờ. Cue chỉ là hình miệng gợi ý. Khi cần lip-sync, tự đối chiếu hình với âm, không suy ra đã đạt mức âm vị. Sau preview chuyển sang revision mới theo [quy trình](../AGENTS.md). Khi cần dùng lại take, sao chép bộ `lines.json`, từ điển, WAV, timing và `voice.json` cùng lịch sử sang vùng làm việc mới trước khi retry. Nếu tiến trình bị ngắt đột ngột, kiểm tra tiến trình, hash và bản lưu trước khi xử lý khóa `.voice-busy`.
 
-## Cười, thở dài và hắng giọng
+<a id="cues"></a>
+## Phản ứng ghép vào lời
 
-```json
-[
-  {"id":"ask","voice":"Quỳnh Anh","text":"Cậu giấu kỹ thật! [cười] Thế mà tớ vẫn tìm ra."},
-  {"id":"answer","voice":"Quốc Tuấn","text":"[thở dài] Lại thua rồi.","cueBank":"low"},
-  {"id":"wrap","voice":"Quỳnh Anh","text":"[hắng giọng] Chơi ván nữa nhé?","cueBank":"high"}
-]
-```
+| Tag tiếng Việt | Tag tiếng Anh ví dụ |
+| --- | --- |
+| [cười nhẹ] | [chuckle] |
+| [cười phá], [cười] | [laugh] |
+| [cười khẩy] | [scoff] |
+| [thở dài] | [sigh] |
+| [hắng giọng] | [clear throat] |
+| [giật mình] | [gasp] |
+| [nức nở] | [sob] |
+| [ngáp] | [yawn] |
+| [ho] | [cough] |
+| [ngập ngừng] | [um] |
+| [trầm trồ] | [wow] |
+| [hụt hơi] | [pant] |
 
-- Chỉ dùng `cueMode` và `cueBank` trên câu có tag và có lời. Mặc định `hybrid` tách lời để TTS đọc từng đoạn với cùng giọng, thông số và từ điển. [vocal_cues.py](vocal_cues.py) chọn một trong hai bộ [mẫu CC0](vocal-cues/sources.json), kiểm SHA-256, giải mã và cắt đúng khoảng đã ghi. Chạy local với sáu MP3 trong repo. `auto` lấy trung vị cao độ ước lượng từ lời, chọn `high` từ 165 Hz và `low` cho trường hợp còn lại. Chọn tay khi cần cố định bộ cho một nhân vật.
-- Trước khi cân toàn câu, mục tiêu từng đoạn là −20 LUFS cho lời, −22 cho cười, −23 cho thở dài và hắng giọng. Khi không đo được LUFS, dùng RMS. Nối chéo 18 ms (864 mẫu). Bản thô của câu ghép đã gồm phản ứng. Đọc `cuePlan` và `composition` trong từng take để biết nguồn, mức âm, bộ đã chọn, điểm nối `rawStart` / `rawEnd` tính bằng mẫu trước trim và co thời gian. Kiểm cả `speechFlags` của đoạn lời trước khi thêm đệm. `sound.score` giữ danh sách nguồn cue.
-- Nghe độ hợp giọng, không gian, âm sát chỗ nối và nhịp câu. Mẫu phản ứng do người khác thu. Khi brief cần đúng chất giọng của nhân vật, dùng bản thu phù hợp đã xác minh. Không ghép lặp bằng `reactions`. Dùng `"cueMode":"native"` khi muốn đối chứng với SDK trên cùng câu. Phản ứng do model tự tạo vẫn có thể thành tiếng nói. Khi chuyển bản cũ có tag sang chế độ ghép cần thu lại những câu đó.
+- Dùng `text` có cả tag và lời, chẳng hạn `"[cười nhẹ] Cầm ly lên, mình đi thôi!"`. [Danh sách alias](dialogue.py) nhận cả dạng không dấu. Caption tự bỏ tag, caption viết tay chứa tag bị chặn. `cueMode` mặc định `hybrid`. Chỉ dùng `native` để đối chứng ba nhóm tag cũ của VieNeu. Không ghép trùng bằng `reactions`.
+- [24 bản cắt CC0](vocal-cues/sources.json) gồm hai mẫu mỗi nhóm. Đối chiếu SHA-256, nguồn, tác giả, giấy phép, điểm cắt trong MP3 gốc và hash bản WAV. [Bộ ghép](vocal_cues.py) kiểm WAV đã cắt 44,1 hoặc 48 kHz, đổi tần số nếu cần. `cueBank` mặc định `auto` dùng trung vị cao độ phần lời. Từ 165 Hz chọn `high`, còn lại chọn `low`. Có thể chỉ định tay một trong hai. Đây là phép đo quãng giọng, không xác định giới tính.
+- `cueMatch` mặc định `none`. Chọn `rubber` để đổi cao độ và giữ formant, `praat` để thử đổi cả hai. Cần Parselmouth để đo và FFmpeg có bộ lọc Rubber Band. Tỉ lệ cao độ 0,85–1,17 và formant 0,93–1,09. Khi thiếu phần hữu thanh hoặc Praat thất bại thì dùng Rubber Band dịch formant và ghi lý do. Chỉ biến đổi mẫu phản ứng. Khảo sát BALANCE trước tích hợp có 14/24 lượt đạt mức tạm khớp trở lên với cách này. Chưa chứng minh liền giọng mọi câu.
+- Mục tiêu −20 LUFS cho lời, phản ứng thấp hơn 2–4 dB tùy loại, dùng RMS khi thiếu số đo LUFS. Nối chéo 18 ms (864 mẫu). Xem `cuePlan`, `composition.bank`, `pitchHz`, `speechFlags` và `segments[].source`, `match`, `rawStart`, `rawEnd` trước trim và co thời gian. `sound.score` giữ nguồn. Nghe khoảng ngắt, màu giọng và chất phòng hai phía mối nối. Những mẫu này là hiệu ứng từ người khác, không dùng làm dữ liệu sao giọng. Khi cần đúng người nói phải có bản thu đã xác minh.
 
 ## Hậu kỳ và kiểm tra từng câu
 
