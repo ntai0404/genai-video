@@ -1,0 +1,111 @@
+{
+  "version": "0.10.63",
+  "platform": "win32-x64",
+  "license": "Apache-2.0",
+  "npmLock": "5917c695572878c0fbd4eb52de227f4ddb4a62d0103928c31cce872428cd411a",
+  "npmVersion": "11.4.2",
+  "tools": {
+    "node.exe": {
+      "sha256": "f92545eb2742aff13dc8efe5b0ebcef77f789020ba15926252ed749b2cf0784d",
+      "version": "v24.3.0"
+    },
+    "ffmpeg.exe": {
+      "sha256": "74db6c184a03dba2bdfe23e1a1f41cf5a8385bc1de6a7a1b26db1dc541abef93",
+      "version": "ffmpeg version 8.0.1-full_build-www.gyan.dev"
+    },
+    "ffprobe.exe": {
+      "sha256": "55bb6c6289367ae2383efa86b26bf2596f8adb72ac747360eb13df162354161c",
+      "version": "ffprobe version 8.0.1-full_build-www.gyan.dev"
+    }
+  },
+  "browser": {
+    "version": "158.0.8127.107",
+    "archive": "chrome-headless-shell-win64.zip",
+    "url": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.107/win64/chrome-headless-shell-win64.zip",
+    "sha256": "8d16d67cab7cd6a45a90af8cb56446c02afad7e5d6f2e3741f026054607b7de8",
+    "executable": "chrome-headless-shell-win64/chrome-headless-shell.exe",
+    "binary": "aee9722746aeb07693b43bde860e393ef4f1507bc39508676ab24cbdc8b88f9c"
+  },
+  "vendor": {
+    "BeVietnamPro-Medium.ttf": {
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268",
+      "license": "OFL-1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/bevietnampro/BeVietnamPro-Medium.ttf",
+      "version": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+    },
+    "BeVietnamPro-ExtraBold.ttf": {
+      "sha256": "44dbfa01553d227bec76ba6446c5618870a76a4a3297f41630dde859d0650d02",
+      "license": "OFL-1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/bevietnampro/BeVietnamPro-ExtraBold.ttf",
+      "version": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+    },
+    "IBMPlexMono-Medium.ttf": {
+      "sha256": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+      "license": "OFL-1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexmono/IBMPlexMono-Medium.ttf",
+      "version": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+    },
+    "bevietnampro-OFL.txt": {
+      "sha256": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "license": "OFL-1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/bevietnampro/OFL.txt",
+      "version": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+    },
+    "ibmplexmono-OFL.txt": {
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "license": "OFL-1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/ibmplexmono/OFL.txt",
+      "version": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9"
+    },
+    "gsap.min.js": {
+      "sha256": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+      "license": "GSAP Standard License",
+      "package": "gsap",
+      "entry": "gsap/dist/gsap.min.js",
+      "version": "3.14.2",
+      "source": "https://registry.npmjs.org/gsap/-/gsap-3.14.2.tgz"
+    },
+    "lottie_light.min.js": {
+      "sha256": "9588432bec30c8ef8200bac4a67d8aaad881047bc2a6c9fa624d90ec96402410",
+      "license": "MIT",
+      "package": "lottie-web",
+      "entry": "lottie-web/build/player/lottie_light.min.js",
+      "version": "5.13.0",
+      "source": "https://registry.npmjs.org/lottie-web/-/lottie-web-5.13.0.tgz"
+    },
+    "lottie.min.js": {
+      "sha256": "2eb762973aec914d981f426123040bfac9d26217239605e225ddc7cee17618ac",
+      "license": "MIT",
+      "package": "lottie-web",
+      "entry": "lottie-web/build/player/lottie.min.js",
+      "version": "5.13.0",
+      "source": "https://registry.npmjs.org/lottie-web/-/lottie-web-5.13.0.tgz"
+    },
+    "lottie-license.md": {
+      "sha256": "9d8d4d8b4bb99572ee8b51025a30b8493d949798cac465c6c15b1b29420bcb06",
+      "license": "MIT",
+      "package": "lottie-web",
+      "entry": "lottie-web/LICENSE.md",
+      "version": "5.13.0",
+      "source": "https://registry.npmjs.org/lottie-web/-/lottie-web-5.13.0.tgz"
+    },
+    "three.min.js": {
+      "sha256": "133a75de0c43811731e8f2aebe76294918b396dbdb97daee25f978fb9bcb5b79",
+      "license": "MIT",
+      "package": "three",
+      "entry": "three/build/three.module.min.js",
+      "version": "0.180.0",
+      "source": "https://registry.npmjs.org/three/-/three-0.180.0.tgz"
+    },
+    "three-license.txt": {
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+      "license": "MIT",
+      "package": "three",
+      "entry": "three/LICENSE",
+      "version": "0.180.0",
+      "source": "https://registry.npmjs.org/three/-/three-0.180.0.tgz"
+    }
+  },
+  "cliSha256": "ca944e3791b712b4ebd252a826f758e81f5b1a491d70aae9e6d4a395eb178bf4",
+  "treeSha256": "a82bef6e68b2cb24a312090b4af72a20772a886062c3d2d2e98c85da66ecc389"
+}

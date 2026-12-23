@@ -17,6 +17,16 @@
 
 **Thử nghiệm** — Sinh hình, sửa các tư thế và nội suy chọn lọc cần so với bản bỏ nội suy tại nét mặt, bàn tay, biên che khuất và chuyển cảnh. Không nội suy xuyên cut. Không gắn RIFE, một model hay GPU vào quy trình chung. Thiếu kiểm bắt buộc ở tốc độ thường thì BLOCKED. Kết quả ở một shot không chứng minh năng lực tổng quát.
 
+### Ba cách dựng hình đã kiểm
+
+| Khi nào chọn | Đường dựng | Ranh giới cần kiểm |
+|---|---|---|
+| Pixel art, thao tác vẽ độc lập từng frame, cắt ghép đơn giản | Pillow với `scene.py` và `frame(i,t,w,h)` | Dùng trực tiếp trong studio. Kiểm viền, tỉ lệ, font và mốc cắt. Không cần trình duyệt. |
+| HTML/CSS đã có, thích hợp chỉnh nhanh, có `gm.timeline` hoặc `gm.onFrame` | GiveMotion local, xuất MP4 câm rồi nhập `picture` | Xem đối chứng `runs/v2/hyperframes-survey/REPORT.md` nếu còn trên máy. Kiểm bằng chứng renderer, đúng FPS và từng lần dùng nguồn. Không khởi động workflow V0.1 cho job mới. |
+| Demo UI/SaaS, SVG dữ liệu, kinetic typography, chồng hình tư liệu, 3D hoặc cần kiểm theo selector | [HyperFrames 0.10.63](HyperFrames.md) qua [hyperframes.py](hyperframes.py) → `picture.mp4` | 2D dùng phần mềm một worker. WebGL thử `--browser-gpu` và kiểm log thực. Chụp phóng to, xem lúc chuyển động, đọc các cảnh báo, so với master. |
+
+Ba cách này là lựa chọn cho từng brief. Editor phù hợp khác vẫn nhập qua cùng hợp đồng. Không suy từ WebGL hình học ra khả năng diễn hoạt nhân vật. Với HyperFrames, chạy `lint`, `check`, `motion` nếu có ý đồ khai báo, `snapshot --at 1 --zoom '#title'`, rồi `render`. Dùng `hyperframes.bind(plan)` trước khi phối tiếng. Giữ `picture.receipt.json`, nguồn và quyền của từng tệp. Xem chi tiết trong [hướng dẫn cài và dựng offline](HyperFrames.md).
+
 ### Đầu vào cho studio.py
 
 - Chọn một đầu vào dựng. Dùng `scene.py` trả frame PIL hoặc khai `"picture":"picture.mp4","visual":["picture.mp4"]`, thêm các tài nguyên thực dùng vào visual/shotAssets và rights. Với picture, bỏ scene.py. Xuất từ editor tùy chọn một luồng hình H.264 MP4 câm yuv420p, pixel vuông, đúng kích thước, CFR bắt đầu 0 và đúng số frame. Studio giải mã nháp, sao chép luồng hình vào master và so hash luồng. Lưu bản gốc yêu cầu riêng để đối chiếu, kể cả khi đã xuất hình. Không đổi profile ngầm.

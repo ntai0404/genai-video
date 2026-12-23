@@ -1,6 +1,9 @@
 /jobs/** -text
 /example/** -text
 /evidence-0.2.1/** -text whitespace=cr-at-eol
+/hyperframes*-lock.json text eol=lf
+/hyperframes*.py text eol=lf
+/hyperframes-offline.cjs text eol=lf
 /voice-lock.json text eol=lf
 /asr-lock.json text eol=lf
 /pho-lock.json text eol=lf
