@@ -178,4 +178,70 @@ class Grounding(unittest.TestCase):
         accept()
         self.assertEqual(read('technical.json')['observed']['sources'],{})
 
+
+class VideoGrounding(unittest.TestCase):
+    """Adjacent frames are deliberately similar enough for the old spatial thresholds."""
+
+    def setUp(self):
+        import numpy as np
+        temp = tempfile.TemporaryDirectory(dir=scratch)
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        y, x = np.indices((90, 160))
+        base = np.stack((x, 2*y, 210-x), axis=-1).astype('uint8')
+        self.frames = np.stack([base+i for i in range(20)])
+        self.source = self.write('source', self.frames)
+        self.use = dict(id='pan', kind='video', mode='authentic', box=[0, 0, 160, 90],
+                        frames=[0, 12], offset=4)
+
+    def write(self, name, frames):
+        import subprocess
+        path = self.folder/(name+'.mkv')
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pixel_format', 'bgr24',
+                        '-s', '160x90', '-r', '10', '-i', '-', '-c:v', 'ffv1', '-pix_fmt', 'bgr0', path],
+                       input=frames.tobytes(), check=True)
+        return path
+
+    def test_neighbor_not_just_similarity(self):
+        master = self.write('correct', self.frames[4:16])
+        self.assertGreater(g.similarity(self.frames[4], self.frames[5])['correlation'], .99)
+        result = g.visual(master, self.source, self.use, '10')
+        self.assertEqual(result['offsetCosts']['0'], 0)
+        for offset in (3, 5):
+            with self.assertRaisesRegex(ValueError, 'frame offset'):
+                g.visual(master, self.source, dict(self.use, offset=offset), '10')
+        with self.assertRaisesRegex(ValueError, 'retime'):
+            g.visual(master, self.source, self.use, '25')
+
+    def test_identical_adjacent_window_is_not_evidence(self):
+        frozen = self.frames.copy()
+        frozen[:] = frozen[0]
+        master = self.write('frozen', frozen)
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            g.visual(master, master, self.use, '10')
+
+    def test_mask_preserves_temporal_and_visible_identity(self):
+        images = self.frames[4:16].copy()
+        images[:, 68:88, 4:100] = 255
+        master = self.write('title', images)
+        use = dict(self.use, exclude=[[4, 68, 96, 20]])
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            g.visual(master, self.source, self.use, '10')
+        proof = g.visual(master, self.source, use, '10')
+        self.assertEqual(proof['visiblePixels'], 160*90-96*20)
+        with self.assertRaisesRegex(ValueError, 'offset'):
+            g.visual(master, self.source, dict(use, offset=5), '10')
+        images[8, :36, 40:120] = 0
+        with self.assertRaisesRegex(ValueError, 'differs at frame 8'):
+            g.visual(self.write('tamper', images), self.source, use, '10')
+
+    def test_mask_validation(self):
+        for mask in ([], [[1, 1, 0, 10]], [[0, 0, 160, 23]], [[0, 89, 1, 3]],
+                     [[0, 2, 2.5, 2]], [[False, 0, 2, 2]], [[0, 0, 2, 2]]*5):
+            with self.subTest(mask=mask), self.assertRaisesRegex(ValueError, 'exclu'):
+                g.visible(dict(self.use, exclude=mask))
+        with self.assertRaisesRegex(ValueError, 'video'):
+            g.visible(dict(self.use, kind='image', exclude=[[1, 1, 12, 12]]))
+
+
 if __name__=='__main__':unittest.main()

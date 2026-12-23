@@ -76,6 +76,25 @@ def transformation(asset,operation):
     # "allowed" constrains editing for fidelity. No license metadata is required.
     need(known(operation) and (not asset.get('allowed') or operation in asset['allowed']),'transformation')
 
+def exclusions(use):
+    """Small, explicit rectangles in output pixels. Never mask a whole reference."""
+    if 'exclude' not in use:
+        return []
+    rects = use['exclude']
+    need(use.get('kind') == 'video' and use.get('mode') != 'creative' and
+         isinstance(rects, list) and 1 <= len(rects) <= 4, 'video exclusion list')
+    x, y, w, h = use['box']
+    area = 0
+    for rect in rects:
+        need(isinstance(rect, list) and len(rect) == 4 and all(type(i) is int for i in rect),
+             'exclusion pixels')
+        a, b, c, d = rect
+        need(x <= a < a+c <= x+w and y <= b < b+d <= y+h, 'exclusion outside reference')
+        area += c*d
+    need(4*area <= w*h, 'exclusion exceeds 25% of reference')
+    return rects
+
+
 def grounding(b,t,rows):
     assets={a['id']:a for a in rows}
     shots={s['id']:s for s in t['shots']}
@@ -101,6 +120,10 @@ def grounding(b,t,rows):
         shot=shots[u['shot']]
         asset=assets[u['asset']]
         need(asset['id'] in shot['assets'],'missing shot binding')
+        if 'exclude' in u:exclusions(u)
+        if 'montage' in u:
+            need(mode in ('supplied','authentic') and u.get('kind')=='video' and
+                 u['montage']=='edl.json','montage use')
         if mode=='creative':
             need(asset['origin'] in ('authored','generated','derived'),'creative origin')
             need(not set(u)&{'sha256','entity','edition','kind','traits','frames','box','cue'},'ambiguous creative use')

@@ -142,6 +142,12 @@ def engine_bindings(x,shots,rows):
         claimed[shot['id']]=engine
     return local_kind,claimed
 
+def tools_for(config):
+    tools = ['studio.py','contracts.py','sound.py','grounding.py','dialogue.py']
+    if any('montage' in u for u in config.get('grounding', [])):
+        tools.append('montage.py')
+    return tools
+
 def preview():
     x=read('settings.json')
     b=config_docs(x); p=b['profile']; start=time.monotonic()
@@ -178,7 +184,7 @@ def preview():
     log+=[dict(a,by='operator') for a in x.get('attempts',[])]
     save('capability-log.json',dict(**common(x),attempts=log))
     validate(root,load(root))
-    for f in ['studio.py','contracts.py','grounding.py','restore.md','skills','sound.py','dialogue.py']:
+    for f in tools_for(x)+['restore.md','skills']:
         if here==root/'tools':continue
         if not (here/f).exists():continue
         (root/'tools').mkdir(exist_ok=True)
@@ -246,7 +252,7 @@ def visual_key(files):
         items.append((f,h))
     return digest(sorted(items))
 def match_tools():
-    for name in ['studio.py','contracts.py','sound.py','grounding.py','dialogue.py']:
+    for name in tools_for(read('settings.json')):
         need(sha(here/name)==sha(Path('tools')/name),'tool drift, preview again')
 def render():
     check_preview()

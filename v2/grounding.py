@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from contracts import Q, need, sha, tick
+from contracts import Q, exclusions, need, sha, tick
 
 
 class Direct(HTTPRedirectHandler):
@@ -83,22 +83,66 @@ def caption(text, size):
     return im
 
 
-def similarity(reference, actual):
+def visible(use):
+    rects = exclusions(use)
+    if not rects:
+        return None
+    x, y, w, h = use['box']
+    mask = np.full((h, w), 255, np.uint8)
+    for a, b, c, d in rects:
+        mask[b-y:b-y+d, a-x:a-x+c] = 0
+    return mask
+
+
+class Registration:
+    """Compare whole-window costs. A slow pan can pass every individual image threshold."""
+    def __init__(self, mask):
+        self.mask = mask
+        self.costs = [0., 0., 0.]
+        self.counts = [0, 0, 0]
+
+    def add(self, actual, before, expected, after):
+        for i, candidate in enumerate((before, expected, after)):
+            if candidate is not None:
+                self.costs[i] += cv2.norm(candidate, actual, cv2.NORM_L2SQR, self.mask)
+                self.counts[i] += 1
+
+    def finish(self, key):
+        n = self.counts[1]
+        need(n, 'empty registration')
+        costs = {str(i-1): int(round(c)) for i, c in enumerate(self.costs) if self.counts[i] == n}
+        for shift in ('-1', '1'):
+            if shift in costs:
+                need(costs['0'] < costs[shift],
+                     f'{key} frame offset ambiguous or wrong, adjacent {shift} costs {costs}')
+        return costs
+
+
+def similarity(reference, actual, mask=None):
     # Compression changes samples. Compare color and detail, including sparse glyphs.
-    # Full resolution, every pixel. Recover covariance from the squared distance
+    # Full resolution on every visible pixel. Recover covariance from squared distance
     # instead of allocating several full-size floating-point frames.
     a,b=[np.ascontiguousarray(im) for im in (reference,actual)]
     need(a.dtype==b.dtype==np.uint8 and a.shape==b.shape,'reference pixels')
-    n=a.shape[0]*a.shape[1]
-    ma,sa=cv2.meanStdDev(a)
-    mb,sb=cv2.meanStdDev(b)
+    n=a.shape[0]*a.shape[1] if mask is None else cv2.countNonZero(mask)
+    need(n > 0, 'no visible reference')
+    ma,sa=cv2.meanStdDev(a,mask=mask)
+    mb,sb=cv2.meanStdDev(b,mask=mask)
     va,vb=float((sa**2).sum()),float((sb**2).sum())
-    distance=cv2.norm(a,b,cv2.NORM_L2SQR)/n-float(((ma-mb)**2).sum())
+    distance=cv2.norm(a,b,cv2.NORM_L2SQR,mask)/n-float(((ma-mb)**2).sum())
     corr=(va+vb-distance)/(2*max((va*vb)**.5,1.e-9))
     err=cv2.absdiff(a,b)
-    good=cv2.countNonZero(cv2.inRange(err,(0,0,0),(72,72,72)))
-    return dict(mae=round(sum(cv2.mean(err))/3,4),correlation=round(corr,6),
+    good=cv2.inRange(err,(0,0,0),(72,72,72))
+    good=cv2.countNonZero(good if mask is None else cv2.bitwise_and(good,mask))
+    return dict(mae=round(sum(cv2.mean(err,mask=mask))/3,4),correlation=round(corr,6),
                 badFraction=round((n-good)/n,6))
+
+
+def match(reference, actual, key, frame, mask=None):
+    score = similarity(reference, actual, mask)
+    need(score['correlation'] >= .96 and score['mae'] <= 10 and score['badFraction'] < .01,
+         f'{key} differs at frame {frame} {score}')
+    return score
 
 
 def visual(master, source, use, fps):
@@ -106,6 +150,8 @@ def visual(master, source, use, fps):
     start, end = use['frames']
     kind = use['kind']
     clip = None
+    mask = visible(use)
+    registration = Registration(mask)
     if kind == 'text':
         need(use['excerpt'] in Path(source).read_text('utf-8-sig'), 'missing source excerpt')
         ref = caption(use['caption'], (w, h))
@@ -121,31 +167,49 @@ def visual(master, source, use, fps):
     try:
         need(cap.set(cv2.CAP_PROP_POS_FRAMES, start), 'master seek')
         if clip is not None:
-            need(clip.set(cv2.CAP_PROP_POS_FRAMES, use['offset']), 'clip seek')
+            offset = use['offset']
+            need(type(offset) is int and offset >= 0 and
+                 clip.set(cv2.CAP_PROP_POS_FRAMES, max(0, offset-1)), 'clip seek')
             need(abs(clip.get(cv2.CAP_PROP_FPS)-float(Q(fps))) < .001, 'unsupported retime')
+            need(abs(cap.get(cv2.CAP_PROP_FPS)-float(Q(fps))) < .001, 'master fps')
+
+            def next_frame():
+                ok, img = clip.read()
+                if not ok:
+                    return None
+                need(abs(w*img.shape[0]/h/img.shape[1]-1) <= .015, 'clip range or aspect')
+                return cv2.resize(img, (w, h), interpolation=cv2.INTER_AREA)
+
+            previous = next_frame() if offset else None
+            ref = next_frame()
         for frame in range(start, end):
             ok, raw = cap.read()
             need(ok, 'master decode')
-            if clip is not None:
-                ok, ref = clip.read()
-                need(ok and abs(w*ref.shape[0]/h/ref.shape[1]-1) <= .015, 'clip range or aspect')
-                ref = cv2.resize(ref, (w, h), interpolation=cv2.INTER_AREA)[:, :, ::-1]
             region = raw[y:y+h, x:x+w]
+            if clip is not None:
+                need(ref is not None, 'clip range or aspect')
+                following = next_frame()
+                registration.add(region, previous, ref, following)
+                scores.append(match(ref, region, use['id'], frame, mask))
+                previous, ref = ref, following
+                continue
             if kind == 'text':
                 # A single wrong digit occupies too few pixels to affect whole-box correlation.
                 ink = np.asarray(ref.convert('L'), dtype=np.int16)
                 luma = cv2.cvtColor(region, cv2.COLOR_BGR2GRAY)
                 need(np.max(np.abs(ink-luma)) <= 64, f"{use['id']} glyph differs at frame {frame}")
-            score = similarity(ref, region[:, :, ::-1])
-            need(score['correlation'] >= .96 and score['mae'] <= 10 and score['badFraction'] < .01,
-                 f"{use['id']} differs at frame {frame} {score}")
-            scores.append(score)
+            scores.append(match(ref, region[:, :, ::-1], use['id'], frame))
     finally:
         cap.release()
         if clip is not None:
             clip.release()
-    return dict(count=len(scores), worstMAE=max(s['mae'] for s in scores),
-                minCorrelation=min(s['correlation'] for s in scores))
+    result = dict(count=len(scores), worstMAE=max(s['mae'] for s in scores),
+                  minCorrelation=min(s['correlation'] for s in scores))
+    if clip is not None:
+        result['offsetCosts'] = registration.finish(use['id'])
+        if mask is not None:
+            result['visiblePixels'] = cv2.countNonZero(mask)
+    return result
 
 
 def samples(path, channels=1):
@@ -184,8 +248,13 @@ def compare_channel(ref,actual,start):
 def compare(master, docs):
     cues = {c['id']: c for c in docs['timeline']['cues']}
     result = {}
-    for use in docs['brief']['grounding']:
-        if use['mode'] == 'creative':
+    uses = docs['brief']['grounding']
+    if any('montage' in u for u in uses) or any(
+            a['path'] == 'montage.receipt.json' for a in docs.get('asset-manifest', {}).get('assets', [])):
+        from montage import check_master
+        result.update(check_master(master, docs))
+    for use in uses:
+        if use['mode'] == 'creative' or 'montage' in use:
             continue
         src = use['asset']
         need(sha(src) == use['sha256'], 'reference changed')
