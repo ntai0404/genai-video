@@ -37,7 +37,9 @@ Get-Command node.exe,ffmpeg.exe,ffprobe.exe | ForEach-Object { Get-FileHash -Lit
 | `runs/hyperframes/0.10.63/` | Bản riêng của node.exe, FFmpeg, ffprobe, package-lock, node_modules, Chrome Headless Shell và vendor. Cài trong thư mục tạm mới, kiểm xong mới đặt vào vị trí này. |
 | `runs/hyperframes/` | Hồ sơ, cache và bản sao staging từng lệnh là tạm thời. Cache bộ cài nằm riêng trong downloads. Git bỏ qua runs. |
 
-[Trình cài](hyperframes_runtime.py) kiểm digest cây node_modules và Chrome, kể cả JS phụ thuộc và DLL. Hai log debug cạnh Chrome không tham gia digest. Bản khóa này dành cho Windows x64. Đổi trình duyệt, bản npm, nền tảng hoặc bản phát hành phải kiểm lại bằng render và decode trước khi thay lock. Đã kiểm cài offline hai lần trên máy có các công cụ bootstrap. Chưa thử tải mới toàn bộ qua mạng trên máy trắng.
+[Trình cài](hyperframes_runtime.py) kiểm digest cây node_modules và Chrome, kể cả JS phụ thuộc và DLL. Hai log debug cạnh Chrome không tham gia digest. Bản khóa này dành cho Windows x64. Đổi trình duyệt, bản npm, nền tảng hoặc bản phát hành phải kiểm lại bằng render và decode trước khi thay lock. Có hai digest đầy đủ. `treeSha256` gồm cả nhánh tùy chọn `@img/sharp-wasm32`, `@emnapi/runtime`, `tslib`. `treeWithoutSharpWasmSha256` dành cho cache Windows cũ khi npm đã bỏ qua cả nhánh đó. Chênh lệch quan sát được là 38 tệp và metadata của npm. Mỗi digest bao gồm cả `node_modules/.package-lock.json`. Không bỏ qua thư mục nào để cho cài đặt qua kiểm tra. Lệnh `verify` và biên bản in đúng digest thực dùng.
+
+Đã kiểm `install --fetch` rồi `verify` trong cây thư mục mới, không có `runs/` hoặc cache có sẵn, trên Windows x64 đã có Python, Node và FFmpeg đúng hash. Log npm có 83 lần tải trúng đủ 83 mục hoạt động và 49 mục không cài theo nền tảng. Chrome, font và thông báo OFL được tải lại theo lock. Đã kiểm thêm bản nguồn trích từ Git với đúng bộ tải vừa tạo. Lần cài thứ hai dùng `npm ci --offline` và cả 83 gói đều đọc từ cache. Hai lần dựng ví dụ 120 khung ở mỗi môi trường cho cùng SHA-256. Thử truyền hash sai đã dừng trước khi xuất hình và biên bản. Chưa thử trên Windows hoặc driver khác.
 
 ## 2. Chọn nguồn hình và ghim vendor
 
@@ -117,9 +119,51 @@ Thêm `hf/index.motion.json` khi cần kiểm thời điểm xuất hiện, th�
 - `check` dùng CLI thật, không cache. Nó tự đọc motion nếu có. `motion` là cách yêu cầu bắt buộc có file, được bật và lấy mẫu. Bỏ lệnh motion khi không khai. Dùng `--plan settings.json` thay plan.json khi dựng từ cấu hình đã chuẩn bị riêng. Không ghi đè job đã có picture hay duyệt.
 - `snapshot` nhận giây thập phân trong [0, duration), tách bằng dấu phẩy. Muốn soi frame i tại FPS F, dùng i/F dưới dạng số thập phân. `--zoom` chụp mật độ 2× theo selector. Mở các PNG ở thư mục `hf-proof/snapshot-…/frames/`, đọc stdout, stderr và result.json đúng lượt. Chú ý chữ sát mép, dấu, tương phản và thứ tự. Không dùng crop zoom để kết luận toàn khung.
 - `render` tự chạy lại lint và check trên bản nguồn vừa ghim, không tin kết quả cũ. Cờ xuất MP4 gồm `--workers 1 --quality looks --crf 16 --refuse-outside-files --no-best-effort` và FPS theo profile. Hai cờ cuối thuộc lệnh render của CLI 0.10.63. Mọi lệnh xem hoặc kiểm đều qua cùng bước kiểm nguồn và chặn mạng. Lỗi ở bất kỳ bước nào phải dừng. Cảnh báo có thể vẫn trả 0, đọc `check.stdout` và xem hình trước khi duyệt. Điều kiện motion sai phải chặn.
-- 2D HTML/CSS/SVG mặc định `--no-browser-gpu`. Với WebGL hoặc cảnh cần tăng tốc, thêm `--browser-gpu` ở check, motion, snapshot và render. Cờ này chọn GPU trình duyệt, không đổi sang mã hóa GPU. Kiểm `gpuFlags`, ảnh và log, không suy có Iris Xe chỉ từ cờ. Trên i7-1165G7 đã thấy ANGLE D3D11. Không bật GPU mặc định cho mọi job.
-- Để kiểm độ lặp, dựng cùng nguồn ở hai thư mục mới và so `files`, `browser`, `profile`, `sha256` trong biên bản. Trên máy thử, ví dụ bốn giây bên trên cho cùng hash ở hai lượt. Bản đầu của phim “Ba lớp, một vòng” có sai khác ở viền chữ khi thay đổi `scale` theo từng phần nhỏ của pixel dù chỉ dùng phần mềm một worker. Giữ nguyên chuyển động máy và đổi tiêu đề sang `translateY` theo pixel nguyên, hai lượt dựng đủ 513 khung của bản sửa cho cùng hash. Với composition UI Orbit, hai lượt phần mềm trên cùng nguồn vẫn khác 156/420 khung giải mã. Sai khác tuyệt đối trung bình trên 420 khung là 0,37 trên thang 255 của các kênh màu. Không suy rộng kết quả lặp byte của một phim cho mọi HTML, GPU hoặc phiên bản driver. Khi cần ghép lại tiếng với hình giữ nguyên từng byte, tái dùng `picture.mp4` đã ghim.
-- Với `<video>`, dùng tệp cục bộ, đặt muted, khai ID, thời điểm, thời lượng và track. Hạn chế `backdrop-filter: blur` trên video, dùng lớp màu bán trong suốt khi đủ. Xem log để phân biệt DrawElement và screenshot. Kiểm frame nguồn, vùng crop, tracking, wipe và đúng đoạn qua master. HyperFrames có thể chọn screenshot khi hiệu ứng không tương thích. CLI có thể thử tải OpenCV.js cho dò mặt. Bộ chặn từ chối trước khi gửi, ghi `optionalDenied`. Phép dò đó chưa được thực hiện. Nếu cần kiểm, duyệt trực tiếp hoặc dùng phép kiểm local đã xác minh.
+
+### Chọn GPU và kiểm tra phần cứng
+
+- 2D HTML/CSS/SVG mặc định `--no-browser-gpu`, một worker. Với WebGL hoặc cảnh cần tăng tốc, thêm `--browser-gpu` nhất quán ở check, motion, snapshot và render. Mã hóa vẫn dùng CPU.
+- Ngay trước lệnh GPU, [probe](hyperframes-gpu.cjs) dùng Puppeteer của bộ đã khóa, Chrome Headless Shell cùng chế độ ANGLE D3D11 và trang trắng offline. Kiểm tạo context WebGL2, ghi rồi đọc pixel, renderer không che tên, renderer và trạng thái WebGL của Chromium qua CDP. Xem `hf-proof/<lượt>/gpu.json` và `gpu.stderr`. Đã thử trực tiếp trên Intel Iris Xe. SwiftShader, WARP, software, thiếu bằng chứng phần cứng hoặc timeout 16 giây sẽ dừng. Kiểm driver và phiên desktop trước khi thử lại. Chỉ chọn phần mềm tường minh khi cảnh phù hợp.
+- Job GPU chặn Chrome chạy sai cờ và thêm `--disable-software-rasterizer`. `gpuEvidence` liên kết hash của `gpu.json` với biên bản. Trên máy thử Intel Iris Xe, probe xác nhận D3D11 trong 2,25 giây và từ chối lần thử ép SwiftShader sau 1,86 giây. Đây là kiểm tra trước lệnh và xác nhận cờ của các tiến trình, không đo mức dùng GPU liên tục ở từng frame.
+
+### Khóa thời gian và kiểm chuyển động
+
+1. Dùng thời gian tuyệt đối theo giây hoặc mẫu WAV. Đánh dấu sự kiện rời rạc bằng chỉ số nguyên. Giữ số lẻ cho dịch chuyển và góc quay chậm, cấm `Math.round` tọa độ để chữa sai lệch byte. Không áp xung nhảy bậc một khung lên thân vật thể, camera hoặc toàn khung. Dùng đường cong lên lực 2–3 khung tới phách và nhả mềm. Giảm biên độ theo kích thước. Ưu tiên đèn, phím và chi tiết tại nhịp. Xem đoạn chuyển ở 1×, đo tốc độ và gia tốc tại phách rồi mới quyết định FPS.
+2. Tải font đúng độ đậm và chuỗi tiếng Việt. Chờ `document.fonts.ready` và `await Promise.all([...document.images].map(im => im.decode()))` trước khi công bố timeline. Bỏ lazy loading, chờ ảnh tạo bằng JS và texture riêng. Dùng seed cố định. Không lấy `Date.now`, thời gian thực, timer hoặc callback khung hình tự chạy làm mốc. Tắt CSS transition và animation tự chạy. Với Web Animations API, pause rồi gán `currentTime` tại mỗi lần seek. Dựng được cùng trạng thái khi tua lùi.
+3. Đọc `timingWarnings` trong biên bản. Đây là gợi ý từ mã nguồn do người dựng viết, có thể báo dư hoặc bỏ sót. Kiểm riêng chữ, bóng mờ và scale 3D khi có vùng lệch. Không thêm `will-change` cho tất cả lớp. So ảnh đúng độ phân giải trước khi chọn cách tách lớp.
+4. Dựng hai lần ở hai thư mục mới, cùng nguồn, thời lượng, profile, worker và digest runtime. Không sao chép picture hoặc biên bản cũ. So `files`, `profile`, `runtimeTree`, `browser`, `commands[].argv`, `sha256`. Khi cần trùng từng byte, ở thư mục thứ hai chạy `& $py -B $hf render --samples 12 --expect-sha256 $digest` với `$digest` lấy từ `sha256` của biên bản thứ nhất. Lệnh vẫn dựng thật. Nếu khác, xem `hf-proof/<lượt>/comparison.json`, không có picture hay receipt mới để ghép. Khi phân tích khác biệt, dựng hai lượt bình thường rồi dùng `ffmpeg -v error -i picture.mp4 -map 0:v:0 -f framehash -hash sha256 -` để so từng hình giải mã. Một sai lệch nhỏ trước mã hóa có thể lan sang nhiều khung H.264. Không suy rộng độ lặp của một phim sang mọi HTML hoặc driver. Khi chỉ đổi tiếng, dùng lại hình đã ghim theo điều kiện của Studio.
+
+Ví dụ nhấn phách bằng thời gian giây. Biên độ đạt cực đại đúng phách, vận tốc bằng không tại đỉnh và hai đầu. Khi đổi FPS, giữ mốc cue theo WAV.
+
+```js
+function ease01(t) {
+  const u = Math.max(0, Math.min(1, t))
+  return u * u * (3 - 2 * u)
+}
+function pulse(seconds, beatTime, fps) {
+  const delta = seconds - beatTime
+  return ease01(1 + delta * fps / 3) * (1 - ease01(delta / 0.25))
+}
+```
+
+- Với `<video>`, dùng tệp cục bộ, đặt muted, khai ID, thời điểm, thời lượng và track. Ghim nguồn CFR và mốc bắt đầu, đặt `preload="auto"`, không tự gọi play hoặc seek cạnh tranh với engine. Nếu tự nạp khung video, chờ `seeked` và xác nhận PTS của khung đã giải mã trước khi chụp. Hạn chế `backdrop-filter: blur` trên video, dùng lớp màu bán trong suốt khi đủ. Xem log để phân biệt DrawElement và screenshot. Kiểm frame nguồn, vùng crop, tracking, wipe và đúng đoạn qua master. HyperFrames có thể chọn screenshot khi hiệu ứng không tương thích. CLI có thể thử tải OpenCV.js cho dò mặt. Chủ đích giữ offline, bộ chặn từ chối trước khi gửi và ghi `optionalDenied`. Phép dò đó chưa được thực hiện. Nếu cần kiểm, duyệt trực tiếp hoặc dùng phép kiểm local đã xác minh.
+
+### Khoanh vùng khi hai lần dựng khác byte
+
+Trên Windows x64 với một worker phần mềm, đã ghi hash luồng JPEG mà Chromium chuyển cho FFmpeg. Các vùng lệch xuất hiện ngay trước H.264, dù ảnh và thời gian đầu vào khớp. Cùng cờ CLI và cùng phiên bản chưa đủ đảm bảo độ lặp. Các phép đo dưới đây là trên hai cảnh 14 giây, 1280 × 720, 30 fps.
+
+| Cảnh | Khung JPEG lệch trước khi sửa | Khung BGR lệch sau khi giải mã bản cũ | Cách xử lý theo vùng |
+|---|---:|---:|---|
+| Orbit | 22/420 | 174/420 | Tách lớp biến đổi của nút Covers và cửa sổ chi tiết. Vẽ một lần dấu × từ cùng đường nét SVG qua `Path2D` lên Canvas 120 × 120 khi hiển thị ở 20 × 20. Kiểm riêng phần mở ảnh cuối. |
+| ISS | 26/420 | 32/420 | Thêm `will-change: transform` cho các nhãn có bóng di chuyển gồm `.pair`, `#idband`, `#idcity` và `#lower`. Không đổi video hay seek. Hai lần qua CLI cho cùng hash, khớp 420/420 khung. |
+
+Phải so lại **cả đoạn** sau mỗi lần sửa. Ở Orbit, một cặp đầu khớp byte nhưng cặp tiếp theo lệch 39 khung cuối. Thay họa tiết xoay bằng Canvas vẫn lệch. Khi kiểm riêng 90 khung cuối, bốn lần đầu khớp, lần thứ năm lệch ở viền thông báo tại các khung 408–419. Riêng khung 408 có 577 pixel lệch, tối đa 6/255, trước khi nén H.264.
+
+Giữ SVG của ảnh bìa. Ở thông báo, thay `box-shadow:0 4px 13px #15183656` bằng `box-shadow:0 2px 0 #15183656`. Dùng `will-change:transform` có chọn lọc trên `#covers,#detail,#added,#mouse`. Hai lượt thu mới trùng cả 420 ảnh JPEG. Hai lần dựng độc lập qua CLI production cũng trùng byte và trùng 420/420 khung sau giải mã. Các hash MP4 bắt đầu bằng `76b38dc53c9f` với Orbit và `a3cc33e4aee5` với ISS trên máy thử. Đây là kết quả của các mẫu đã sửa, không phải cam kết lặp byte cho mọi HTML. Không rải `will-change` lên mọi phần tử. Tắt hẳn luồng compositing làm Chrome thử nghiệm kẹt ở khung 0. Không dùng cách đó để ổn định renderer.
+
+Nếu đường SVG chỉ tịnh tiến, thử giữ nguyên nét và dịch cả lớp bằng CSS `translate3d` theo tọa độ lẻ. Trên một bản thử riêng của cảnh máy băng, khi cập nhật `transform` của nhóm SVG theo khung, hai lượt thu lệch một ảnh JPEG ở nét cong. Dịch lớp chứa SVG với `will-change: transform` cho hai lượt khớp 1.026/1.026 JPEG và cùng SHA-256 sau khi xuất hình. Kiểm cả biên cắt, vị trí và độ nét vì cách này có thể đổi cách khử răng cưa. Bản thử không thay thế hình đã duyệt.
+
+**Khi bản hình đã duyệt cần giữ nguyên.** Với cảnh máy băng 1080 × 1080, 60 fps, một lần dựng lặp từ cùng nguồn đã bị `--expect-sha256` chặn. Hãy giữ nguyên `picture.mp4`, `picture.receipt.json`, `hf/` và `hf-proof/` của lần duyệt. Nếu chỉ phối lại tiếng, dùng luồng hình đã ghim khi cue và profile vẫn khớp rồi kiểm lại master. Khi cần thay đổi hình, dựng vào thư mục mới và duyệt lại đúng hash. Không thay hash mong đợi bằng hash vừa bị từ chối.
 
 ## 4. Đưa hình vào hợp đồng hiện có
 
@@ -161,7 +205,7 @@ Copy-Item -LiteralPath .\tools -Destination $toolcopy -Recurse
 Pop-Location
 ```
 
-Bản nghe dùng MP3 stereo 48 kHz trong MP4 cho VS Code/Electron thiếu AAC. Trên VS Code 1.151.1 ở máy thử, WebView phát trọn bản MP3 ở tốc độ 1×, giải mã được cả hai kênh. Cùng hình từ master vẫn hiện nhưng WebView không giải mã được tiếng AAC. Kiểm tiếng master bằng trình phát có AAC hoặc giải mã trực tiếp trước khi kết luận thiếu tiếng. Không thêm bản nghe vào manifest. Bản nội bộ là master H.264 + AAC, vi.srt rời nếu có. Dùng `studio.py verify` và `gate` hiện hành trên thư mục biến thể đã giao.
+Bản nghe dùng MP3 stereo 48 kHz trong MP4 cho VS Code/Electron thiếu AAC. Trên VS Code 1.151.1 ở máy thử, WebView phát trọn bản MP3 ở tốc độ 1×, giải mã được cả hai kênh. Cùng hình từ master vẫn hiện nhưng WebView không giải mã được tiếng AAC. Kiểm tiếng master bằng trình phát có AAC hoặc giải mã trực tiếp trước khi kết luận thiếu tiếng. Kiểm phát 1× từ đầu, không chỉ kéo thanh thời gian. Ghi riêng khung rớt của trình phát và khung trùng trong luồng mã hóa. Nếu máy không giải mã đều, thử bản nghe nhẹ hơn, giữ FPS, cue và đối chiếu PCM. Không thêm bản nghe vào manifest. Bản nội bộ là master H.264 + AAC, vi.srt rời nếu có. Dùng `studio.py verify` và `gate` hiện hành trên thư mục biến thể đã giao.
 
 ## 6. Ranh giới offline và hồi quy
 

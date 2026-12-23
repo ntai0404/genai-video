@@ -15,6 +15,9 @@ import studio
 from test_support import accept, meta, plan, scratch, start
 
 
+HARDWARE_FLAGS = ['--use-gl=angle', '--use-angle=d3d11', '--disable-software-rasterizer']
+
+
 class Offline(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory(dir=scratch)
@@ -32,6 +35,65 @@ class Offline(unittest.TestCase):
         for name in ['gsap.min.js', 'three.min.js', 'lottie.min.js', 'BeVietnamPro-ExtraBold.ttf',
                      'IBMPlexMono-Medium.ttf']:
             self.assertRegex(data['vendor'][name]['sha256'], r'^[0-9a-f]{64}$')
+
+    def test_only_two_exact_windows_trees(self):
+        data = rt.locked()
+        self.assertNotEqual(data['treeSha256'], data['treeWithoutSharpWasmSha256'])
+        for key in ('treeSha256', 'treeWithoutSharpWasmSha256'):
+            value = data[key]
+            self.assertRegex(value, '^[0-9a-f]{64}$')
+            self.assertEqual(value, rt.check_tree(value, data))
+            changed = ('1' if value[0] == '0' else '0') + value[1:]
+            with self.assertRaisesRegex(ValueError, 'modified offline runtime'):
+                rt.check_tree(changed, data)
+
+    def test_webgl_requires_working_hardware_even_with_angle(self):
+        chrome = rt.locked()['browser']['version']
+        renderer = 'ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 ps_5_0, D3D11)'
+        data = dict(renderer=renderer, systemRenderer=renderer, status='enabled',
+                    webgl2=True, chrome='HeadlessChrome/' + chrome)
+        hf.require_hardware(data, chrome)
+        for bad in ('ANGLE (Vulkan SwiftShader Device)', 'ANGLE (Microsoft Basic Render Driver D3D11)',
+                    'ANGLE (WARP, D3D11)', 'ANGLE (llvmpipe D3D11)', 'ANGLE (software D3D11)', None,
+                    'ANGLE (unverified)'):
+            for key in ('renderer', 'systemRenderer'):
+                with self.subTest(renderer=bad, key=key), self.assertRaisesRegex(ValueError, 'browser-gpu'):
+                    hf.require_hardware(data | {key: bad}, chrome)
+        for change in ({'webgl2': False}, {'status': 'unavailable_software'}, {'chrome': 'other'}):
+            with self.assertRaisesRegex(ValueError, 'unverified'):
+                hf.require_hardware(data | change, chrome)
+
+    def test_gpu_browser_cannot_fallback_after_probe(self):
+        flags = HARDWARE_FLAGS
+        hf.require_gpu_flags([flags])
+        for bad in ([], [flags[:-1]], [flags, ['--use-angle=swiftshader']],
+                    [flags + ['--disable-gpu']], [flags + ['--use-angle=swiftshader']]):
+            with self.assertRaisesRegex(ValueError, 'fallback'):
+                hf.require_gpu_flags(bad)
+
+    def test_failed_or_stalled_probe_stops(self):
+        chrome = rt.locked()['browser']['version']
+        with patch.object(subprocess, 'run', side_effect=subprocess.TimeoutExpired('probe', 16)) as cmd:
+            with self.assertRaisesRegex(ValueError, 'timed out'):
+                hf.probe_gpu(self.folder, self.folder, chrome)
+            self.assertEqual(cmd.call_args.kwargs['timeout'], 16)
+            self.assertIn('GENAI_HF_AUDIT', cmd.call_args.kwargs['env'])
+        with patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], 1, b'', b'no GL')):
+            with self.assertRaisesRegex(ValueError, 'probe failed'):
+                hf.probe_gpu(self.folder, self.folder, chrome)
+            self.assertEqual((self.folder/'gpu.stderr').read_bytes(), b'no GL')
+
+    def test_blank_gpu_page_still_needs_network_audit(self):
+        audit = self.folder / 'audit'
+        audit.write_text('{"guard":"loopback"}\n{"browser":"chrome","gpu":[]}\n', 'utf8')
+        with self.assertRaisesRegex(ValueError, 'probe network log'):
+            hf.audit_log(audit, 'gpu')
+        log = self.folder / 'audit.1.json'
+        log.write_text('{"events":[]}', 'utf8')
+        self.assertEqual(0, hf.audit_log(audit, 'gpu')['offlineRequests'])
+        log.write_text('{"params":{"url":"https://example.invalid/file"}}\n', 'utf8')
+        with self.assertRaisesRegex(ValueError, 'external URL'):
+            hf.audit_log(audit, 'gpu')
 
     def test_drift_in_npm_lock(self):
         changed = self.folder / 'changed.json'
@@ -123,6 +185,28 @@ class Composition(unittest.TestCase):
 
     def inspect(self):
         return hf.inspect(self.folder, self.p, rt.locked()['vendor'])
+
+    def test_timing_warnings_exclude_locked_vendor_and_cover_local_sources(self):
+        (self.folder / 'still.png').write_bytes(b'fixture')
+        (self.folder / 'plate.mp4').write_bytes(b'fixture')
+        (self.folder / 'clock.js').write_text('requestAnimationFrame(f); Math.random();', 'utf8')
+        self.set_source('<style>@font-face{font-family:Be}.x{transition:all .1s; text-shadow:0 0 2px black}'
+                        '</style><img src="still.png"><video src="plate.mp4" muted></video>'
+                        '<script>elt.style.transform = "translateY(" + Math.round(y)</script>')
+        warnings = hf.timing_warnings(self.folder, self.inspect(), {})
+        for hint in ('clock', 'CSS', 'font', 'decode()', 'PTS', 'shadows', 'fractional'):
+            self.assertTrue(any(hint in line for line in warnings), hint)
+        self.set_source('<style>@font-face{font-family:Be}.x{transition: none}</style><img src="still.png">'
+                        '<script>Promise.all([document.fonts.ready, img.decode()]).then(draw)</script>')
+        self.assertEqual([], hf.timing_warnings(self.folder, self.inspect(), {'clock.js': {}}))
+
+    def test_gpu_failure_prevents_cli_and_publication(self):
+        with patch.object(rt, 'verify'), patch.object(rt, 'BASE', scratch), \
+                patch.object(hf, 'probe_gpu', side_effect=ValueError('SwiftShader')), \
+                patch.object(hf, 'invoke') as cli, self.assertRaisesRegex(ValueError, 'SwiftShader'):
+            hf.run('render', self.p, gpu=True)
+        cli.assert_not_called()
+        self.assertFalse(Path(hf.PICTURE).exists())
 
     def test_all_aspects(self):
         for w, h in [(1280, 720), (720, 1280), (1080, 1080)]:
@@ -273,7 +357,7 @@ class Composition(unittest.TestCase):
             result = hf.invoke(stage, out, hf.flags('snapshot', self.p, False, at='0.4', zoom='#title'), False)
         self.assertEqual(result['frames'][0]['sha256'], sha(out/'frames/at.png'))
 
-    def render(self, failure=None):
+    def render(self, failure=None, **options):
         real_run = subprocess.run
         def tool(args, **kw):
             if str(args[0]).endswith('ffmpeg.exe'):
@@ -296,12 +380,48 @@ class Composition(unittest.TestCase):
                 log = proof / (cmd[0] + '.' + suffix)
                 log.write_bytes(b'fixture')
                 logs[suffix] = sha(log)
-            return dict(argv=cmd, elapsed=1.0, motionSamples=30, **logs)
+            flags = [HARDWARE_FLAGS] if '--browser-gpu' in cmd else []
+            return dict(argv=cmd, elapsed=1.0, motionSamples=30, gpuFlags=flags, **logs)
         save(self.folder / 'index.motion.json', dict(duration=1, assertions=[
             dict(kind='staysInFrame', selector='main')]))
-        with patch.object(rt, 'verify'), patch.object(rt, 'BASE', scratch), \
+        verified = rt.locked()
+        verified['installedTree'] = verified['treeSha256']
+        with patch.object(rt, 'verify', return_value=verified), patch.object(rt, 'BASE', scratch), \
                 patch.object(subprocess, 'run', side_effect=tool), patch.object(hf, 'invoke', side_effect=fake):
-            return hf.run('render', self.p)
+            return hf.run('render', self.p, **options)
+
+    def test_byte_comparison_never_publishes_mismatch(self):
+        with self.assertRaisesRegex(ValueError, 'expected SHA'):
+            hf.run('render', self.p, expect_sha256='wrong')
+        with self.assertRaisesRegex(ValueError, 'SHA-256 differs'):
+            self.render(expect_sha256='f' * 64)
+        self.assertFalse(Path(hf.PICTURE).exists())
+        self.assertFalse(Path(hf.RECEIPT).exists())
+        comparison = read(next(Path('hf-proof').glob('render-*/comparison.json')))
+        self.assertNotEqual(comparison['actual'], comparison['expected'])
+        result = self.render(expect_sha256=comparison['actual'].upper())
+        self.assertEqual(result['sha256'], result['expectedSha256'])
+        self.assertEqual(hf.bind(self.p)['picture'], hf.PICTURE)
+        save(Path('hf-proof')/result['proof']/'comparison.json', {})
+        with self.assertRaisesRegex(ValueError, 'changed comparison'):
+            hf.bind(self.p)
+
+    def test_bind_requires_untouched_hardware_proof(self):
+        def probe(stage, proof, chrome):
+            renderer = 'ANGLE (Intel Iris Xe Direct3D11, D3D11)'
+            path = proof / 'gpu.json'
+            save(path, dict(chrome='HeadlessChrome/' + chrome, webgl2=True, renderer=renderer,
+                            systemRenderer=renderer, status='enabled', gpuFlags=[HARDWARE_FLAGS],
+                            optionalDenied=[], offlineRequests=0))
+            return sha(path)
+        with patch.object(hf, 'probe_gpu', side_effect=probe):
+            result = self.render(gpu=True)
+        self.assertEqual(hf.bind(self.p)['picture'], hf.PICTURE)
+        path = Path('hf-proof') / result['proof'] / 'gpu.json'
+        self.assertEqual(result['gpuEvidence'], sha(path))
+        save(path, read(path) | {'renderer': 'SwiftShader'})
+        with self.assertRaisesRegex(ValueError, 'changed GPU evidence'):
+            hf.bind(self.p)
 
     def test_import_and_gate(self):
         rec = self.render()

@@ -17,6 +17,7 @@ from uuid import uuid4
 from contracts import Q, need, read, save, sha, tick
 import hyperframes_runtime as rt
 
+GPU_PROBE = rt.HERE / 'hyperframes-gpu.cjs'
 SOURCE = 'hf'
 PICTURE = 'picture.mp4'
 RECEIPT = 'picture.receipt.json'
@@ -152,6 +153,29 @@ def inspect(folder, profile, pins):
     return hashes
 
 
+def timing_warnings(folder, hashes, pins):
+    """Authoring hints across local source files, not a claim of byte determinism."""
+    text = '\n'.join((folder / name).read_text('utf-8-sig') for name in hashes
+                     if Path(name).name not in pins and Path(name).suffix.lower()
+                     in {'.html', '.htm', '.css', '.svg', '.js', '.mjs'})
+    warnings = []
+    if re.search(r'\b(?:Math\.random|Date\.now|performance\.now|requestAnimationFrame|setInterval)\s*\(', text):
+        warnings.append('Use absolute seek time and seeded randomness, not a live clock')
+    if re.search(r'(?:^|[;{\s"\x27])(?:animation|transition)(?:-[\w-]+)?\s*:\s*(?!none\b|\s)', text, re.I):
+        warnings.append('Pause CSS animations and drive their time explicitly, remove transitions')
+    if re.search(r'@font-face', text, re.I) and not re.search(r'\bfonts\.(?:load|ready)\b', text):
+        warnings.append('Wait for the actual font weights before registering the timeline')
+    if re.search(r'<img\b|\bnew\s+Image\s*\(', text, re.I) and not re.search(r'\.decode\s*\(', text):
+        warnings.append('Await every local image.decode() before frame zero')
+    if re.search(r'<video\b', text, re.I):
+        warnings.append('Verify decoded video at first frame, cuts and end against source PTS')
+    if re.search(r'(?:box|text)-shadow\s*:', text, re.I) and re.search(r'\btransform\b', text, re.I):
+        warnings.append('Check raster stability of transformed shadows and text across two renders')
+    if re.search(r'(?:translate|transform)[^;\n]*Math\.round\s*\(|Math\.exp\(\s*-delta\(', text):
+        warnings.append('Keep slow transforms fractional and ease both attack and release')
+    return warnings
+
+
 def flags(action, profile, gpu, *, at=None, zoom=None, samples=9):
     mode = '--browser-gpu' if gpu else '--no-browser-gpu'
     if action == 'lint':
@@ -193,8 +217,50 @@ def audit_log(audit, action):
                         need(value.scheme in ('data', 'blob', 'file', 'about') or
                              value.hostname in ('127.0.0.1', '::1', 'localhost'), 'browser requested external URL')
                         requests += 1
-    need(action == 'lint' or requests, 'missing browser request evidence')
+    # The WebGL probe only draws on about:blank. There is no navigation or local HTTP server.
+    if action == 'gpu':
+        need(logs and all(isinstance(read(log).get('events'), list) for log in logs), 'missing probe network log')
+    else:
+        need(action == 'lint' or requests, 'missing browser request evidence')
     return dict(gpuFlags=browsers, offlineRequests=requests, optionalDenied=blocked)
+
+
+def require_hardware(data, chrome):
+    """An ANGLE flag alone also succeeds with WARP/SwiftShader. Require a working D3D11 context."""
+    for key in ('renderer', 'systemRenderer'):
+        renderer = data.get(key) or ''
+        need(not re.search(r'swiftshader|llvmpipe|softpipe|software|\bwarp\b|basic render|lavapipe', renderer, re.I),
+             f'--browser-gpu fell back to software: {renderer}')
+        need('ANGLE' in renderer and re.search(r'Direct3D11|D3D11', renderer, re.I),
+             f'--browser-gpu cannot confirm hardware WebGL2: {renderer or "no renderer"}')
+    need(data.get('webgl2') is True and data.get('status') == 'enabled'
+         and data.get('chrome') == 'HeadlessChrome/' + chrome, '--browser-gpu context or Chrome unverified')
+
+
+def require_gpu_flags(browsers):
+    need(browsers and all('--use-angle=d3d11' in args and '--use-gl=angle' in args
+                          and '--disable-software-rasterizer' in args
+                          and not any('swiftshader' in a or a == '--disable-gpu' for a in args)
+                          for args in browsers), 'expected hardware Chrome flags, refusing fallback')
+
+
+def probe_gpu(stage, proof, chrome):
+    audit = stage / 'gpu.network'
+    try:
+        result = subprocess.run([rt.ROOT / 'node.exe', GPU_PROBE], cwd=stage,
+                                env=rt.environment(rt.ROOT, stage, audit), capture_output=True, timeout=16)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError('--browser-gpu probe timed out after 16s, render cancelled') from exc
+    (proof / 'gpu.stderr').write_bytes(result.stderr)
+    need(result.returncode == 0, f'--browser-gpu probe failed, see {proof / "gpu.stderr"}')
+    evidence = json.loads(result.stdout.decode('utf8'))
+    evidence.update(audit_log(audit, 'gpu'))
+    save(proof / 'gpu.json', evidence)
+    need(evidence['offlineRequests'] == 0, 'unexpected GPU probe traffic')
+    require_hardware(evidence, chrome)
+    require_gpu_flags(evidence['gpuFlags'])
+    print('WebGL2:', evidence['renderer'], flush=True)
+    return sha(proof / 'gpu.json')
 
 
 def check_result(action, data, motion):
@@ -213,14 +279,20 @@ def invoke(stage, proof, args, motion):
     kind = args[0]
     audit = stage / (kind + '.network')
     env = rt.environment(rt.ROOT, stage, audit)
+    if '--browser-gpu' in args:
+        env['GENAI_HF_REQUIRE_GPU'] = '1'
     t = time.monotonic()
     result = subprocess.run([rt.ROOT / 'node.exe', rt.ROOT / rt.CLI, *args], cwd=stage, env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     elapsed = round(time.monotonic() - t, 3)
     for name, data in (('stdout', result.stdout), ('stderr', result.stderr)):
         (proof / (kind + '.' + name)).write_bytes(data)
+    if result.returncode and '--browser-gpu' in args and audit.is_file():
+        need('GPU fallback' not in audit.read_text('utf8'), 'GPU fallback during Chrome launch, render cancelled')
     need(result.returncode == 0, f'{kind} failed, see {proof}')
     evidence = audit_log(audit, kind)
+    if '--browser-gpu' in args:
+        require_gpu_flags(evidence['gpuFlags'])
     snapshots = []
     if kind != 'render':
         data = json.loads(result.stdout.decode('utf8'))
@@ -259,26 +331,32 @@ def silent(source, dst, profile):
 
 
 def tool_hashes():
-    return dict(lock=sha(rt.LOCK), wrapper=sha(__file__), guard=sha(rt.GUARD),
+    return dict(lock=sha(rt.LOCK), wrapper=sha(__file__), guard=sha(rt.GUARD), gpuProbe=sha(GPU_PROBE),
                 runtime=sha(rt.HERE / 'hyperframes_runtime.py'))
 
 
-def run(action, plan, *, gpu=False, at=None, zoom=None, samples=9):
+def run(action, plan, *, gpu=False, at=None, zoom=None, samples=9, expect_sha256=None):
     import studio
 
     folder = Path(SOURCE)
     pins = rt.locked()
     profile = {k: plan[k] for k in ('width', 'height', 'fps', 'seconds')}
     hashes = inspect(folder, profile, pins['vendor'])
+    hints = timing_warnings(folder, hashes, pins['vendor'])
+    for hint in hints:
+        print('Timing:', hint, flush=True)
     motion = 'index.motion.json' in hashes
     need(action != 'motion' or motion, 'motion requires hf/index.motion.json')
     render = action == 'render'
+    if expect_sha256 is not None:
+        need(render and re.fullmatch('[0-9a-fA-F]{64}', expect_sha256), 'expected SHA-256 of picture.mp4')
+        expect_sha256 = expect_sha256.lower()
     if render:
         need(not any(Path(p).exists() for p in (PICTURE, RECEIPT, 'preview.json', 'master.mp4', 'manifest.json')),
              'render in a fresh revision')
     commands = [flags(k, profile, gpu, at=at, zoom=zoom, samples=samples)
                 for k in (['lint', 'check', 'render'] if render else [action])]
-    rt.verify()
+    installed = rt.verify()
     reports = Path('hf-proof')
     reports.mkdir(exist_ok=True)
     rt.plain(reports)
@@ -295,11 +373,12 @@ def run(action, plan, *, gpu=False, at=None, zoom=None, samples=9):
             shutil.copyfile(folder / key, dest)
             need(digest == sha(dest), 'input changed during copy')
         code = tool_hashes()
+        gpu_hash = probe_gpu(stage, proof, pins['browser']['version']) if gpu else None
         history = [invoke(stage, proof, cmd, motion) for cmd in commands]
         need(code == tool_hashes(), 'tool changed during render')
         report = dict(version=rt.VERSION, profile=profile, files=hashes, commands=history, proof=proof.name,
-                      browser='hardware' if gpu else 'software', motion=motion, **code,
-                      chrome=pins['browser']['version'], runtimeTree=pins['treeSha256'])
+                      browser='hardware' if gpu else 'software', motion=motion, timingWarnings=hints, **code,
+                      chrome=pins['browser']['version'], runtimeTree=installed['installedTree'], gpuEvidence=gpu_hash)
         if render:
             picture = stage / PICTURE
             n = silent(stage / 'render.mp4', picture, profile)
@@ -308,6 +387,10 @@ def run(action, plan, *, gpu=False, at=None, zoom=None, samples=9):
             attempt.update(sha256=sha(picture))
             report.update(attempt=attempt, frames=n, sha256=attempt['sha256'], codec='h264', pixelFormat='yuv420p',
                           audio=False, renderFps=round(n / history[-1]['elapsed'], 3))
+            if expect_sha256 is not None:
+                report['expectedSha256'] = expect_sha256
+                save(proof / 'comparison.json', dict(expected=expect_sha256, actual=attempt['sha256']))
+                need(attempt['sha256'] == expect_sha256, f'picture SHA-256 differs, see {proof / "comparison.json"}')
             save(stage / RECEIPT, report)
             # The staged pair has already passed the exact V0.2.1 import validator.
             picture.rename(PICTURE)
@@ -320,7 +403,9 @@ def verify_proof(rec, pins):
     # Reread the evidence in the author workspace before the studio seals the receipt.
     need(rec['browser'] in ('software', 'hardware') and rec['audio'] is False
          and (rec['codec'], rec['pixelFormat']) == ('h264', 'yuv420p'), 'receipt format')
-    need(rec['chrome'] == pins['browser']['version'] and rec['runtimeTree'] == pins['treeSha256']
+    need(rec.get('expectedSha256', rec['sha256']) == rec['sha256'], 'receipt hash expectation')
+    rt.check_tree(rec['runtimeTree'], pins)
+    need(rec['chrome'] == pins['browser']['version']
          and all(rec.get(k) == h for k, h in tool_hashes().items()), 'receipt tool hashes')
     commands = rec['commands']
     check = commands[1]
@@ -337,6 +422,22 @@ def verify_proof(rec, pins):
     rt.plain(proof)
     rt.plain(proof / 'result.json')
     need(read(proof / 'result.json') == rec, 'receipt differs from render log')
+    if 'expectedSha256' in rec:
+        path = proof / 'comparison.json'
+        rt.plain(path)
+        need(read(path) == dict(expected=rec['expectedSha256'], actual=rec['sha256']), 'changed comparison')
+    if gpu:
+        path = proof / 'gpu.json'
+        rt.plain(path)
+        need(sha(path) == rec['gpuEvidence'], 'changed GPU evidence')
+        data = read(path)
+        need(not data['optionalDenied'] and data['offlineRequests'] == 0, 'unexpected GPU probe traffic')
+        require_hardware(data, rec['chrome'])
+        require_gpu_flags(data['gpuFlags'])
+        for cmd in commands[1:]:
+            require_gpu_flags(cmd['gpuFlags'])
+    else:
+        need(rec['gpuEvidence'] is None, 'unexpected GPU evidence')
     for cmd in commands:
         for key in ('stdout', 'stderr'):
             path = proof / (cmd['argv'][0] + '.' + key)
@@ -404,6 +505,8 @@ def main():
             sub.add_argument('--browser-gpu', action='store_true')
         if name in ('check', 'motion', 'render'):
             sub.add_argument('--samples', type=int, default=9)
+        if name == 'render':
+            sub.add_argument('--expect-sha256', help='only publish picture.mp4 if its bytes match a known render')
         if name == 'snapshot':
             sub.add_argument('--at', required=True)
             sub.add_argument('--zoom')
@@ -411,14 +514,16 @@ def main():
     if args.action == 'install':
         return rt.install(args.fetch)
     if args.action == 'verify':
-        print('Verified', rt.verify()['version'], rt.ROOT)
+        verified = rt.verify()
+        print('Verified', verified['version'], rt.ROOT, verified['installedTree'])
         return
     need(Path.cwd().is_relative_to(rt.BASE.parent) and not Path.cwd().is_relative_to(rt.BASE),
          'work in a job under runs/, outside the runtime')
     if args.action == 'vendor':
         return vendor(args.names, Path(SOURCE))
     run(args.action, read(args.plan), gpu=getattr(args, 'browser_gpu', False),
-        at=getattr(args, 'at', None), zoom=getattr(args, 'zoom', None), samples=getattr(args, 'samples', 9))
+        at=getattr(args, 'at', None), zoom=getattr(args, 'zoom', None), samples=getattr(args, 'samples', 9),
+        expect_sha256=getattr(args, 'expect_sha256', None))
 
 
 if __name__ == '__main__':

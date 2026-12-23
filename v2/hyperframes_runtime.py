@@ -60,6 +60,13 @@ def locked():
     return data
 
 
+def check_tree(digest, pins):
+    # npm 11 can omit optional sharp-wasm32 + @emnapi/runtime + tslib on Win x64.
+    # Pin both complete trees, including .package-lock.json. Never ignore a subtree.
+    need(digest in (pins['treeSha256'], pins['treeWithoutSharpWasmSha256']), 'modified offline runtime')
+    return digest
+
+
 def verify(root=ROOT):
     data = locked()
     need(root.is_dir(), 'missing runtime, run hyperframes.py install')
@@ -76,8 +83,7 @@ def verify(root=ROOT):
         plain(path)
         need(sha(path) == expected, 'offline lock: ' + name)
     need(read(root / 'node_modules/hyperframes/package.json')['version'] == VERSION, 'installed CLI version')
-    need(tree(root) == data['treeSha256'], 'modified offline runtime')
-    return data
+    return dict(data, installedTree=check_tree(tree(root), data))
 
 
 def environment(root, work, audit=None):
@@ -165,8 +171,8 @@ def install(fetch=False):
             stage = Path(tmp) / VERSION
             stage.mkdir()
             provision(stage, fetch)
-            verify(stage)
+            data = verify(stage)
             stage.rename(ROOT)
     else:
-        verify()
-    print('Verified', VERSION, ROOT)
+        data = verify()
+    print('Verified', VERSION, ROOT, data['installedTree'])
