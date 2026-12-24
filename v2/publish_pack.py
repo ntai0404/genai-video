@@ -18,6 +18,7 @@ import dialogue
 import montage
 import numpy as np
 import publish_art as art
+import publish_kinetic as kinetic
 import reference_guard as guard
 import sound
 import studio
@@ -407,13 +408,15 @@ def gain_for(source, span, config):
     return round(change, 3)
 
 
-def encode(source, dest, span, size, mode, focus, rows, headline, font, gain):
+def encode(source, dest, span, size, mode, focus, rows, headline, font, gain, *, ass_path=None):
     w, h = size
     lo, hi = span['frames']
     graph = (
         f'[0:v]trim=start_frame={lo}:end_frame={hi},setpts=PTS-STARTPTS[v];'
         + framing(mode, focus, w, h)
-        + ';[view][1:v]overlay=0:0:shortest=1,setsar=1,format=yuv420p[out]'
+        + ';[view][1:v]overlay=0:0:shortest=1,setsar=1,format=yuv420p'
+        + (',' + kinetic.burn_filter(span['fps']) if ass_path else '')
+        + '[out]'
     )
     audio = audio_trim(span) + f'volume={gain}dB'
     if span['tailPadSamples']:
@@ -469,7 +472,16 @@ def encode(source, dest, span, size, mode, focus, rows, headline, font, gain):
         '-n',
         dest,
     ]
-    with sp.Popen(cmd, stdin=sp.PIPE) as proc:
+    with contextlib.ExitStack() as stack:
+        cwd = None
+        if ass_path:
+            # A private cwd avoids filter escaping and font discovery from arbitrary job directories.
+            cwd = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=dest.parent)))
+            (cwd / 'fonts').mkdir()
+            shutil.copyfile(font, cwd / 'fonts/label.ttf')
+            shutil.copyfile(ass_path, cwd / 'words.ass')
+            cmd = [arg.resolve() if isinstance(arg, Path) else arg for arg in cmd]
+        proc = stack.enter_context(sp.Popen(cmd, stdin=sp.PIPE, cwd=cwd))
         try:
             with proc.stdin:
                 for frame in layers(hi - lo, rows, size, headline, font):
@@ -549,7 +561,12 @@ def measure_clip(path, source, span, size, config):
 
 
 def short(source, output, index, spec, profile, cues, speech, font):
-    need(set(spec) <= {'start', 'end', 'width', 'mode', 'focusX', 'headline'}, 'unknown highlight field')
+    need(
+        set(spec) <= {'start', 'end', 'width', 'mode', 'focusX', 'headline', 'captionMode'},
+        'unknown highlight field',
+    )
+    caption_mode = spec.get('captionMode', 'phrase')
+    need(caption_mode in ('phrase', 'kinetic'), 'captionMode must be phrase or kinetic')
     need(
         Q(profile['width'], profile['height']) == Q(16, 9) and profile['audio'],
         'short requires 16:9 and audio',
@@ -565,13 +582,30 @@ def short(source, output, index, spec, profile, cues, speech, font):
     baked = bool(subs and (not isinstance(subs, dict) or subs['mode'] == 'burned'))
     need(not baked, 'use a clean master without baked captions to retime vertical text')
     span = window(spec, profile)
-    rows = captions(cues, span, speech)
-    name = f'short-{index:02}'
+    is_kinetic = caption_mode == 'kinetic'
+    rows = kinetic.captions(cues, span, speech, speech_bounds) if is_kinetic else captions(cues, span, speech)
+    name = f'short-{index:02}' + ('-kinetic' if is_kinetic else '')
     video = output / 'shorts' / (name + '.mp4')
     preview = output / 'previews' / (name + '-vscode.mp4')
     video.parent.mkdir(exist_ok=True)
     gain = gain_for(source, span, profile['audio'])
-    encode(source, video, span, size, mode, focus, rows, headline, font, gain)
+    ass_path = None
+    if is_kinetic:
+        ass_path = video.with_suffix('.vi.ass')
+        ass_path.write_text(kinetic.ass(rows, size, font), encoding='utf8', newline='\n')
+    encode(
+        source,
+        video,
+        span,
+        size,
+        mode,
+        focus,
+        [] if is_kinetic else rows,
+        headline,
+        font,
+        gain,
+        ass_path=ass_path,
+    )
     measured = measure_clip(video, source, span, size, profile['audio'])
     info = audio_preview.preview(video, preview)
     info['path'] = preview.relative_to(output).as_posix()
@@ -588,6 +622,13 @@ def short(source, output, index, spec, profile, cues, speech, font):
         'captionTiming': 'timeline + speech.wav' if speech is not None else 'timeline',
         'captionsBurned': bool(rows),
     }
+    if ass_path:
+        result.update(
+            captionMode='kinetic',
+            captionTiming='timeline + speech.wav (estimated words)',
+            ass=ass_path.relative_to(output).as_posix(),
+            assSha256=sha(ass_path),
+        )
     if mode == 'crop':
         result['focusX'] = focus
     if rows:
@@ -689,7 +730,7 @@ def platforms(horizontal, shorts, covers):
         result[name] = {
             'orientation': '9:16' if vertical else '16:9',
             'covers': tall if vertical else wide,
-            'videos': [{k: v[k] for k in ('path', 'srt') if k in v} for v in media],
+            'videos': [{k: v[k] for k in ('path', 'srt', 'ass') if k in v} for v in media],
             'copy': 'shortCopy' if vertical else 'copy',
             'chapters': not vertical,
         }
@@ -746,6 +787,10 @@ def markdown(pack):
                 if any(r['clipped'] for r in item['captions'])
                 else ''
             )
+            if 'ass' in item:
+                note += (
+                    ' Mốc tô từ ước tính từ giọng nói. Đối chiếu ' + link(item['ass']) + ' trước khi dùng.'
+                )
             out.append(
                 f'- {link(item["preview"]["path"])} · Khung {a}–{b - 1} của bản ngang · '
                 f'{t["seconds"]:.3f} s · {t["width"]}×{t["height"]} · AAC 48 kHz ở bản dọc.{note}'
@@ -804,10 +849,19 @@ def markdown(pack):
     return '\n'.join(out)
 
 
-def compose(source, folder, manifest, seal, plan):
+def compose(source, folder, manifest, seal, plan, *, caption_mode=None):
     need(
         set(plan)
-        <= {'masterSha256', 'highlights', 'covers', 'copy', 'shortCopy', 'hashtags', 'chapterTitles'},
+        <= {
+            'masterSha256',
+            'highlights',
+            'covers',
+            'copy',
+            'shortCopy',
+            'hashtags',
+            'chapterTitles',
+            'captionMode',
+        },
         'unknown plan field',
     )
     need(
@@ -843,7 +897,10 @@ def compose(source, folder, manifest, seal, plan):
         need(sha(main / 'vi.srt') == manifest['files'][src], 'source caption hash')
         horizontal['srt'] = 'main/vi.srt'
     selections = plan.get('highlights', [{}])
-    need(isinstance(selections, list), 'highlight list')
+    need(isinstance(selections, list) and all(isinstance(s, dict) for s in selections), 'highlight list')
+    default = plan.get('captionMode', 'phrase')
+    need(default in ('phrase', 'kinetic') and caption_mode in (None, 'phrase', 'kinetic'), 'captionMode')
+    selections = [dict(s, captionMode=caption_mode or s.get('captionMode', default)) for s in selections]
     speech = None
     if selections and profile['audio'] and 'speech' in profile['audio']['stems']:
         speech = sound.pcm(source / 'speech.wav')
@@ -887,10 +944,12 @@ def compose(source, folder, manifest, seal, plan):
     for item in folder.rglob('*'):
         if item.is_file() and item != master:
             guard.check_file(item, sha(item), denied)
+            if item.suffix == '.ass':
+                guard.embedded(item.read_bytes(), denied)
     return result
 
 
-def build(package, output, plan=None, *, manifest_sha256=None):
+def build(package, output, plan=None, *, manifest_sha256=None, caption_mode=None):
     source = Path(package).resolve(strict=True)
     if source.name == 'manifest.json' and source.is_file():
         source = source.parent
@@ -914,7 +973,7 @@ def build(package, output, plan=None, *, manifest_sha256=None):
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix='.publish-') as tmp:
         folder = Path(tmp) / 'candidate'
         folder.mkdir()
-        result = compose(source, folder, m, seal, plan or {})
+        result = compose(source, folder, m, seal, plan or {}, caption_mode=caption_mode)
         need(
             sha(source / 'manifest.json') == seal and studio.inventory(source) == m['files'],
             'package changed',
@@ -930,9 +989,20 @@ def main():
     cli.add_argument('--out', type=Path, default=RUNS / 'v2/publish-pack', help='new folder inside runs/')
     cli.add_argument('--plan', type=Path, help='optional editorial choices in JSON')
     cli.add_argument('--manifest-sha256', help='expected SHA-256 of the approved manifest.json')
+    cli.add_argument(
+        '--caption-mode',
+        choices=['phrase', 'kinetic'],
+        help='override captionMode for all highlights (default: phrase)',
+    )
     args = cli.parse_args()
     try:
-        result = build(args.package, args.out, args.plan, manifest_sha256=args.manifest_sha256)
+        result = build(
+            args.package,
+            args.out,
+            args.plan,
+            manifest_sha256=args.manifest_sha256,
+            caption_mode=args.caption_mode,
+        )
     except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError, sp.CalledProcessError) as exc:
         cli.error(str(exc))
     print(result['rights']['status'], args.out / 'publish.md')

@@ -2,6 +2,7 @@
 
 import os
 import shutil
+import subprocess as sp
 import sys
 import tempfile
 import unicodedata
@@ -14,6 +15,7 @@ import audio_preview
 import cv2
 import numpy as np
 import publish_art as art
+import publish_kinetic as kinetic
 import publish_pack as pack
 import reference_guard
 import sound
@@ -158,6 +160,69 @@ class PackageTest(unittest.TestCase):
             with self.subTest(dest=dest), self.assertRaisesRegex(ValueError, 'output folder'):
                 pack.build(self.package, dest)
 
+    def test_kinetic_pack_is_playable_and_gated(self):
+        out = self.home / 'word-output'
+        plan = {'highlights': [{'mode': 'blur', 'captionMode': 'kinetic'}]}
+        doc = pack.build(self.package, out, plan)
+        short = doc['shorts'][0]
+        self.assertEqual(short['captionMode'], 'kinetic')
+        self.assertEqual(short['preview']['path'], 'previews/short-01-kinetic-vscode.mp4')
+        self.assertEqual(short['technical']['rate'], 48000)
+        self.assertEqual(short['technical']['lagSamples'], 0)
+        self.assertEqual(doc['rights']['status'], pack.HOLD)
+        self.assertEqual(doc['sourceGate'], 'PASS')
+        ass = out / short['ass']
+        self.assertEqual(sha(ass), short['assSha256'])
+        self.assertIn(short['ass'], (out / 'publish.md').read_text('utf8'))
+        self.assertEqual(short['ass'], doc['platforms']['Reels']['videos'][0]['ass'])
+        self.assertEqual(
+            audio_preview.video_hash(out / short['path']),
+            audio_preview.video_hash(out / short['preview']['path']),
+        )
+        # Parse with FFmpeg, then look at the actual decoded pixels, including idle frames.
+        codec = (
+            sp.check_output(
+                ['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', ass]
+            )
+            .decode()
+            .strip()
+        )
+        self.assertEqual(codec, 'ass')
+        expected = {}
+        for row in short['captions']:
+            for word in row['words']:
+                for i in range(*word['frames']):
+                    expected[i] = word['text']
+        camera = cv2.VideoCapture(str(out / short['path']))
+        seen = {}
+        try:
+            for i in range(short['technical']['frames']):
+                ok, frame = camera.read()
+                self.assertTrue(ok)
+                b, g, r = cv2.split(frame[890:1080])
+                _, xs = np.where((b < 130) & (g > 145) & (r > 210))
+                self.assertEqual(len(xs) > 40, i in expected, f'wrong emphasis on frame {i}')
+                if i in expected:
+                    seen.setdefault(expected[i], float(xs.mean()))
+        finally:
+            camera.release()
+        self.assertEqual(list(seen), ['Năm', 'nhuận', 'có', 'gì?'])
+        self.assertEqual(list(seen.values()), sorted(seen.values()))
+
+    def test_phrase_default_and_override_are_identical(self):
+        args = {'highlights': [{'start': 0, 'end': 2, 'width': 720}]}
+        a = pack.build(self.package, self.home / 'phrase-default', args)
+        b = pack.build(
+            self.package,
+            self.home / 'phrase-override',
+            dict(args, captionMode='kinetic'),
+            caption_mode='phrase',
+        )
+        self.assertEqual(a['shorts'], b['shorts'])
+        self.assertNotIn('ass', a['shorts'][0])
+        self.assertEqual(a['shorts'][0]['path'], 'shorts/short-01.mp4')
+        self.assertFalse(list((self.home / 'phrase-override').rglob('*.ass')))
+
     def test_export_both_modes_and_verify_media(self):
         src = self.package
         seal = sha(src / 'manifest.json')
@@ -231,6 +296,211 @@ class PackageTest(unittest.TestCase):
             self.assertGreater(int(frame[250, 380, 2]), 200)
         finally:
             camera.release()
+
+
+class WordTiming(unittest.TestCase):
+    def setUp(self):
+        # Nonplayable measurement fixtures: unequal blocks of energy with known silence.
+        self.profile = {'seconds': '7', 'fps': '30000/1001'}
+        self.span = pack.window({}, self.profile)
+        self.voice = np.zeros(7 * 48000)
+        self.blocks = [
+            (105, 285),
+            (385, 745),
+            (845, 1075),
+            (1625, 1875),
+            (1985, 2225),
+            (2295, 2655),
+            (2775, 2945),
+        ]
+        for a, b in self.blocks:
+            self.voice[48 * a : 48 * b] = 0.12
+        self.cue = {
+            'id': 'a',
+            'text': 'Nắng lên rồi. Đã thấy biển chưa?',
+            'rate': 48000,
+            'start': 0,
+            'end': 7 * 48000,
+        }
+
+    def rows(self, cues=None, span=None, wave=None):
+        return kinetic.captions(
+            cues if cues is not None else [self.cue],
+            span or self.span,
+            self.voice if wave is None else wave,
+            pack.speech_bounds,
+        )
+
+    def test_word_times_ignore_music_tail_and_respect_internal_silence(self):
+        rows = self.rows()
+        self.assertEqual([r['text'] for r in rows], ['Nắng lên rồi.', 'Đã thấy biển chưa?'])
+        words = [w for r in rows for w in r['words']]
+        self.assertEqual(len(words), len(self.blocks))
+        for word, (a, b) in zip(words, self.blocks):
+            self.assertEqual(word['samples'], [a * 48, b * 48])
+            start, stop = word['cs']
+            self.assertGreaterEqual(start * 10, a)
+            self.assertLessEqual(stop * 10, b)
+            self.assertLess(b - stop * 10, 45)
+            self.assertLessEqual(Q(word['frames'][1]) / Q(self.span['fps']), Q(b, 1000))
+        self.assertLessEqual(rows[-1]['ms'][1], 2945)
+        self.assertGreater(7000 - rows[-1]['ms'][1], 3100)
+        self.assertEqual(rows, self.rows(wave=np.column_stack((self.voice, self.voice * 0.3))))
+
+    def test_never_merge_neighbouring_cues_or_approved_fragments(self):
+        first = dict(self.cue, text='Nắng lên rồi', end=48000 * 14 // 10)
+        last = dict(self.cue, id='b', start=first['end'], text='Đã thấy biển chưa')
+        rows = self.rows([first, last])
+        self.assertEqual([(r['cue'], r['text']) for r in rows], [('a', first['text']), ('b', last['text'])])
+        self.assertLessEqual(rows[0]['samples'][1], first['end'])
+        self.assertGreaterEqual(rows[1]['samples'][0], last['start'])
+        as_parts = dict(
+            self.cue,
+            text=first['text'] + ' ' + last['text'],
+            captionParts=[{k: cue[k] for k in ('start', 'end', 'text')} for cue in [first, last]],
+        )
+        self.assertEqual([r['text'] for r in self.rows([as_parts])], [first['text'], last['text']])
+
+    def test_clip_is_intersected_after_alignment(self):
+        span = pack.window({'start': '.5', 'end': '2.51'}, self.profile)
+        a, b = span['samples']
+        original = [w for r in self.rows() for w in r['words']]
+        rows = self.rows(span=span)
+        self.assertTrue(all(r['clipped'] for r in rows))
+        clipped = [w for r in rows for w in r['words']]
+        self.assertEqual([w['text'] for w in clipped], ['lên', 'rồi.', 'Đã', 'thấy', 'biển'])
+        for w in clipped:
+            x, y = next(item['samples'] for item in original if item['text'] == w['text'])
+            self.assertEqual(w['samples'], [max(a, x) - a, min(b, y) - a])
+            self.assertLessEqual(w['cs'][1] * 480, b - a)
+
+    def test_changing_the_pause_moves_the_next_word(self):
+        later = self.voice.copy()
+        later[48000:] = 0
+        later[: 48000 * 3 // 2] = self.voice[: 48000 * 3 // 2]
+        later[48000 * 2 :] = self.voice[48000 * 3 // 2 : -24000]
+        start = self.rows()[1]['words'][0]['samples'][0]
+        shifted = self.rows(wave=later)
+        self.assertEqual(shifted[1]['words'][0]['samples'][0], start + 24000)
+        self.assertEqual(shifted[0], self.rows()[0])
+
+    def test_groups_are_bounded_without_padding_short_sentences(self):
+        for n in range(1, 58):
+            stream = [{'text': str(i), 'samples': [i * 1000, (i + 1) * 1000]} for i in range(n)]
+            parts = kinetic.groups(stream)
+            self.assertEqual([w for part in parts for w in part], stream)
+            self.assertTrue(all(min(3, n) <= len(part) <= 5 for part in parts))
+        short = dict(self.cue, text='Ơ! Thật sao? Đã thấy biển chưa?')
+        self.assertEqual([len(r['words']) for r in self.rows([short])], [1, 2, 4])
+
+    def test_export_uses_nfc_and_ass_color_resets(self):
+        for w, h in [(720, 1280), (1080, 1920)]:
+            rows = self.rows([dict(self.cue, text=unicodedata.normalize('NFD', self.cue['text']))])
+            ass = kinetic.ass(rows, (w, h), art.font_file())
+            self.assertIn(f'PlayResX: {w}', ass)
+            self.assertIn(f'PlayResY: {h}', ass)
+            self.assertTrue(unicodedata.is_normalized('NFC', ass))
+            events = [s for s in ass.splitlines() if ',active,' in s]
+            expected = self.cue['text'].split()
+            self.assertEqual(len(events), len(expected))
+            for ev, word in zip(events, expected):
+                self.assertIn(r'{\1c&H48DDFF&}' + word + r'{\1c&HF2FDFF&}', ev)
+                self.assertEqual(ev.count(r'{\1c&H48DDFF&}'), 1)
+            self.assertNotIn('chưa?', events[2])
+            self.assertNotIn('rồi.', events[3])
+            self.assertNotIn('Nắng', events[-1])
+            self.assertEqual(kinetic.timestamp(360012), '1:00:00.12')
+
+    def test_missing_or_conflicting_timing_never_falls_back_to_scene_duration(self):
+        for wave, cues in [
+            (None, [self.cue]),
+            (self.voice * 0, [self.cue]),
+            (self.voice, [dict(self.cue, rate=22050)]),
+            (self.voice, [self.cue, dict(self.cue, id='b')]),
+            (self.voice, []),
+        ]:
+            with self.subTest(cues=cues), self.assertRaises(ValueError):
+                kinetic.captions(cues, self.span, wave, pack.speech_bounds)
+        with self.assertRaisesRegex(ValueError, 'captionMode'):
+            pack.short(None, None, 1, {'captionMode': 'blind'}, None, None, None, None)
+        with self.assertRaisesRegex(ValueError, 'no visible'):
+            self.rows(span=pack.window({'start': '4'}, self.profile))
+        for text in [r'{\p1}vẽ', r'a\Nb', 'Việt\nDialogue: 1,0', r'\fnArial']:
+            with self.assertRaisesRegex(ValueError, 'unsafe'):
+                kinetic.tokenize(text)
+
+    def test_punctuation_is_not_a_syllable(self):
+        self.assertEqual(kinetic.tokenize('— Ồ!Thế à? Đúng rồi.'), ['— Ồ!', 'Thế', 'à?', 'Đúng', 'rồi.'])
+        self.assertEqual(kinetic.tokenize('Tháng 3.14.Đến rồi!'), ['Tháng', '3.14.', 'Đến', 'rồi!'])
+        rows = self.rows([dict(self.cue, text='Nắng lên rồi.Đã thấy biển chưa?')])
+        self.assertEqual([r['text'] for r in rows], ['Nắng lên rồi.', 'Đã thấy biển chưa?'])
+
+    def test_dialogue_dashes_and_quotes_preserve_sentence_boundaries(self):
+        for line, expected in [
+            ('Nắng lên rồi! — Đã thấy biển chưa?', ['Nắng lên rồi!', '— Đã thấy biển chưa?']),
+            ('“Nắng lên rồi.”“Đã thấy biển chưa?”', ['“Nắng lên rồi.”', '“Đã thấy biển chưa?”']),
+            ('Nắng lên rồi…“Đã thấy biển chưa?”', ['Nắng lên rồi…', '“Đã thấy biển chưa?”']),
+            ('Nắng lên rồi! ⭐ Đã thấy biển chưa?', ['Nắng lên rồi! ⭐', 'Đã thấy biển chưa?']),
+        ]:
+            with self.subTest(line=line):
+                rows = self.rows([dict(self.cue, text=line)])
+                self.assertEqual([row['text'] for row in rows], expected)
+                self.assertEqual([len(row['words']) for row in rows], [3, 4])
+                self.assertLessEqual(rows[0]['ms'][1], self.blocks[2][1])
+                self.assertGreaterEqual(rows[1]['ms'][0], self.blocks[3][0])
+
+    def test_no_overshoot_across_rates_and_non_aligned_samples(self):
+        for rate in ('24', '30000/1001', '30', '60', '60000/1001'):
+            span = pack.window({}, dict(self.profile, fps=rate))
+            words = kinetic.timed_words(['Đi.', 'Về.'], [(1199, 18511), (18910, 49799)], span)
+            self.assertEqual(len(words), 2)
+            for w in words:
+                self.assertLessEqual(w['cs'][1] * 480, w['samples'][1])
+                self.assertGreaterEqual(w['cs'][0] * 480, w['samples'][0])
+                self.assertLessEqual(w['frames'][1] / Q(rate), Q(w['samples'][1], 48000))
+            self.assertLessEqual(words[0]['cs'][1], words[1]['cs'][0])
+
+    def test_ass_turns_off_at_exact_centisecond_in_decoded_frames(self):
+        # At 60 fps libass can see frame 459 (7.65 s) as 7649.999... ms and show a stale word.
+        span = pack.window({}, {'fps': '60', 'seconds': '8'})
+        words = kinetic.timed_words(['Đợi.'], [(360000, 367200)], span)
+        self.assertEqual(words[0]['frames'], [450, 459])
+        text = kinetic.ass([{'text': 'Đợi.', 'words': words}], (180, 320), art.font_file())
+        with tempfile.TemporaryDirectory(dir=pack.RUNS) as tmp:
+            directory = Path(tmp)
+            (directory / 'words.ass').write_text(text, encoding='utf8')
+            (directory / 'fonts').mkdir()
+            shutil.copyfile(art.font_file(), directory / 'fonts/label.ttf')
+            pixels = sp.check_output(
+                [
+                    *pack.FF,
+                    '-f',
+                    'lavfi',
+                    '-i',
+                    'color=black:size=180x320:rate=60',
+                    '-vf',
+                    kinetic.burn_filter('60') + ',trim=start_frame=449:end_frame=461',
+                    '-fps_mode',
+                    'passthrough',
+                    '-pix_fmt',
+                    'rgb24',
+                    '-f',
+                    'rawvideo',
+                    '-',
+                ],
+                cwd=tmp,
+            )
+        frames = np.frombuffer(pixels, dtype=np.uint8).reshape(-1, 320, 180, 3)
+        visible = np.max(frames[:, :, :, 0], axis=(1, 2)) > 150
+        self.assertEqual(visible.tolist(), [False] + [True] * 9 + [False] * 2)
+
+    def test_unmeasurable_highlight_and_ass_overflow(self):
+        with self.assertRaisesRegex(ValueError, 'too short'):
+            kinetic.timed_words(['Gấp!'], [(100, 200)], self.span)
+        row = self.rows()[0]
+        row['text'] = 'Đ' * 200
+        with self.assertRaisesRegex(ValueError, 'overflow'):
+            kinetic.ass([row], (720, 1280), art.font_file())
 
 
 class PublishingRules(unittest.TestCase):
