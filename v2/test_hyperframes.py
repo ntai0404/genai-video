@@ -544,6 +544,41 @@ class Composition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'render evidence'):
             hf.bind(self.p)
 
+    def test_hyperframes_kit_helper_license_offline_and_determinism(self):
+        kit = rt.HERE / 'hyperframes-kit.js'
+        self.assertTrue(kit.is_file())
+        text = kit.read_text('utf8')
+        for token in ('MIT License', 'Copyright (c) 2026 Crazy Mei', '2bb84a4',
+                      'createRng', 'sceneWindow', 'bindTimeline'):
+            self.assertIn(token, text)
+        shutil.copy2(kit, self.folder / 'hyperframes-kit.js')
+        self.set_source('<script src="hyperframes-kit.js"></script>')
+        hashes = self.inspect()
+        self.assertEqual(hashes['hyperframes-kit.js'], sha(kit))
+        self.assertEqual([], hf.timing_warnings(self.folder, hashes, rt.locked()['vendor']))
+        node = shutil.which('node')
+        if node:
+            script = (
+                "const fs = require('fs'), vm = require('vm');"
+                "const sandbox = { window: {} }; sandbox.globalThis = sandbox; sandbox.self = sandbox;"
+                "vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), sandbox);"
+                "const k = sandbox.HyperFramesKit;"
+                "const a = k.createRng('scene-1'), b = k.createRng('scene-1');"
+                "const s1 = Array.from({length: 5}, () => a());"
+                "const s2 = Array.from({length: 5}, () => b());"
+                "if (JSON.stringify(s1) !== JSON.stringify(s2)) process.exit(2);"
+                "if (k.Easing.easeOutCubic(0) !== 0 || k.Easing.easeOutCubic(1) !== 1) process.exit(3);"
+                "if (k.noise2D(1.5, 2.5, 9) !== k.noise2D(1.5, 2.5, 9)) process.exit(4);"
+                "const w = k.sceneWindow(2.0, 1.0, 3.0, 0.5, 0.5);"
+                "if (!w.active || Math.abs(w.p - 0.5) > 1e-9 || w.alpha !== 1) process.exit(5);"
+                "let seen = [];"
+                "const fakeGsap = { timeline: () => ({ to: (o, cfg) => { o.t = 0.5; cfg.onUpdate(); } }) };"
+                "k.bindTimeline(fakeGsap, 2, t => seen.push(t), 'film');"
+                "if (JSON.stringify(seen) !== JSON.stringify([0.5, 0]) || !sandbox.window.__timelines.film) process.exit(6);"
+            )
+            res = subprocess.run([node, '-e', script, str(kit)], capture_output=True, text=True, check=False)
+            self.assertEqual(res.returncode, 0, res.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

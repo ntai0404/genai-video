@@ -12,6 +12,17 @@ description: Duyệt nhịp
 4. **Chọn diễn xuất bằng tai.** Với review hài, thử các giọng trên cùng câu khó trong ngữ cảnh. Thu ít nhất ba take cho mỗi câu chốt quan trọng, thay ngắt hơi hoặc trọng âm. Nghe cả câu dẫn và cú đáp, ghi lựa chọn và lý do loại theo mã take. Bỏ bản đọc đều, hụt chữ, rè, nhấn nhầm dù ASR đúng. Chỉnh nhịp bằng câu chữ, cách đọc và điểm cắt. Thử có và không có hiệu ứng, bỏ tiếng cười làm hộ khán giả. Để ít nhất 0,9 giây sau khi cú đùa đã hiểu được, tính từ điểm muộn hơn giữa hình và lời.
 5. **Duyệt ở 1×.** Xem bản nháp có tiếng, xem tắt lời rồi nghe riêng phần kể. Rà lại lần cuối trên master. Có thể chỉ đúng chi tiết gây cười và động cơ nhân vật từ cảnh đã trích hay không? Nhịp nói có phục vụ cách nhìn riêng của người kể không? Ghi phát hiện cụ thể vào phiếu duyệt. Nếu gượng, sai ý hoặc lạc cảnh, đánh FAIL và quay lại sửa. Gate kỹ thuật và số đo chỉ xác nhận phần được đo. Không coi tự duyệt là người dùng đã chấp nhận.
 
+## Explainer trực quan liên tục
+
+Khi giải thích một cơ chế, khái niệm hoặc dữ kiện, tránh chia bài thành chuỗi slide hay thẻ thông tin rời rạc. Thiết kế storyboard theo bốn trục:
+
+1. **Một câu hỏi trung tâm.** Mở thẳng vào nghịch lý, câu hỏi hoặc mâu thuẫn thị giác cần giải đáp; không mở bằng thẻ tiêu đề giới thiệu chung chung.
+2. **Một vật thể hoặc không gian dẫn mắt xuyên suốt.** Giữ một chủ thể hoặc hệ tọa độ chung đi qua nhiều cỡ cảnh (toàn cảnh → cận cảnh → đổi góc nhìn) để người xem nối được nhân quả mà không phải học lại bố cục mới ở mỗi nhịp.
+3. **Một hành động trực quan giải thích cơ chế.** Trả lời câu hỏi bằng biến đổi thực của chính vật thể hoặc không gian: đổi phép chiếu hay góc nhìn, tách lớp cấu tạo, hoặc biến hình vật thể theo lời dẫn. Ví dụ: giữ nguyên hai mốc thành phố cố định trong khi cuộn bản đồ phẳng thành mặt cầu để lộ vì sao đường tưởng cong lại ngắn hơn.
+4. **Khoảng dừng có chủ đích.** Sau khoảnh khắc lật mở cơ chế, giữ đủ khoảng lặng hình ảnh và nhịp đọc để mắt kịp kiểm kết quả trước khi chuyển ý.
+
+Không áp công thức cứng về thời lượng cảnh, mục tiêu điểm số hay số lần chuyển cảnh; mọi nhịp cắt và tốc độ chuyển động đều phục vụ độ rõ của dữ kiện.
+
 ## Duyệt chung
 
 - Đầu vào — brief, take nháp nếu có.
