@@ -21,6 +21,7 @@ Nhận nhiệm vụ từ producer. Chạy `handoff.py verify director` trước 
    Kiểm `macroEssence`, `requiredAssets`, `feasibilityVerdict`. Thiếu nguồn thì báo producer.
    Hoàn tất `review` và `verify`. Giữ `blueprint.json` trong nghiên cứu, chỉ chuyển liên kết qua sổ.
 3. Dựng trật tự kể từ chính dữ kiện. Chọn nhịp, điểm nhìn, chuyển động, cách đặt chữ và khoảng nghỉ.
+   Kiểm [mạch kể và điểm nối](../skills/03-board/SKILL.md#story-beats) bằng cách thử lược một nhịp. Với one-take, chỉ rõ hành động dẫn sang nhịp kế.
    Không bịa luật để khớp thủ pháp của mẫu. Kiểm ý từng lời trên đúng chi tiết khán giả thấy.
 4. Viết `storyboard.md` theo shot, gồm hành động, nguồn, cue, nhãn, nhịp và điều cần nghiệm thu.
    Khi có thoại, `lines.json` là mảng các cặp `id` và `text` duy nhất theo thứ tự đọc.

@@ -23,6 +23,8 @@ Không nhận điểm mong muốn, lý do sửa vòng trước, lịch sử chat
    Phân biệt giải mã, quan sát theo mốc, nghe và xem ở 1×. Không chấm bằng exit code.
    Nếu QA kỹ thuật kết luận VERIFIED FAIL, báo lỗi đo được, dùng reject để kiểm lại đúng lỗi.
    Không viết phiếu nghệ thuật giả khi phép đo dừng trước bước tạo phiếu.
+   Khi kỹ thuật đạt, kiểm [Anti-AI-Slop & Continuity](../skills/07-qa/SKILL.md#continuity) trên master ở 1×.
+   Ghi FAIL kèm mốc và hậu quả ở `brief` nếu gãy mạch kể, ở `shot:sN` nếu mất điểm nhìn hoặc đứt hành động.
 3. Dùng mẫu trống `review-form.json` do QA tạo. Với mỗi kiểm tra, ghi rõ verdict, evidenceLevel,
    finding, frame và nguồn khi có. Lưu `observations.json`. Thiếu phép kiểm thì BLOCKED.
    Chạy `studio.py review` cả khi FAIL. Giữ `approval.json` của studio, không tự sửa trạng thái.

@@ -4,6 +4,15 @@ description: Duyệt nhịp
 ---
 # Duyệt nhịp · V0.2.1
 
+<a id="story-beats"></a>
+
+## Mạch kể và điểm nối
+
+- **Khi cần kịch tính**, mở ngay lúc nhân vật gặp trở ngại hoặc người xem dễ đoán sai (hook). Tăng sức ép khi mỗi lần thử lại thu hẹp lựa chọn, hoặc hé từng manh mối khiến người xem phải đoán lại. Để một hành động hay phát hiện tạo bước ngoặt rồi đáp gọn điều đã gợi. Với hướng dẫn, ưu tiên thứ tự thao tác.
+- **Hàm ý (subtext).** Xác định người nói muốn gì, để hành động hé lộ điều họ giấu. Trong cảnh hư cấu, người tiễn giục “Đi đi, muộn rồi” mà tay vẫn níu quai túi. Bỏ câu kể rằng họ không nỡ chia tay.
+- **Thử bỏ một nhịp.** Nếu dự đoán, lựa chọn và sức nặng của đoạn sau đều không đổi, gộp hoặc lược nhịp thừa. Giữ khoảng nghỉ để đọc và cảm nhận.
+- **Khi chọn one-take**, ghi trong storyboard vật thể hoặc hành động nào ở nhịp trước dẫn mắt sang nhịp kế. Chẳng hạn, khóa kéo bị kẹt. Càng kéo, vải càng nhăn. Máy lần theo nếp nhăn đến mép vải mắc giữa hai răng khóa. Tay gỡ vải, khóa trượt một mạch. Nếu không tìm được điểm nối, dàn lại cảnh hoặc cắt khi brief cho phép.
+
 ## Khi bình một tác phẩm có thật
 
 1. **Story-First.** Trước khi viết kịch bản, lập hoặc kiểm lại [`fact-sheet.md` theo hướng dẫn](../reference-study/SKILL.md) ngay trong job, kể cả khi không có mẫu phong cách. Xem cảnh trước và sau. Chốt diễn biến, động cơ, góc nhìn và nghịch lý có thật. Thiếu bằng chứng bắt buộc thì BLOCKED. Bác mọi câu đùa cần bóp méo tình tiết, gán lời hoặc chế thêm quy tắc. Nếu bỏ thủ pháp của mẫu mà không còn chuyện để bình, chọn lại tình huống.
