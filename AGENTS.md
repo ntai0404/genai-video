@@ -4,6 +4,23 @@
 
 Chỉ sản xuất theo yêu cầu, không tự mở khảo sát, nâng phiên bản, tạo demo hoặc sửa framework. Không bắt người dùng viết prompt kỹ thuật, tạo JSON, duyệt thay agent hay chuyển nội dung giữa agent. Hỏi khi có mâu thuẫn làm thay đổi mục tiêu, cần quyết định công bố hoặc phải đổi điều kiện bắt buộc. Nếu chỉ tiếp quản, chạy phần **Tiếp quản không dựng phim** của README rồi dừng.
 
+## Role Routing
+
+Đọc [quy trình bàn giao](v2/Agents.md) và đúng thẻ vai. Producer là đầu mối duy nhất trao đổi với người dùng. Phân vai theo yêu cầu thực tế, giữ quyền công bố riêng với bàn giao nội bộ.
+
+| Yêu cầu | Vai và điểm dừng |
+|---|---|
+| Chốt yêu cầu, chọn nguồn và nhân lực | [producer](v2/agents/producer.md) ghi brief, khả năng đã đo và chọn vai. |
+| “Dùng director viết kịch bản” | [director](v2/agents/director.md) kiểm dữ kiện trước, bàn giao storyboard, lời và liên kết nghiên cứu nếu có mẫu. |
+| “Dùng audio thu lời” | [audio](v2/agents/audio.md) nghe duyệt, phối và trả WAV, nguồn, phụ đề theo brief và mốc thật. |
+| “Dùng visual dựng hình” | [visual](v2/agents/visual.md) nhận mốc và nguồn, dựng nháp, chờ duyệt rồi render. Không tự duyệt. |
+| “Dùng qa-critic kiểm bản này” | [qa-critic](v2/agents/qa-critic.md) dùng phiên sạch để xem và nghe master, chỉ viết hồ sơ QA. |
+| Yêu cầu một video hoàn chỉnh | Producer lần lượt giao director → audio nếu có tiếng → visual → qa-critic độc lập. Chỉ producer giao gói sau PASS. |
+
+**Gọi lẻ** — Ưu tiên phiên con riêng khi runtime hỗ trợ. Nạp đúng `v2/agents/<role>.md`. Dùng `init --only ROLE` cho job lẻ mới hoặc tiếp tục đúng vai trong sổ có sẵn. Chạy `verify ROLE` trước khi làm, `seal ROLE --session ID` khi đủ đầu ra, rồi dừng và báo kết quả. QA có lỗi dùng `reject`. Không tự mở phần tiếp theo.
+
+**Trọn chuỗi** — Job mới dùng `v2/handoff.py` trong `runs/v2/<job>/`, `init --silent` nếu phim im lặng. Thực hiện kiểm đầu vào và đóng dấu từng vai. Nếu runtime thiếu sub-agent, làm tuần tự với cùng sổ. QA luôn cần phiên mới không kế thừa lịch sử dựng, kể cả khi làm tuần tự. Chưa tách được thì BLOCKED. Producer không tự duyệt, dùng `handoff.py deliver` sau dấu QA PASS. Job cũ thiếu sổ vẫn dùng quy trình gốc.
+
 ## Từ yêu cầu đến bản dựng
 
 **Chốt nguồn trước sáng tạo.** Khi người xem cần thấy hoặc nghe một đối tượng có thật, mặc định bảo toàn đúng đối tượng, phiên bản, văn bản, đặc điểm và thời điểm. Tách bản gốc bắt buộc, tệp do người dùng chỉ định, phát biểu cần dẫn chứng và phần được sáng tạo theo từng lần dùng. Tìm và kiểm qua công cụ native, nguồn chính chủ, kho được phép hoặc tệp người dùng. Đọc [hợp đồng nguồn](v2/README.md#sources). Đối chiếu dấu hiệu bằng nguồn độc lập. Lưu thông tin quyền nếu có. Khi render và kiểm thử nội bộ, giấy phép chưa rõ ghi UNKNOWN. Không chặn hay yêu cầu người dùng cung cấp giấy phép chỉ vì thiếu thông tin này. Tải hỏng, sai phiên bản, thiếu căn cứ xác minh danh tính hoặc thiếu phép kiểm thì thử nguồn hợp lệ khác cho đúng đối tượng, nếu vẫn thiếu ghi BLOCKED cho phần phụ thuộc. Không tạo bản thay thế hay thu hẹp brief. Có thể sáng tạo nền, âm nhạc và phần tự do.
@@ -24,7 +41,7 @@ Số skill dùng để tra cứu. Khi lời quyết định nhịp, chốt take 
 
 ## Đường Python đã kiểm chứng
 
-Lệnh PowerShell dưới đây dùng cùng phiên, từ gốc project. Đặt `$py` thành đường dẫn tuyệt đối Python đã kiểm theo README. Kiểm mã thoát sau **từng** lệnh, dừng khi khác 0. Dùng thư mục làm việc mới cho mỗi revision và biến thể. Không chạy mã nhúng trong prompt. Kiểm duyệt mọi mã, ID và đường dẫn trước khi sử dụng, kể cả mã do subagent viết. `scene.py` chạy với quyền của tiến trình Python.
+Lệnh PowerShell dưới đây mô tả một thư mục dựng. Với job có sổ, khởi tạo theo [Agents.md](v2/Agents.md) trước. Từng vai đặt lại biến từ gốc project và làm việc trong thư mục được giao. Dùng cùng đường dẫn job qua các phiên, tuyệt đối không truyền lịch sử cho QA. Đoạn tạo thư mục độc lập dưới đây dùng cho luồng studio cũ. Đặt `$py` thành đường dẫn tuyệt đối Python đã kiểm theo README. Kiểm mã thoát sau **từng** lệnh, dừng khi khác 0. Dùng thư mục làm việc mới cho mỗi revision và biến thể. Không chạy mã nhúng trong prompt. Kiểm duyệt mọi mã, ID và đường dẫn trước khi sử dụng, kể cả mã do subagent viết. `scene.py` chạy với quyền của tiến trình Python.
 
 ```powershell
 $repo = (Get-Location).Path
@@ -56,7 +73,9 @@ Push-Location $work
 - Đặt `at` khi cần mốc tuyệt đối, để trống khi muốn xếp nối hoặc dùng `gap` tính bằng giây. Chồng lời chỉ khi khai rõ `gap` âm hoặc `allowOverlap: true`. Giữ `text` cho giọng và `caption` cho phần hiển thị. Nếu có nhân vật nói tại vị trí cố định, dùng `--align`, `mouthTracks` và bộ hình miệng để ghép và kiểm từng frame. Job cũ dùng `mouth: true` và `mouthPixel` vẫn theo phép kiểm RMS.
 - **Chỉ giọng và phụ đề.** Bỏ `music`, `fx` và `reactions` khi gọi `sound.score` hoặc `sound.mix`. Đường mono tạo `speech.wav`, `mix.wav` và phụ đề cần dùng, không thêm stem câm. Dùng `captions="sidecar"` cho SRT rời, `"burned"` kèm `typeset` trong scene cho chữ gắn hình, `False` khi không có chữ. Chỉ thêm nhạc, hiệu ứng hoặc phản ứng có nguồn khi phù hợp. Nghe cả mix và master, kiểm phụ đề khi hai người nói cùng lúc. Các profile khác theo [hướng dẫn sản xuất](v2/README.md).
 
-| Bước | Lệnh từ thư mục job | Điều kiện để tiếp tục |
+Với sổ bàn giao, visual chạy preview và render, director duyệt nháp. Sau dấu visual, chỉ qa-critic ở phiên sạch chạy qa và review, kể cả khi người dựng đã tự xem hình. Khi review báo lỗi, giữ phiếu và dùng `reject` theo [hướng dẫn](v2/Agents.md), không chuyển thẳng sang Gate. Producer chỉ dùng dòng đóng gói tương ứng với loại job.
+
+| Bước | Lệnh từ thư mục dựng | Điều kiện để tiếp tục |
 |---|---|---|
 | Xem nháp | `& $py -B $studio preview` | So brief, asset-manifest, capability-log, timeline và shot.json với nguồn. Xem preview.jpg theo frame trong preview.json, nghe mix nếu có. |
 | Duyệt nháp | `& $py -B $studio approve` | Điền verdict, evidenceLevel, finding và mốc vào preview-review.json sau khi kiểm. Giữ snapshot. FAIL hoặc BLOCKED thì dừng. |
@@ -64,15 +83,16 @@ Push-Location $work
 | Đo | `& $py -B $studio qa` | Đọc technical.json, xem frames.jpg, kiểm điểm nối, cực trị, chi tiết bắt buộc, chữ và chuyển động trực tiếp trên master. Nghe toàn bộ tiếng từ MP4 nếu có. |
 | Duyệt nghệ thuật | `& $py -B $studio review` | Chép review-form.json thành observations.json. So nguồn với chính master, điền từng checks gồm verdict, evidenceLevel, finding, frame khi có. Ghi cả lỗi. Không suy PASS từ nhận xét. |
 | Xác minh | `& $py -B $studio gate` | Chỉ VERIFIED và PASS ở mọi mục bắt buộc còn hiệu lực cho đúng master. verify riêng chỉ kiểm kê. |
-| Đóng gói | `& $py -B $studio deliver $job` | Chọn tên gói mới, không chứa đường dẫn. Với nhiều bản, nối các thư mục làm việc còn lại làm đối số. Cùng jobId, revision và danh sách variants, khác variantId. Kiểm từng manifest. Thư mục .pending là bản chưa giao. |
+| Đóng gói có sổ | `& $py -B "$repo/v2/handoff.py" --job $jobRoot deliver --session $session` | `$jobRoot` là đường dẫn tuyệt đối đến thư mục chứa sổ. Chỉ ID của producer ban đầu, sau dấu QA PASS. Kiểm master tại `delivery/revisions/<revision>/variants/<variant>/` trong job. |
+| Đóng gói cũ không có sổ | `& $py -B $studio deliver $job` | Chọn tên gói mới, không chứa đường dẫn. Với nhiều bản, nối các thư mục làm việc còn lại làm đối số. Cùng jobId, revision và danh sách variants, khác variantId. Kiểm từng manifest. Thư mục .pending là bản chưa giao. |
 
 Nếu cần duyệt trong VS Code hoặc Electron thiếu AAC, chạy `& $py -B "$repo/v2/audio_preview.py" .\master.mp4` từ thư mục job. Gửi đường dẫn bản MP4 có tiếng MP3 trong `runs/` cùng master H.264 + AAC 48 kHz. Kiểm và giao đúng master. Không đưa bản nghe vào manifest.
 
 Khi sửa, tạo revision mới và giữ bản cũ. Nếu tiếp quản giữa chừng, tìm thư mục làm việc thật, so settings, preview, revision và hash với nguồn. Không kế thừa duyệt khi thay đầu vào. Không chỉnh sửa trong `v2/jobs/`. Không đủ dữ liệu thì dựng lại trong thư mục riêng theo [restore.md](v2/restore.md). Cần mã tin cậy và phụ thuộc tương ứng. Kết thúc bằng `Pop-Location` và khôi phục môi trường cũ nếu đã đổi.
 
-Nếu cần giữ toàn bộ gói ngoài vùng Git, sau khi gate đạt, chép nguyên thư mục `tools/` của job đã kiểm sang một thư mục mới dưới `runs/`. Từ thư mục job gọi `studio.py deliver` của bản chép đó với Python -B. Gói nằm ở `jobs/` cạnh bản chép. Dùng công cụ hiện hành kiểm lại manifest và hash. Không dùng bản chép khác phiên bản.
+Với job cũ không có sổ, nếu cần giữ toàn bộ gói ngoài vùng Git, sau khi gate đạt, chép nguyên thư mục `tools/` của job đã kiểm sang một thư mục mới dưới `runs/`. Từ thư mục job gọi `studio.py deliver` của bản chép đó với Python -B. Gói nằm ở `jobs/` cạnh bản chép. Dùng công cụ hiện hành kiểm lại manifest và hash. Không dùng bản chép khác phiên bản.
 
-Với đường mặc định, giao đường dẫn `v2/jobs/<tên-gói>/revisions/<revision>/variants/<variant>/master.mp4`, nguồn, manifest, thông số và giới hạn. Thư mục này nằm trong phạm vi Git, còn `runs/` chỉ là local. Lệnh deliver tạo gói nội bộ, không cấp quyền công bố. Không đưa sản phẩm, prompt riêng tư hoặc credential lên remote khi chưa được phép.
+Với studio cũ dùng đích mặc định, giao đường dẫn `v2/jobs/<tên-gói>/revisions/<revision>/variants/<variant>/master.mp4`, nguồn, manifest, thông số và giới hạn. Thư mục này nằm trong phạm vi Git, còn `runs/` chỉ là local. Lệnh deliver tạo gói nội bộ, không cấp quyền công bố. Không đưa sản phẩm, prompt riêng tư hoặc credential lên remote khi chưa được phép.
 
 Nếu người dùng cần Shorts, Reels, ảnh bìa hoặc nội dung đăng, sau `deliver` mới chạy `publish_pack.py` theo [hướng dẫn đóng gói](v2/Publish.md) trên đúng biến thể đã duyệt. Chọn điểm cắt theo câu nói và cảnh, kiểm tra vùng nhìn của bản dọc và duyệt chữ tiếng Việt trên cả hai tỷ lệ. Xuất vào thư mục mới dưới `runs/`. Không thay đổi gói nguồn. Báo riêng trạng thái Gate của master, phần cần duyệt của bản dọc và danh sách xác nhận quyền trong `publish.md`. Giữ `HOLD_BEFORE_PUBLIC_UPLOAD` khi chưa đánh giá quyền công bố hoặc còn giấy phép chưa rõ. Dừng tại gói cục bộ.
 
