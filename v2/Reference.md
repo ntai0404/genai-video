@@ -38,15 +38,56 @@ if (!(Test-Path $lib)) {
 
 [Lock Silero](reference-lock.json) xác định URL, 643.854 byte, SHA-256, runtime CPU và 16 kHz. Tệp đã kiểm nằm trong `runs/reference-models/silero_vad.onnx`. Có bản lưu thì dùng `install --fetch --from-dir <thư-mục-chứa-onnx>` thay cho tải mạng. Thiếu hoặc sai hash sẽ dừng. Chỉ `--fetch` và `--fetch-asr` chủ động lấy model. Các lệnh phân tích chỉ đọc tệp tại máy. Nếu chỉ dùng Viet-ASR thì có thể chuẩn bị bằng `--fetch-asr viet-asr` và chọn `--asr viet`. Các pin nằm ở [ASR](asr-lock.json), [PhoWhisper](pho-lock.json) và [wheel](asr-requirements.txt).
 
-## 2. Đo một đoạn cục bộ
+## 2. Quét toàn tác phẩm rồi chọn đoạn
 
-Chọn clip đủ thấy thiết lập, thay đổi và kết quả. Đặt mẫu nghiên cứu dưới `runs/`, ghi nguồn, tác giả, mốc bắt đầu và quyền truy cập trong hồ sơ cục bộ. Công cụ không tải URL. Đầu vào cần một luồng hình SDR, CFR, pixel vuông, không xoay, theo bộ kiểm của Montage. Nếu cần chuẩn hóa, giữ cả bản gốc trong danh sách cách ly bằng `--related`. Mỗi lệnh `analyze` dùng ID mới, chữ thường ASCII và số ngăn bằng dấu gạch ngang, tối đa 64 ký tự. Ví dụ dưới đây dùng tên và số frame minh họa.
+Tách hai nguồn ngay từ lúc nhận yêu cầu. **Mẫu phong cách** chỉ để học, mọi dẫn xuất đều cách ly. **Tư liệu sản xuất** phải lấy độc lập, đúng phim, tập, phiên bản hoặc đối tượng người dùng chỉ định. Nếu cần một cảnh thật, ghi rõ điều phải thấy trong khung. Một ảnh diễn giải không đáp ứng yêu cầu đó.
+
+Đặt tệp cục bộ trong `runs/`, ghi URL, tác giả, thời điểm, phạm vi, SHA và mốc gốc. Công cụ không tải URL. Dùng video SDR, CFR, pixel vuông, không xoay như [Montage](Montage.md). Dùng ID mới mỗi lần, chữ thường ASCII và số ngăn bằng dấu gạch ngang, tối đa 64 ký tự. Các ví dụ dùng tên và thời gian minh họa.
+
+### Macro Scan
+
+Với video từ 60 giây, đoạn trích hoặc đề bài cần cảnh thật, quét nguồn đầy đủ **trước** phân tích shot. Kiểm độ dài với trang nguồn. Khi có siêu dữ liệu, truyền JSON với `duration` tính bằng giây, `title`, `channel` và `chapters` gồm các mục có `start_time` và `title`. Công cụ cũng đọc chương và thẻ nhúng. Độ dài lệch quá 1,05 giây làm lệnh dừng. Phụ đề toàn tác phẩm có thể là SRT hoặc JSON3. Bỏ cờ tùy chọn nếu không có tệp. Một clip không kèm metadata không thể tự chứng minh nó là toàn bộ tác phẩm.
+
+```powershell
+$full = 'runs/inbox/full.mp4'
+& $py -B $tool scan demo-wide $full --groups 16 --metadata runs/inbox/full.json --captions runs/inbox/full.srt
+$wide = Join-Path $repo 'runs/reference/demo-wide'
+Copy-Item -LiteralPath "$wide/macro-template.json" -Destination runs/inbox/macro-notes.json
+```
+
+1. Mở `breakdown.json` và từng `macro-*.jpg`. Lấy 5 khung phân bố đều mỗi khoảng, 12–20 khoảng trên toàn thời lượng. Ghi `boardsSeen` theo thứ tự. Mỗi `rows[]` có `id`, một quan sát `finding` và chuỗi `dominant` đúng 5 ký tự theo thứ tự ảnh. F là cảnh phim hoặc tư liệu, R là hình phản ứng, T là chữ hoặc đồ họa, O là loại khác. Ví dụ `FFRFT` có ba khung phim. Chọn lớp chi phối, tránh đếm chồng nhãn chữ lên phim. Tỷ lệ có mẫu số và là ước lượng theo mẫu.
+2. Với âm thanh, công cụ bù lệch PTS, ưu tiên cửa sổ có nhiều lời theo Silero trong từng phần năm của video, tối đa năm giây mỗi mẫu. Nghe cả năm tệp, giữ `at`, ghi `heard` kể cả khi chỉ có nền hoặc im lặng. Ghi nhận xét chung vào `voiceFinding`. Khi video câm, `CAPTIONS_ONLY` cho biết chỉ có số đơn vị theo mốc phụ đề, `NO_AUDIO` cho biết thiếu cả hai. Không suy ra màu giọng, nhạc hoặc diễn xuất từ phụ đề.
+3. Giữ băm `scan`, điền `reviewer`, `genre`, `category`, `appeal`, `reuse`, `doNotReuse`, `requiresFootage` kiểu boolean và danh sách `creative`. Mỗi lớp sáng tạo có `role` và `method` như lời bình thu mới, nhãn, ảnh phản ứng, âm hiệu. Đề xuất công cụ theo brief.
+4. Loại `anime-review`, `film-review`, `footage-led`, cờ cần tư liệu hoặc F chiếm tỷ trọng cao nhất kể cả bằng nhau đều yêu cầu nguồn thật. Chọn `other` cho các trường hợp còn lại. Điền `target` đúng `entity` của tư liệu bắt buộc. Không cho mẫu phong cách vào thư viện dựng.
+
+**No Silent Substitution.** Giữ `approval` là `null` khi chưa có tệp hoặc xác nhận. Tiếp tục được phần nghiên cứu, nhưng phải dừng sản xuất ở `BLOCKED`. Báo đúng phần thiếu và xin bản gốc hoặc xác nhận trích ngắn nội bộ. Tận dụng xác nhận đã có. Không tự thay bằng vật tượng trưng, tranh vẽ, AI hoặc cảnh khác. Quyền xuất bản vẫn `NOT_ASSESSED`. Thiếu giấy phép riêng lẻ khai `UNKNOWN` không tự chặn thử nội bộ.
+
+Khi đã có xác nhận, dùng tệp đã kiểm từ [thư viện Montage](Montage.md) và bản khai tương ứng. Ví dụ dưới đây chỉ áp dụng **sau** khi đối chiếu đúng cảnh, băm, bản nguồn và phạm vi người dùng xác nhận. Tệp `provenance` phải khai video gốc, cho phép thao tác `excerpt`, có nguồn và phiếu kiểm. Không dùng băm của bản đầy đủ để đại diện byte của cuộn trích.
+
+```python
+import json
+from pathlib import Path
+
+inbox = Path('runs/inbox/macro-notes.json')
+notes = json.loads(inbox.read_text('utf8'))
+clip = Path('runs/footage/episode.mp4').resolve()
+meta = json.loads(Path(str(clip)+'.json').read_text('utf8'))
+assert notes['target'] == meta['entity']
+notes['approval'] = dict(file=str(clip), provenance=meta, internalExcerptConfirmed=True)
+inbox.write_text(json.dumps(notes, ensure_ascii=False, indent=2), encoding='utf8')
+```
+
+### Phân tích đoạn
+
+Chọn đoạn đủ thấy thiết lập, thay đổi và kết quả. `--start-at` là giây trên toàn tác phẩm. Công cụ đối chiếu hình ở ba vị trí, có dung sai một khung do giải mã. Nếu dùng chính tệp đầy đủ, giữ thời điểm 0. Một phim ngắn độc lập dưới 60 giây **không cần trích tư liệu** có thể dùng `--standalone-short` thay nhóm cờ quét. Không khai một đoạn mở là phim ngắn.
 
 ```powershell
 $src = 'runs/inbox/example.mp4'
-& $py -B $tool analyze demo-auto $src --language vi --asr both --description 'Đoạn mở. Tìm cách đổi điểm nhìn và nhường lời cho hình.'
+& $py -B $tool analyze demo-auto $src --scan demo-wide --macro-notes runs/inbox/macro-notes.json --start-at 25 --language vi --asr both --description 'Đối chiếu nhịp gài và trả câu đùa.'
 & $py -B $tool verify demo-auto
 ```
+
+Ba phần đầu của hồ sơ đọc là `macroEssence`, `requiredAssets`, `feasibilityVerdict`. Đối chiếu giữa `VIDEO.md`, `report.html` và `blueprint.json` sau khi review. `PASS` khả thi chỉ cho phép bắt đầu sản xuất nội bộ. `verify` xác nhận tính toàn vẹn ngay cả khi khả thi là `BLOCKED`. Sau khi có nguồn, có thể chạy lại `refine` sang ID mới, truyền cùng `--scan`, `--start-at` và bản `--macro-notes` bổ sung xác nhận rồi duyệt lại. Nếu đổi thể loại hoặc đối tượng, lập đánh giá mới từ bản quét. Với hồ sơ cũ chỉ có đoạn mở, dùng `refine` kèm bản quét toàn cảnh trước khi gắn vào job mới.
 
 | Tùy chọn | Hành vi |
 |---|---|
@@ -99,7 +140,7 @@ Viết `plan` cho câu chuyện độc lập. Mỗi pha có mục tiêu, các sh
 & $py -B $tool verify demo-final
 ```
 
-Bản đo thô giữ trạng thái `VISION_REQUIRED` để cố định căn cứ duyệt. Sau duyệt, `VIDEO.md` ghi người đọc `agent`, `review.json` lưu nhận xét, `report.html` hiển thị Breakdown, Playbook và Remake Plan. `blueprint.json` chỉ chứa chỉ dẫn, kế hoạch, mã nghiên cứu và các băm cách ly. `verify` báo `review verified` khi hồ sơ đã duyệt còn khớp. Kiểm toàn vẹn không chứng minh ai đã xem, chất lượng đúc kết hay dự đoán thị hiếu. Nếu cần sửa bản đã duyệt, dùng ID mới, đo hoặc `refine` rồi duyệt lại.
+Bản đo thô giữ trạng thái `VISION_REQUIRED` để cố định căn cứ duyệt. Sau duyệt, `VIDEO.md` ghi người đọc `agent`, `review.json` lưu nhận xét, `report.html` hiển thị Breakdown, Playbook và Remake Plan. `blueprint.json` giữ kết luận, yêu cầu nguồn, quyết định khả thi, kế hoạch, mã nghiên cứu và các băm cách ly. `verify` báo `review verified` khi hồ sơ đã duyệt còn khớp. Kiểm toàn vẹn không chứng minh ai đã xem, chất lượng đúc kết hay dự đoán thị hiếu. Nếu cần sửa bản đã duyệt, dùng ID mới, đo hoặc `refine` rồi duyệt lại.
 
 <a id="bind"></a>
 ## 4. Chuyển sang sản xuất khi có yêu cầu
@@ -113,12 +154,21 @@ Push-Location runs/v2/my-new-job
 Pop-Location
 ```
 
-Trong Python dùng `config = reference.bind(config, 'demo-final')` trước các bước `hyperframes.bind`, `montage.bind` hoặc `sound.score`. Giữ trường `reference` trên mọi lần tạo settings, mọi variant và revision. Tệp liên kết chỉ mang ID, băm blueprint và danh sách băm cấm. Không gắn blueprint vào `rights`. Chạy preview, approve, render, qa, review, gate, deliver như thường lệ. Nếu nguồn đã đổi, nghiên cứu lại và tạo revision mới. Giữ thư mục nghiên cứu khi còn làm việc với job đã liên kết.
+Với nguồn thật, chạy lệnh trên chỉ khi kế hoạch đã có `rights` và `grounding` với đoạn trích. Trong `score.py`, nối theo thứ tự dưới đây sau khi dựng EDL. Dùng [hướng dẫn ghép nhãn](Montage.md#overlay) nếu có HyperFrames.
+
+```python
+config = montage.bind(plan)
+config = reference.bind(config, 'demo-final')
+sound.score(config, creator=creator, authored=authored, **parts)
+```
+
+Với đường hoàn toàn sáng tạo, gắn bản nghiên cứu trước preview, sau khi xác định các nguồn. Khi cần cảnh thật, tệp khai trong `rights` phải có byte và danh tính đúng bản duyệt. Phải có mốc trích tương ứng trong `grounding` với `authentic` hoặc `supplied`, loại `video` và thao tác `excerpt`. Chép tệp vào danh mục chưa đủ. Kiểm lại manifest và đối chiếu hình trích trong master khi QA. Giữ trường `reference` trên mọi lần tạo settings, mọi variant và revision. Tệp liên kết chỉ mang ID, băm blueprint và danh sách băm cấm. Không gắn blueprint vào `rights`. Chạy preview, approve, render, qa, review, gate, deliver như thường lệ. Nếu nguồn đã đổi, nghiên cứu lại và tạo revision mới. Giữ thư mục nghiên cứu khi còn làm việc với job đã liên kết.
 
 ### Phạm vi cách ly
 
 - `quarantine.json` niêm phong SHA-256 tệp nguồn, lớp âm, bản chép, ảnh, video, dữ liệu và lịch sử. Gói mới kiểm khai báo, băm cha, byte thực, tài sản, master, công cụ và cả bản sao đã đóng gói trước khi chuyển vào `jobs/`. Kiểm cả thư viện đang có tại máy ngay cả khi chưa bind. Liên kết thiếu hoặc sai so với bản đã duyệt làm mất hiệu lực phê duyệt. Không được bỏ liên kết để né kiểm tra.
-- Dấu hiệu hình và tiếng chỉ nằm trong `runs/reference/`. Đối chiếu bổ sung tìm các khung có chi tiết tương tự sau đổi kích thước hoặc đổi mã và các cửa sổ phổ 400 ms có đủ biến thiên. Có kiểm thêm bản sao nhúng base64 và thành viên ZIP trực tiếp. Khi bị chặn, xem lại nguồn và thay bằng tài sản độc lập. Gói phục hồi tách khỏi workspace chỉ mang danh sách băm, không chứa mẫu hay dữ liệu đối sánh.
+- Bản quét và ngân hàng đối chiếu chỉ nằm trong `runs/reference/`. Phần hình dò khung có chi tiết tương tự sau đổi kích thước hoặc đổi mã. Phần âm dùng PCM mono 16 kHz tách riêng từng lớp. Với hồ sơ cũ chỉ lưu phổ, kiểm lại băm `listen.wav` và stem nguồn trước khi lấy PCM. Thiếu bản đã niêm phong thì dừng, không tự tắt kiểm tra. Có kiểm thêm bản sao nhúng base64 và thành viên ZIP trực tiếp. Khi bị chặn, xem lại nguồn và thay bằng tài sản độc lập. Gói phục hồi tách khỏi workspace chỉ mang danh sách băm, không chứa mẫu hay dữ liệu đối sánh.
+- Đỉnh cục bộ chỉ gợi ý độ lệch. Phải khớp ba cửa sổ liên tiếp, mỗi cửa sổ 1.024 mẫu (64 ms), cùng độ lệch, cùng cực tính và đủ năng lượng. Tương quan Pearson sau cân cực tính phải đạt 0,88 mỗi cửa sổ và trung bình 0,94. Kiểm tiếp sai phân mẫu liền kề cùng vị trí với ngưỡng 0,45 và trung bình 0,68 để loại trường hợp chỉ giống một nốt trầm. Một cửa sổ lẻ hoặc ba đoạn rời không đủ bằng chứng. Phép dò cần ít nhất 192 ms tín hiệu phù hợp.
 - SHA-256 chặn chắc bản sao có cùng byte. Đối sánh nội dung không bảo đảm nhận ra mọi crop, lớp phủ, đoạn rất ngắn, tiếng đã trộn, biến đổi hình học hoặc bản phái sinh. Có thể nhận nhầm nội dung gần giống. Kiểm cả chuỗi nguồn và master bằng mắt, tai. Không tuyên bố hệ thống kiểm duyệt bản quyền hoặc tự bảo đảm tính nguyên bản.
 - Bộ kiểm không chấp nhận mốc cắt co giãn tỷ lệ máy móc với cùng số cảnh từ bốn trở lên, tham chiếu tệp media trong kế hoạch và một số trường hợp trùng lời. Kiểm thủ công cả bố cục, ngôn từ và ý tưởng. Không coi qua kiểm số là qua duyệt nghệ thuật.
 

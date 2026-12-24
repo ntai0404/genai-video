@@ -456,5 +456,243 @@ class Quarantine(Local):
         self.assertFalse(dest.exists())
 
 
+
+class Macro(Local):
+    def full(self):
+        self.full_path = self.home/'whole.mp4'
+        # A 96 s CFR source with five audible-track inspection windows (declared silence).
+        sp.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=128x96:rate=1:duration=96',
+                '-f','lavfi','-i','anullsrc=r=16000:cl=mono:d=96','-map','1:a','-map','0:v',
+                '-c:v','libx264','-crf','10',
+                '-c:a','aac',self.full_path],check=True)
+        sp.run(['ffmpeg','-v','error','-i',self.full_path,'-t','5','-an','-c:v','libx264','-crf','10',self.src],check=True)
+        save('meta.json',dict(duration=96,title='Full example',chapters=[dict(start_time=60,title='Second act')]))
+        Path('captions.srt').write_text('1\n00:01:10,100 --> 00:01:11,900\nKết thúc\n',encoding='utf8')
+
+    def scan(self):
+        self.full()
+        with patch.object(audio,'speech',return_value=[]):
+            d = ref.scan('whole',self.full_path,metadata=Path('meta.json'),captions=Path('captions.srt'))
+        notes = read(guard.study('whole')/'macro-template.json')
+        notes.update(reviewer='test',genre='Film commentary',category='film-review',boardsSeen=d['boards'],
+                     appeal='reaction',reuse='edit rhythm',doNotReuse='source',voiceFinding='silence',
+                     requiresFootage=False,target='Case study',
+                     creative=[dict(role='new titles',method='typography')])
+        for row in notes['rows']:
+            row.update(dominant='FFRFT',finding='isolated reaction')
+        for row in notes['listening']:
+            row.update(heard='silence')
+        return d,notes
+
+    def test_full_source_first_even_when_only_an_intro_was_provided(self):
+        self.full()
+        with patch.object(ref,'signals',side_effect=AssertionError('micro ran early')):
+            with self.assertRaisesRegex(ValueError,'BLOCKED'):
+                ref.build('long',self.full_path)
+            with self.assertRaisesRegex(ValueError,'duration'):
+                ref.build('intro',self.src,metadata=Path('meta.json'))
+            with self.assertRaisesRegex(ValueError,'related source'):
+                ref.build('short',self.src,related=[self.full_path])
+            with self.assertRaisesRegex(ValueError,'duration'):
+                ref.scan('bad',self.src,metadata=Path('meta.json'))
+        self.assertFalse(guard.study('bad').exists())
+
+    def test_non_footage_format_and_independent_production_input(self):
+        data,notes = self.scan()
+        wide = guard.study('whole')
+        digest = sha(wide/'breakdown.json')
+        ledger = guard.ledger(wide,full=True)
+        def assess(**options):
+            return ref.macro.assess(data,dict(notes,**options),digest,ledger)
+        # An optional graphics-led production is not forced to obtain movie footage.
+        titles = [dict(row,dominant='TTTRR') for row in notes['rows']]
+        good = assess(category='other',rows=titles)
+        self.assertEqual(good['feasibilityVerdict']['status'],'PASS')
+        self.assertTrue(all(a['origin']=='new' for a in good['requiredAssets']))
+        for opt in (dict(category='other'),dict(category='anime-review',rows=titles),
+                    dict(category='other',rows=titles,requiresFootage=True),
+                    dict(approval=dict(internalExcerptConfirmed=False))):
+            self.assertEqual(assess(**opt)['feasibilityVerdict']['status'],'BLOCKED')
+        m = meta(self.full_path,origin='original',channel='user',kind='video',entity='Case study',
+                 allowed=['excerpt'],license='UNKNOWN')
+        with self.assertRaisesRegex(ValueError,'independent'):
+            assess(approval=dict(file=str(self.full_path),provenance=m,internalExcerptConfirmed=True))
+
+    def test_audio_strata_respect_video_origin_and_speech(self):
+        samples = np.random.default_rng(10).normal(0,.1,audio.RATE*48).astype('f')
+        with patch.object(audio,'pcm',return_value=samples):
+            x,offset = audio.aligned(Path('mix.mp4'),dict(firstPTS=2,timeBase='1/2'),50,'2.25')
+        self.assertEqual(offset,20000)
+        np.testing.assert_array_equal(x[:offset],0)
+        np.testing.assert_array_equal(x[offset:offset+len(samples)],samples)
+        # Prefer the quieter speech over the louder non-speech material in the same stratum.
+        for i in range(5):
+            a = audio.RATE*(10*i+2)
+            x[a:a+5*audio.RATE] *= .1
+        regions = [[10*i+2,10*i+7] for i in range(5)]
+        with patch.object(audio,'speech',return_value=regions):
+            clips = ref.macro.voice_samples(self.home,x)
+        self.assertEqual([c['at'] for c in clips],[2,12,22,32,42])
+        self.assertTrue(all(c['speechSeconds']==5.0 for c in clips))
+
+    def test_distribution_review_and_no_unrelated_excerpt(self):
+        data,notes = self.scan()
+        ids = [f for r in data['samples'] for f in r['frames']]
+        self.assertEqual(len(set(ids)),80)
+        self.assertLess(ids[0],2)
+        self.assertGreater(ids[-1],93)
+        self.assertEqual(len(data['voiceSamples']),5)
+        self.assertGreater(data['voiceSamples'][-1]['at'],75)
+        self.assertEqual(data['metadata']['chapters'][0]['title'],'Second act')
+        self.assertEqual(sum(s['captionUnits'] for s in data['samples']),2)
+        for patch_ in [dict(rows=notes['rows'][:-1]),dict(listening=notes['listening'][:1]),
+                       dict(boardsSeen=[]),dict(scan='0'*64)]:
+            with self.assertRaises(ValueError):
+                ref.build('bad',self.src,scan_id='whole',macro_notes=dict(notes,**patch_))
+        wrong = self.home/'unrelated.mp4'
+        fixture(wrong)
+        with self.assertRaisesRegex(ValueError,'does not match'):
+            ref.build('other',wrong,scan_id='whole',macro_notes=notes)
+
+    def test_block_without_footage_and_show_first_in_all_views(self):
+        _,notes = self.scan()
+        data = ref.build('cut',self.src,scan_id='whole',macro_notes=notes)
+        self.assertEqual(data['macro']['feasibilityVerdict']['status'],'BLOCKED')
+        ref.refine('cut','next',data['cuts'])
+        folder = guard.study('next')
+        plan = ref.review('next',form(folder))
+        self.assertEqual(list(plan)[:3],['macroEssence','requiredAssets','feasibilityVerdict'])
+        self.assertEqual(plan['macroEssence']['composition']['F']['percent'],60)
+        self.assertTrue(plan['requiredAssets'][0]['required'])
+        self.assertIsNone(plan['requiredAssets'][0]['verified'])
+        self.assertIn(sha(self.full_path),plan['quarantine'])
+        self.assertIn(sha(guard.study('whole')/'voice-05.wav'),plan['quarantine'])
+        for name,after in [('VIDEO.md','## Đoạn'),('report.html','01 / Breakdown')]:
+            doc = (folder/name).read_text('utf8')
+            self.assertLess(doc.index('Macro Essence'),doc.index(after))
+            self.assertLess(doc.index('BLOCKED'),doc.index(after))
+        with self.assertRaisesRegex(ValueError,'BLOCKED'):
+            ref.bind({},'next')
+
+    def test_macro_evidence_is_live_and_recovery_needs_new_review(self):
+        _, notes = self.scan()
+        measured = ref.build('cut',self.src,scan_id='whole',macro_notes=notes)
+        ref.review('cut',form(self.case))
+        original = self.home/'quote.mp4'
+        fixture(original)
+        m = meta('quote.mp4',origin='original',channel='user',kind='video',entity='Case study',
+                 allowed=['excerpt'],license='UNKNOWN')
+        notes['approval'] = dict(file=str(original),provenance=m,internalExcerptConfirmed=True)
+        # A new decision does not mutate the old sealed report or allow a weaker assessment.
+        prior = sha(self.case/'blueprint.json')
+        with self.assertRaisesRegex(ValueError,'macro decision'):
+            ref.refine('cut','bypass',measured['cuts'],scan_id='whole',
+                       macro_notes=dict(notes,category='other'))
+        renewed = ref.refine('cut','renewed',measured['cuts'],scan_id='whole',macro_notes=notes)
+        self.assertEqual(renewed['macro']['feasibilityVerdict']['status'],'PASS')
+        self.assertEqual(sha(self.case/'blueprint.json'),prior)
+        with self.assertRaisesRegex(ValueError,'BLOCKED'):
+            ref.bind({},'cut')
+        ref.review('renewed',form(guard.study('renewed')))
+        guard.snapshot(guard.study('renewed'))
+        (guard.study('whole')/'macro-01.jpg').write_bytes(b'altered')
+        with self.assertRaisesRegex(ValueError,'changed'):
+            guard.snapshot(guard.study('renewed'))
+
+    def test_no_silent_substitution_uses_verified_video_and_grounding(self):
+        _,notes = self.scan()
+        original = self.home/'quote.mp4'
+        fixture(original)
+        m = meta('quote.mp4',origin='original',channel='user',kind='video',entity='Case study',
+                 allowed=['excerpt'],license='UNKNOWN')
+        approval = dict(file=str(original),provenance=m,internalExcerptConfirmed=True)
+        ref.build('cut',self.src,scan_id='whole',macro_notes=dict(notes,approval=approval))
+        out = ref.review('cut',form(self.case))
+        self.assertEqual(out['feasibilityVerdict']['status'],'PASS')
+        config = dict(rights={'quote.mp4':m})
+        with self.assertRaisesRegex(ValueError,'No Silent'):
+            ref.bind(config,'cut')  # manifest only
+        use = dict(asset='quote.mp4',mode='supplied',operation='excerpt',kind='video',frames=[0,6],
+                   sha256=m['sha256'],entity=m['entity'],edition=m['edition'])
+        config['grounding'] = [use]
+        good = ref.bind(config,'cut')
+        brief = {k:v for k,v in good.items() if k!='rights'}
+        row = dict(m, path='quote.mp4',id='quote.mp4')
+        guard.manifest(self.home,[row],brief)
+        for rows in ([],[dict(row,edition='wrong')],[dict(row,origin='generated')]):
+            with self.assertRaisesRegex(ValueError,'BLOCKED'):
+                guard.manifest(self.home,rows,brief)
+        for bad in [dict(mode='creative'),dict(kind='image'),dict(edition='2'),dict(frames=[2,2])]:
+            with self.assertRaisesRegex(ValueError,'BLOCKED'):
+                guard.declarations(self.home,dict(good,grounding=[dict(use,**bad)]))
+        with self.assertRaisesRegex(ValueError,'BLOCKED'):
+            guard.package(self.home,[],dict(good,rights={'quote.mp4':dict(m,origin='generated')}))
+        original.write_bytes(b'wrong source')
+        with self.assertRaisesRegex(ValueError,'changed'):
+            guard.declarations(self.home,good)
+
+
+class AudioSequence(Local):
+    def test_unrelated_take_and_mix_with_similar_envelopes(self):
+        rng = np.random.default_rng(64)
+        shape = np.repeat(np.linspace(.02,.4,100),320)
+        x = rng.normal(size=len(shape))*shape
+        bank = self.home/match.BANK
+        match.store(bank,[],[x])
+        pools = ((bank,sha(bank)),)
+        fresh = rng.normal(size=len(x))*shape
+        fresh[12000:12900] = x[12000:12900]  # isolated common attack, shorter than a window
+        for q in (fresh, fresh*.6+rng.normal(size=len(x))*.04, x[::-1]):
+            match.compare(match.audio_features(q),pools,'audio',bank)
+        # An identical envelope without phase coherence is not the same waveform.
+        scrambled = np.concatenate([v[::-1] for v in np.split(x,100)])
+        match.compare(match.audio_features(scrambled),pools,'audio',bank)
+
+    def test_cut_gain_reencode_and_arbitrary_grid_offset(self):
+        rng = np.random.default_rng(608)
+        x = rng.normal(0,.08,audio.RATE*3).astype('f')
+        bank = self.home/match.BANK
+        match.store(bank,[],[x*.8,x])
+        for gain in (.03,.39,1.65):
+            query = np.pad(x[3197:15314]*gain,(151,2170))
+            audio.write_wav(Path('edit.wav'),query)
+            with self.assertRaisesRegex(ValueError,'confirmed audio match'):
+                match.check_media(Path('edit.wav'),sha('edit.wav'),((bank,sha(bank)),))
+
+    def test_shared_low_band_with_independent_detail_is_not_a_copy(self):
+        # A sustained common bass component can exceed .94 in three adjacent windows.
+        # Fine structure is independent in the two recordings.
+        rng = np.random.default_rng(712)
+        axis = np.arange(16000)
+        low = np.interp(axis,axis[::140],rng.normal(0,.1,len(axis[::140])))
+        x,y = [low+rng.normal(0,.012,len(low)) for _ in range(2)]
+        self.assertGreater(np.corrcoef(x,y)[0,1],.94)
+        self.assertFalse(match.correlated(x,y,8000,8000))
+        self.assertTrue(match.correlated(x*.08,x,8000,8000))
+
+    def test_off_center_run_and_polarity_are_verified_at_one_lag(self):
+        rng = np.random.default_rng(111)
+        x = rng.normal(0,.03,16000).astype('f')
+        # A loud onset near the edge. The matching run is not centred on its local peak.
+        x[4712] = .8
+        for gain in (.3,-.5):
+            edited = rng.normal(0,.08,16000).astype('f')
+            edited[2001:2001+match.SPAN] = x[4100:4100+match.SPAN]*gain
+            self.assertTrue(match.correlated(edited,x,2613,4712))
+            self.assertIsNotNone(match.audio_match(match.anchors(edited,query=True),match.anchors(x)))
+            edited[2001+match.WINDOW:2001+2*match.WINDOW] *= -1
+            self.assertIsNone(match.audio_match(match.anchors(edited,query=True),match.anchors(x)))
+
+    def test_noncontiguous_or_separate_tracks_are_not_a_sequence(self):
+        x = np.random.default_rng(15).normal(0,.15,16000).astype('f')
+        bank = self.home/match.BANK
+        # Same windows but in the wrong order, or straddling different tracks.
+        k = match.WINDOW
+        y = np.hstack([x[2*k:3*k],x[k:2*k],x[:k]])
+        match.store(bank,[],[x,x[:4800],x[8400:]])
+        for q in (y, np.hstack([x[3100:4800],x[8400:10100]])):
+            match.compare(match.audio_features(q),((bank,sha(bank)),),'audio',bank)
+
+
 if __name__ == '__main__':
     unittest.main()

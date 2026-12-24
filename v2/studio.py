@@ -61,6 +61,7 @@ def assets(x):
     files=visual+x.get('additional',[])
     rights=x.get('rights',{})
     denied=guard.forbidden(x)
+    guard.require_footage(root,x,denied.required)
     guard.metadata(rights,denied)
     need(x.get('picture','scene.py') in visual and len(set(files))==len(files) and set(files)==set(rights),'explicit provenance for each asset')
     if 'picture' in x:

@@ -13,7 +13,6 @@ BANK = 'features.npz'
 SHAPE = (12, 16, 3)
 # Difference from the original frame, in average 8-bit channel values.
 MAX_MAE = 3
-AUDIO_WIDTH = 20 * 12
 FF = ['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-threads', '2', '-filter_threads', '1']
 LOCAL = ['-protocol_whitelist', 'file', '-format_whitelist',
          'mov,matroska,webm,avi,mpegts,ogg,wav,flac,mp3,aac,aiff,gif,image2,png_pipe,jpeg_pipe,webp_pipe,bmp_pipe']
@@ -30,51 +29,175 @@ def picture_features(frames):
     return grid[detail >= 8].reshape(-1, np.prod(SHAPE))
 
 
+# Three *disjoint* windows at one sample-accurate lag. Peaks only propose lags.
+# The old spectral distance could flag a single consonant or the decay of a note.
+WINDOW = 1024  # 64 ms at 16 kHz
+SPAN = WINDOW * 3
+FLOOR = 2e-5
+
+
 def audio_features(samples, step=1):
-    """Compare 400 ms of changing spectral envelopes at 10 ms resolution, independent of gain."""
-    x = np.asarray(samples, dtype=np.float32)
-    if len(x) < 6400:
-        return np.empty((0, AUDIO_WIDTH), np.float32)
-    blocks = np.lib.stride_tricks.sliding_window_view(x, 320)[::160]
-    spectrum = np.abs(np.fft.rfft(blocks * np.hanning(320), axis=1))[:, 1:145]
-    bands = np.log1p(spectrum.reshape(-1, 12, 12).mean(axis=2)).astype(np.float32)
-    windows = np.lib.stride_tricks.sliding_window_view(bands, 39, axis=0)[::step, :, ::2]
-    diff = windows - windows.mean(axis=2, keepdims=True)
-    flat = diff.reshape(len(diff), -1)
-    norm = np.linalg.norm(flat, axis=1)
-    mask = norm > .22
-    return np.ascontiguousarray(flat[mask] / norm[mask, None])
+    """Keep actual PCM for verification. step is the legacy search hint, not a time grid."""
+    x = np.ascontiguousarray(samples, dtype=np.float32)
+    need(x.ndim == 1 and np.isfinite(x).all(), 'invalid reference PCM')
+    return x if len(x) >= SPAN and np.max(np.abs(x)) > FLOOR else x[:0]
 
 
 def store(path, frames, tracks):
-    audio = [audio_features(x) for x in tracks]
+    tracks = [audio_features(x) for x in tracks]
     np.savez_compressed(path, pixels=picture_features(frames),
-                        audio=np.vstack(audio) if audio else audio_features([]))
+                        lengths=np.array([len(x) for x in tracks], dtype=np.int64),
+                        pcm=np.concatenate(tracks) if tracks else audio_features([]))
 
 
 @lru_cache(maxsize=24)
 def bank(path, digest):
     need(sha(path) == digest, 'reference feature bank changed')
     with np.load(path, allow_pickle=False) as f:
-        return f['pixels'], f['audio']
+        pixels = f['pixels']
+        if 'pcm' in f:
+            pcm, lengths = f['pcm'], f['lengths']
+            need(np.all(lengths >= 0) and sum(lengths) == len(pcm), 'invalid reference audio bank')
+            tracks = np.split(pcm, np.cumsum(lengths)[:-1]) if len(lengths) else []
+        else:
+            tracks = legacy_tracks(path, digest) if len(f['audio']) else []
+    return pixels, [anchors(x) for x in tracks if len(x)]
+
+
+def legacy_tracks(path, digest):
+    """A sealed v1 study has spectra only. Restore the actual tracks, or fail closed."""
+    from contracts import read
+    from reference_guard import ledger
+    folder = path.parent
+    record = ledger(folder)
+    def verified(name):
+        p = folder/name
+        need(not p.is_symlink() and p.is_file() and sha(p) == record['files'].get(name),
+             'reference quarantine missing legacy track '+name)
+        return p
+    need(record['files'].get(path.name) == digest, 'legacy reference bank mismatch')
+    files = [verified('listen.wav')]
+    for key, row in read(verified('private.json')).items():
+        if key not in ('vocals', 'music', 'effects'):
+            continue
+        p = Path(row['file'])
+        need(p.is_file() and not p.is_symlink() and sha(p) == row['sha256']
+             and row['sha256'] in record['sources'], 'reference quarantine missing legacy stem '+key)
+        files.append(p)
+    return [audio_features(np.frombuffer(sp.check_output(
+        [*FF, '-protocol_whitelist','file','-format_whitelist','wav,flac','-i',str(p),
+         '-ar','16000','-ac','1','-f','f32le','-']), '<f4')) for p in files]
+
+
+def anchors(x, *, query=False):
+    """Gain-invariant coarse lookup at local peaks. Retain exact sample offsets and track boundaries."""
+    # Keep decays near edit boundaries searchable (10 ms on the query, 9 ms in the index).
+    radius = 160 if query else 144
+    a = np.abs(x)
+    # Prefix/suffix block maxima implement a centred rolling maximum in linear time.
+    width = 2*radius+1
+    blocks = np.pad(a, (radius, radius+(-(len(a)+2*radius))%width)).reshape(-1,width)
+    left = np.maximum.accumulate(blocks[:, ::-1], axis=1)[:, ::-1].reshape(-1)
+    right = np.maximum.accumulate(blocks, axis=1).reshape(-1)
+    peaks = np.maximum(left[:len(a)], right[width-1:width-1+len(a)])
+    pos = np.flatnonzero((a == peaks) & (a > FLOOR))
+    # Keep the first point on a clipped plateau and bound the number of identical proposals.
+    pos = pos[np.diff(pos, prepend=-2) > 1]
+    pos = pos[(pos >= WINDOW//2) & (pos+WINDOW//2 < len(x))]
+    taps = np.arange(-WINDOW//2, WINDOW//2, 16)
+    # Canonicalize polarity for lookup only. Verification requires one polarity across all windows.
+    sketches = x[pos[:, None] + taps] * np.sign(x[pos, None])
+    sketches -= sketches.mean(axis=1, keepdims=True)
+    sketches /= np.maximum(1e-9, np.linalg.norm(sketches, axis=1, keepdims=True))
+    return x, pos, sketches
+
+
+def correlated(query, track, at, there):
+    """Verify signed Pearson correlation across a contiguous run, never across stems."""
+    # The strongest sound can be near an edit, not in the middle. Check all complete
+    # runs containing this peak without borrowing samples on the wrong side of a cut.
+    start = max(-at, -there, 1-SPAN)
+    stop = min(len(query)-at, len(track)-there, SPAN)
+    if stop-start < SPAN:
+        return False
+    x = query[at+start:at+stop].astype(np.float64)
+    y = track[there+start:there+stop].astype(np.float64)
+
+    def pearson(u, v, size, floor):
+        def sums(z):
+            prefix = np.cumsum(np.r_[0., z])
+            return prefix[size:] - prefix[:-size]
+        su, sv = sums(u), sums(v)
+        vu = sums(u*u) - su*su/size
+        vv = sums(v*v) - sv*sv/size
+        good = np.minimum(vu, vv) > floor**2*size
+        rho = np.zeros(len(su))
+        rho[good] = (sums(u*v) - su*sv/size)[good] / np.sqrt(vu[good]*vv[good])
+        return rho
+
+    def runs(rho):
+        return np.stack((rho[:-2*WINDOW],rho[WINDOW:-WINDOW],rho[2*WINDOW:]))
+
+    # One lag and polarity, three successive non-overlapping 64 ms windows.
+    raw = runs(pearson(x, y, WINDOW, FLOOR))
+    sign = np.sign(raw[0])
+    strong = ((raw*sign).min(axis=0) >= .88) & (np.abs(raw.mean(axis=0)) >= .94)
+    if not strong.any():
+        return False
+    # A common sustained low note can dominate all three Pearson scores. Confirm
+    # the fine structure at the SAME lag and windows, excluding boundary jumps.
+    detail = runs(pearson(np.diff(x), np.diff(y), WINDOW-1, 1e-8)) * sign
+    return bool(np.any(strong & (detail.min(axis=0) >= .45) & (detail.mean(axis=0) >= .68)))
+
+
+def audio_match(query, reference):
+    x, pos, q = query
+    y, locations, r = reference
+    if not len(q) or not len(r):
+        return None
+    d, indices = cv2.batchDistance(q, r, cv2.CV_32F, normType=cv2.NORM_L2, K=min(4,len(r)))
+    for i,j in zip(*np.nonzero(d <= .78)):
+        a,b = int(pos[i]),int(locations[indices[i,j]])
+        if correlated(x,y,a,b):
+            return a,b
+    return None
+
+
+def coarse(pixels):
+    # 4x4 block means are a lower bound on per-pixel L1 (plus <1 for integer rounding).
+    # Screen out impossible hits before comparing a master with tens of thousands of frames.
+    grid = pixels.reshape(-1,3,4,4,4,3)
+    return (grid.sum(axis=(2,4), dtype=np.uint16)//16).astype(np.uint8).reshape(-1,36)
+
+
+@lru_cache(maxsize=24)
+def signatures(path, digest):
+    return coarse(bank(path, digest)[0])
 
 
 def compare(query, pools, kind, path):
-    if kind == 'audio' and len(query):
-        # A single consonant next to a long pause can look identical in unrelated voices.
-        # Require activity across the window, not just one similar attack at the edge.
-        mass = (query.reshape(-1, 12, 20)**2).sum(axis=1)
-        query = query[((mass > .01).sum(axis=1) >= 6) & (mass.max(axis=1) < .55)]
     if not len(query):
         return
-    image = kind == 'video'
-    dtype, norm, threshold = ((cv2.CV_32S, cv2.NORM_L1, MAX_MAE * query.shape[1])
-                              if image else (cv2.CV_32F, cv2.NORM_L2, .18))
-    for location, digest in pools:
-        reference = bank(location, digest)[0 if image else 1]
+    if kind == 'audio':
+        candidates = anchors(query, query=True)
+        for location,digest in pools:
+            for track in bank(location,digest)[1]:
+                hit = audio_match(candidates,track)
+                if hit is not None:
+                    raise ValueError(f'reference quarantine confirmed audio match in {path.name} '
+                                     f'at {hit[0]/16000:.3f}s near reference {hit[1]/16000:.3f}s')
+        return
+    sketch = coarse(query)
+    for location,digest in pools:
+        reference = bank(location,digest)[0]
         if len(reference):
-            d, _ = cv2.batchDistance(query, reference, dtype, normType=norm, K=1)
-            need(d.min() > threshold, 'reference quarantine likely '+kind+' match in '+path.name)
+            distances,_ = cv2.batchDistance(sketch,signatures(location,digest),cv2.CV_32S,
+                                             normType=cv2.NORM_L1,K=1)
+            possible = query[distances[:,0] <= (MAX_MAE+1)*sketch.shape[1]]
+            if not len(possible):
+                continue
+            d,_ = cv2.batchDistance(possible,reference,cv2.CV_32S,normType=cv2.NORM_L1,K=1)
+            need(d.min() > MAX_MAE * query.shape[1], 'reference quarantine likely video match in '+path.name)
 
 
 def video_frames(args, stream):
@@ -111,4 +234,4 @@ def check_media(path, digest, pools):
         elif kind == 'audio':
             raw = sp.check_output([*FF, *args, '-map', '0:'+str(stream['index']),
                                    '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'])
-            compare(audio_features(np.frombuffer(raw, '<f4'), step=15), pools, kind, path)
+            compare(audio_features(np.frombuffer(raw, '<f4')), pools, kind, path)

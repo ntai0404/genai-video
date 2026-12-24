@@ -21,6 +21,7 @@ from montage_search import split, stream
 import reference_audio as audio
 import reference_guard as guard
 import reference_match as match
+import reference_macro as macro
 
 VERSION = '0.2.1'
 
@@ -301,8 +302,28 @@ def seal(folder, name, sources, old=None, blueprint=None):
     save(folder/'quarantine.json',dict(entry,seal=guard.fingerprint(entry)))
 
 
+def scan(name, path, *, metadata=None, captions=None, groups=16):
+    """Seal the whole-work samples separately before any close reading."""
+    folder = guard.study(name)
+    need(not folder.exists(),'new study id required')
+    inputs = source_files(path,[p for p in (metadata,captions) if p],None,None)
+    full = file(path)
+    profile = probe(full)
+    folder.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder.parent,prefix='.scan-') as tmp:
+        stage = Path(tmp)/name
+        stage.mkdir()
+        save(stage/'private.json',inputs)
+        data = macro.scan(stage,full,profile,frames,groups,metadata,captions)
+        checked_sources(inputs)
+        seal(stage,name,inputs)
+        stage.rename(folder)
+    return data
+
+
 def build(name, path, *, language='vi', asr=None, transcript=None, stems=None, related=(),
-          description='Nghiên cứu nhịp, bố cục và thiết kế âm thanh.', parent=None, cuts=None):
+          description='Nghiên cứu nhịp, bố cục và thiết kế âm thanh.', parent=None, cuts=None,
+          scan_id=None, macro_notes=None, start_at=0, metadata=None):
     from reference_review import documents
     folder = guard.study(name)
     need(not folder.exists(),'new study id required')
@@ -314,11 +335,61 @@ def build(name, path, *, language='vi', asr=None, transcript=None, stems=None, r
     checked_sources(source)
     profile = probe(src)
     fps = Q(profile['fps'])
+    if metadata:
+        macro.metadata(src,macro.seconds(profile),file(metadata))
+        source['metadata'] = dict(file=str(file(metadata)),sha256=sha(metadata))
+    inherited = read(parent/'breakdown.json').get('macro') if parent else None
+    assessment = inherited
+    if scan_id:
+        need(macro_notes is not None,'provide reviewed whole-work scan notes')
+        if inherited:
+            need(inherited['scan']==scan_id and start_at==inherited['start'],
+                 'macro decision must refer to the same scan and excerpt')
+        scan_folder, wide, record = opened(scan_id)
+        need(wide['status']=='MACRO_REVIEW_REQUIRED','expected a macro scan')
+        originals = read(scan_folder/'private.json')
+        checked_sources(originals)
+        full = file(originals['source']['file'])
+        verdict = macro.assess(wide,macro_notes,sha(scan_folder/'breakdown.json'),record)
+        if inherited:
+            # A missing source can arrive after a sealed, blocked review. Revalidate the new
+            # approval on a new study ID, without silently reclassifying the original study.
+            prior = [{k:v for k,v in asset.items() if k!='verified'} for asset in inherited['requiredAssets']]
+            now = [{k:v for k,v in asset.items() if k!='verified'} for asset in verdict['requiredAssets']]
+            need(prior==now and inherited['macroEssence']==verdict['macroEssence']
+                 and inherited['digest']==sha(scan_folder/'quarantine.json'),
+                 'macro decision changed, review from the full source again')
+        macro.link(full,wide['profile'],src,profile,start_at)
+        source.update({'macro-'+k:v for k,v in originals.items()})
+        assessment = dict(**verdict,scan=scan_id,start=start_at,digest=sha(scan_folder/'quarantine.json'),
+                          metadata=wide['metadata'],boards=wide['boards'],reviewer=macro_notes['reviewer'],
+                          groups=[dict(row,**note) for row,note in zip(wide['samples'],macro_notes['rows'])],
+                          listening=[dict(row,**note) for row,note in
+                                     zip(wide['voiceSamples'],macro_notes['listening'])])
+    else:
+        need(not macro_notes and not start_at,'specify --scan with --macro-notes and --start-at')
+        if not assessment:
+            for k,entry in source.items():
+                f = Path(entry['file'])
+                if k.startswith('related-') and f.suffix.lower() in ('.mp4','.mov','.webm','.mkv','.avi'):
+                    need(macro.seconds(probe(f))<=macro.seconds(profile)+1,
+                         'BLOCKED · related source is longer, scan the full video')
+            if parent:
+                need(read(parent/'breakdown.json').get('standaloneShort'),
+                     'BLOCKED · scan the original source before refining a legacy fragment')
+        need(assessment or macro.seconds(profile)<macro.LONG,
+             'BLOCKED · run reference.py scan on the entire source before micro analysis')
     folder.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder.parent,prefix='.work-') as tmp:
         temp = Path(tmp)/name
         temp.mkdir()
         save(temp/'private.json',source)
+        if assessment:
+            scan_folder = guard.study(assessment['scan'])
+            guard.ledger(scan_folder,full=True)
+            need(sha(scan_folder/'quarantine.json')==assessment['digest'],'macro scan changed')
+            for item in assessment['boards']+[c['file'] for c in assessment['listening']]:
+                shutil.copyfile(scan_folder/item,temp/item)
         if parent:
             before = read(parent/'breakdown.json')
             need(before['profile']==profile and before['source']==sha(src), 'different video for refinement')
@@ -354,6 +425,10 @@ def build(name, path, *, language='vi', asr=None, transcript=None, stems=None, r
                       shots=shots,boards=sheets,audio=sound,moments=[],
                       elapsed=dict(visual=round(visual_time,3),total=round(time.perf_counter()-start,3)),
                       status='VISION_REQUIRED')
+        if assessment:
+            result['macro'] = assessment
+        else:
+            result['standaloneShort'] = True
         if parent:
             result.update(refinedFrom=parent.name,measurements=sha(parent/'breakdown.json'))
         save(temp/'breakdown.json',result)
@@ -361,6 +436,9 @@ def build(name, path, *, language='vi', asr=None, transcript=None, stems=None, r
         old = guard.ledger(parent,full=True) if parent else None
         if parent:
             old['history'].append(sha(parent/'quarantine.json'))
+        if assessment:
+            old = old or dict(sources=[],files={},history=[])
+            old['history'].extend(guard.hashes(guard.ledger(scan_folder,full=True))|{assessment['digest']})
         seal(temp,name,source,old)
         temp.rename(folder)
     return result
@@ -375,10 +453,10 @@ def opened(name, *, editing=False):
     return folder,data,old
 
 
-def refine(name,target,cuts):
+def refine(name,target,cuts,**options):
     folder,data,_ = opened(name)
     need(isinstance(cuts,list),'cuts are sorted interior frame numbers')
-    return build(target,None,parent=folder,cuts=cuts)
+    return build(target,None,parent=folder,cuts=cuts,**options)
 
 
 @contextmanager
@@ -467,7 +545,11 @@ def bind(plan,name):
     """Only a digest and denial metadata cross into studio, never the reference files."""
     need('reference' not in plan, 'already bound to a reference')
     out = deepcopy(plan)
-    out['reference'] = guard.snapshot(guard.study(name))
+    folder = guard.study(name)
+    out['reference'] = guard.snapshot(folder)
+    bp = read(folder/'blueprint.json')
+    need('macroEssence' in bp or bp.get('scope')=='standalone-short',
+         'BLOCKED · legacy fragment, scan the whole work before a new production')
     guard.declarations(Path.cwd(),out)
     return out
 
@@ -480,10 +562,21 @@ def main():
     install.add_argument('--fetch', action='store_true')
     install.add_argument('--from-dir',type=Path)
     jobs = {action:sub.add_parser(action) for action in
-            ['analyze','refine','moments','review','verify','bind']}
+            ['scan','analyze','refine','moments','review','verify','bind']}
     for parser in jobs.values():
         parser.add_argument('study')
+    jobs['scan'].add_argument('source',type=Path)
+    jobs['scan'].add_argument('--metadata',type=Path)
+    jobs['scan'].add_argument('--captions',type=Path)
+    jobs['scan'].add_argument('--groups',type=int,default=16)
+    for tool in ('analyze','refine'):
+        jobs[tool].add_argument('--scan',dest='scan_id')
+        jobs[tool].add_argument('--macro-notes',type=Path)
+        jobs[tool].add_argument('--start-at',type=float,default=0)
     analyze = jobs['analyze']
+    analyze.add_argument('--metadata',type=Path)
+    analyze.add_argument('--standalone-short',action='store_true',
+                         help='entire short work under 60s with no required footage, not an excerpt')
     analyze.add_argument('source',type=Path)
     analyze.add_argument('--language',default='vi')
     analyze.add_argument('--asr',choices=('none','viet','pho','both'))
@@ -506,12 +599,21 @@ def main():
         print('sherpa-onnx',audio.voice_asr.runtime().__version__)
         return
     name = args.study
-    if args.action == 'analyze':
+    if getattr(args,'macro_notes',None):
+        args.macro_notes = read(args.macro_notes)
+    if args.action == 'scan':
+        out = scan(name,args.source,metadata=args.metadata,captions=args.captions,groups=args.groups)
+        print(out['metadata'],len(out['samples']),'strata',len(out['voiceSamples']),'audio checks')
+    elif args.action == 'analyze':
+        short = vars(args).pop('standalone_short')
+        need(bool(args.scan_id) != short,
+             'BLOCKED · use --scan and --macro-notes, or declare --standalone-short for a complete original short')
         out = build(name,args.source,**{k:v for k,v in vars(args).items() if k not in
                     ('action','study','source') and v is not None})
         print(len(out['shots']),'candidate shots',out['elapsed'])
     elif args.action == 'refine':
-        out = refine(name,args.target,read(args.cuts))
+        out = refine(name,args.target,read(args.cuts),scan_id=args.scan_id,
+                     macro_notes=args.macro_notes,start_at=args.start_at)
         print(args.target,len(out['shots']),'agent shots')
     elif args.action == 'moments':
         print(moment(name,args.start,args.end,box=args.box,slow=args.slow))
@@ -532,6 +634,11 @@ def main():
              and not any(Path(f).exists() for f in ('preview.json','revision.json','manifest.json')),
              'bind in a fresh local job before preview')
         save(path,bind(read(path),name))
+    if args.action in ('analyze','refine','review','verify'):
+        result = data if args.action=='verify' else plan if args.action=='review' else out
+        verdict = result.get('macro',result).get('feasibilityVerdict')
+        if verdict:
+            print('Feasibility',verdict['status'],verdict['reason'])
     print(guard.study(args.target if args.action=='refine' else name))
 
 

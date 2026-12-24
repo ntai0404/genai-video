@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from contracts import local, need, read, sha
+from contracts import local, need, permitted, read, sha, transformation
 
 # Also find the live deny lists when studio is run from a tools/ copy in runs/.
 PROJECT = next((p for p in Path(__file__).resolve().parents if (p/'v2/studio.py').is_file()), None)
@@ -64,14 +64,65 @@ def snapshot(folder):
     expected = hashes(record) - {record['files']['blueprint.json']}
     need(bp.get('schema') == 'reference-blueprint/1' and bp.get('quarantine') == sorted(expected)
          and bp['study'] == folder.name, 'reference blueprint quarantine')
+    if 'macroEssence' in bp:
+        macro = read(folder/'breakdown.json')['macro']
+        wide = study(macro['scan'])
+        parent = ledger(wide, full=True)
+        need(sha(wide/'quarantine.json') == macro['digest'] and macro['digest'] in expected
+             and hashes(parent) <= expected and all(bp[k] == macro[k] for k in
+                 ('macroEssence','requiredAssets','feasibilityVerdict')),
+             'BLOCKED · macro evidence changed, review the complete source again')
     return dict(study=folder.name, blueprint=record['files']['blueprint.json'],
                 quarantine=sorted(hashes(record) | {sha(folder/'quarantine.json')}))
+
+
+def footage_required(bp):
+    """A blocked study can be read and verified, but cannot authorize production."""
+    if 'macroEssence' not in bp:
+        return []
+    verdict = bp['feasibilityVerdict']
+    need(verdict['status']=='PASS','BLOCKED · '+verdict['reason'])
+    return [asset['verified'] for asset in bp['requiredAssets']
+            if asset['origin']=='original' and asset.get('required')]
+
+
+def require_footage(folder, config, required):
+    """Recheck the verified bytes and their real on-screen uses at bind, preview, gate and delivery."""
+    rights = config.get('rights', {})
+    inspected = set()
+    for proof in required:
+        need(proof and proof.get('internalExcerptConfirmed') is True
+             and proof['scope']==config.get('usage','internal')=='internal',
+             'BLOCKED · confirm internal excerpts from the original source')
+        matches = []
+        for use in config.get('grounding',[]):
+            name = use.get('asset')
+            asset = rights.get(name)
+            if not (asset and use.get('mode') in ('authentic','supplied') and
+                    use.get('operation')=='excerpt' and asset.get('origin')=='original' and
+                    use.get('kind')==asset.get('kind')=='video' and
+                    all(use.get(k)==asset.get(k)==proof[k] for k in ('sha256','entity','edition'))):
+                continue
+            permitted(asset,'internal')
+            transformation(asset,'excerpt')
+            span = use.get('frames')
+            need(isinstance(span,list) and len(span)==2 and all(type(f) is int for f in span)
+                 and 0 <= span[0] < span[1], 'BLOCKED · missing source interval')
+            if name not in inspected:
+                p = local(folder,name)
+                need(p.is_file() and not p.is_symlink() and sha(p)==proof['sha256'],
+                     'BLOCKED · verified footage missing or changed')
+                inspected.add(name)
+            matches.append(use)
+        need(matches,'BLOCKED · No Silent Substitution. Cần cảnh thật đã xác minh và mốc trích '
+                     'trong grounding. Hãy cung cấp nguồn hoặc xác nhận trích dẫn nội bộ.')
 
 
 class Denied(set):
     def __init__(self):
         super().__init__()
         self.banks = {}
+        self.required = []
 
 
 def forbidden(config=None):
@@ -90,7 +141,9 @@ def forbidden(config=None):
     if ROOT is not None:
         check_root()
         if linked:
-            need(linked == snapshot(study(linked['study'])), 'reference changed, bind and preview again')
+            folder = study(linked['study'])
+            need(linked == snapshot(folder), 'reference changed, bind and preview again')
+            denied.required = footage_required(read(folder/'blueprint.json'))
         if ROOT.is_dir():
             for folder in ROOT.iterdir():
                 if folder.is_dir() and not folder.name.startswith('.'):
@@ -157,6 +210,9 @@ def check_file(path, digest, denied):
 
 def manifest(folder, rows, config=None):
     denied = forbidden(config)
+    if denied.required:
+        actual = {row['path']:row for row in rows}
+        require_footage(folder, dict(config, rights=actual), denied.required)
     if denied:
         metadata(rows, denied)
         for row in rows:
@@ -167,6 +223,7 @@ def manifest(folder, rows, config=None):
 
 def declarations(folder, config):
     denied = forbidden(config)
+    require_footage(folder,config,denied.required)
     if denied:
         metadata(config.get('rights', {}), denied)
         for name in config.get('rights', {}):
@@ -179,6 +236,7 @@ def declarations(folder, config):
 def package(folder, files, config):
     """Check before copying, then again on the real staged bytes, including tools and master."""
     denied = forbidden(config)
+    require_footage(folder,config,denied.required)
     if denied:
         for name in files:
             p = local(folder, name)

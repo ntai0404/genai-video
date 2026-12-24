@@ -141,6 +141,15 @@ def pcm(path, *, stem=False):
     return x
 
 
+def aligned(path, profile, seconds, audio_start):
+    """Place decoded mono samples on the actual first video PTS, including silent gaps."""
+    x = pcm(path)
+    offset = round((Q(audio_start)-profile['firstPTS']*Q(profile['timeBase']))*RATE)
+    length = round(seconds*RATE)
+    need(offset < length and -offset < len(x), 'no audio overlap')
+    return np.pad(x[max(0,-offset):], (max(0,offset), max(0,length-len(x)-offset)))[:length], offset
+
+
 def write_wav(path, x):
     with wave.open(str(path), 'wb') as w:
         w.setparams((1, 2, RATE, 0, 'NONE', 'not compressed'))
@@ -193,11 +202,8 @@ def analyze(path, profile, folder, *, language='vi', asr=None, transcript=None, 
     import json
     audio = json.loads(streams)['streams']
     if audio:
-        x = pcm(path)
-        offset = round((Q(audio[0].get('start_time','0'))-profile['firstPTS']*Q(profile['timeBase']))*RATE)
-        length = round(seconds*RATE)
-        need(abs(offset) < max(len(x),length) and offset < length and -offset < len(x), 'no audio overlap')
-        x = np.pad(x[max(0,-offset):], (max(0,offset), max(0,length-len(x)-offset)))[:length]
+        x, offset = aligned(path, profile, seconds, audio[0].get('start_time','0'))
+        length = len(x)
         tracks = {'mix':x}
         for name, file in (stems or {}).items():
             need(name in ('vocals','music','effects'), 'unknown stem')

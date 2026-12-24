@@ -20,9 +20,9 @@
 
 ### Từ video tham khảo đến storyboard mới
 
-Khi có mẫu để học, [Discover](skills/01-discover/SKILL.md) mở [reference-study](skills/reference-study/SKILL.md). Mọi tệp nghiên cứu ở `runs/reference/<id>/`. Đọc `VIDEO.md` theo lớp, xem các khung hình, đối chiếu biên và nghe các mốc âm. Chỉ sau khi agent ghi nhận bằng chứng mới có báo cáo `report.html` và kế hoạch `blueprint.json`. [Hướng dẫn CLI](Reference.md) giải thích cách chạy offline, các mốc thời gian, mô tả theo cảnh và điều kiện cách ly.
+Khi có mẫu để học, [Discover](skills/01-discover/SKILL.md) mở [reference-study](skills/reference-study/SKILL.md). Mọi tệp nghiên cứu ở `runs/reference/<id>/`. Quét toàn tác phẩm bằng `reference.py scan` trước khi soi đoạn. Chỉ miễn quét cho phim ngắn độc lập theo điều kiện trong hướng dẫn. Đọc `VIDEO.md` theo lớp, xem các khung hình, đối chiếu biên và nghe các mốc âm. Chỉ sau khi agent ghi nhận bằng chứng mới có báo cáo `report.html` và kế hoạch `blueprint.json`. [Hướng dẫn CLI](Reference.md) giải thích cách chạy offline, các mốc thời gian, mô tả theo cảnh và điều kiện cách ly.
 
-[Board](skills/03-board/SKILL.md) dùng quy luật để thiết kế cảnh, nội dung, âm thanh và thời lượng riêng. Gắn danh sách băm bằng `reference.py bind` trong job mới trước preview. Bản đo, lời chép, ảnh, âm và video mẫu luôn ở ngoài tài sản sản xuất và gói giao. Phép đo không thay cho duyệt nghệ thuật. Chỉ cần phân tích thì dừng sau báo cáo.
+[Board](skills/03-board/SKILL.md) kiểm `macroEssence`, `requiredAssets` và `feasibilityVerdict` rồi mới thiết kế cảnh. Nếu cần tư liệu gốc mà thiếu bản đã kiểm hoặc xác nhận trích nội bộ, dừng ở BLOCKED và xin phần còn thiếu. Không thay bằng minh họa. Gắn danh sách băm trước preview. Với cảnh trích, dùng `montage.bind` trước `reference.bind`, sau đó `sound.score`. Bản đo, lời chép, ảnh, âm và video mẫu luôn ở ngoài tài sản sản xuất và gói giao. Phép đo không thay cho duyệt nghệ thuật. Chỉ cần phân tích thì dừng sau báo cáo.
 
 ### Bốn cách dựng hình
 
