@@ -90,6 +90,12 @@ Chạy preview, xem preview.jpg và nghe nháp. Điền preview-review.json rồ
 
 Máy so mọi frame trong vùng đã khai bằng sai số màu, tương quan và tỉ lệ pixel sai. Đoạn video cần khớp tốt hơn cả hai cửa sổ lệch một khung nếu có đủ mẫu. Hòa hình trong Montage dựng lại từ hai đoạn gốc theo trọng số từng khung. Nếu mốc cạnh tranh không phân biệt được, chọn đoạn có chuyển động nhận diện được. Chữ mẫu dùng font Latin mặc định Pillow. Biến đổi chưa đo được như camera chạy qua vùng, màu cách điệu, đổi tốc độ tùy ý, chữ khác font hoặc giọng bị nhạc lấn có thể bị chặn. Đây là giới hạn phép kiểm mẫu. Có thể sản xuất với engine bất kỳ khi chứng minh được cùng điều kiện. Đường này không tự hiểu nghĩa prompt, kiểm chứng giấy phép, phát hiện mọi sửa đổi nhỏ, chứng minh ai đã xem hay ngăn người kiểm soát toàn bộ tệp làm giả bằng chứng. Phải kiểm trực tiếp và chặn khi chưa xác minh nội dung hay thiếu bằng chứng QA bắt buộc. Việc chưa rõ giấy phép được ghi nhận riêng. Khi review và gate, công cụ giải mã và đo lại master, tái tạo bảng hình trong bộ nhớ và so đầy đủ số đo với báo cáo. Đổi hash không thay được bằng chứng.
 
+## Sau bàn giao · tùy chọn
+
+Khi cần chuẩn bị nội dung đăng, [Publish.md](Publish.md) hướng dẫn chạy `publish_pack.py` trên **một biến thể đã deliver**. Chương trình kiểm kê và chạy lại Gate hiện hành. Chọn đoạn trích để giữ toàn cảnh trên nền mờ hoặc cắt theo trọng tâm. Xuất bản dọc AAC 48 kHz, phụ đề theo mốc thoại, bản MP3 nghe trong VS Code, ảnh bìa ngang và dọc cùng `publish.md` và `publish.json` cho năm kênh. Gói nằm ở thư mục mới trong `runs/` và mang theo bản ngang đúng hash.
+
+Nghe và xem riêng từng bản dọc, kiểm tra điểm cắt, chữ và ghi công. Phạm vi bàn giao V0.2.1 là nội bộ. Trạng thái `HOLD_BEFORE_PUBLIC_UPLOAD` yêu cầu chủ kênh xem xét trước khi đăng. Công cụ không đăng, kết nối tài khoản hay thay đổi nguồn đã duyệt.
+
 ## Hợp đồng 1 · chỉ đọc lịch sử
 
 Bốn ví dụ UTF-8 trong [example](example/) cũng là mẫu trường bắt buộc. jobId, variantId và revision phải khớp. Đường dẫn tương đối từ thư mục biến thể. Dùng số nguyên cho frame và sample, chuỗi hữu tỉ cho thời gian, FPS và tỉ lệ. primary phủ toàn thời lượng trừ gap, tailPause khai báo. overlap cho transition. Cue chỉ giữ mốc gốc. Không tự suy diễn mặc định ngoài brief. Các bản khác phiên bản cần chuyển đổi rõ ràng trước khi đọc.

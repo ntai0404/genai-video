@@ -74,6 +74,8 @@ Nếu cần giữ toàn bộ gói ngoài vùng Git, sau khi gate đạt, chép n
 
 Với đường mặc định, giao đường dẫn `v2/jobs/<tên-gói>/revisions/<revision>/variants/<variant>/master.mp4`, nguồn, manifest, thông số và giới hạn. Thư mục này nằm trong phạm vi Git, còn `runs/` chỉ là local. Lệnh deliver tạo gói nội bộ, không cấp quyền công bố. Không đưa sản phẩm, prompt riêng tư hoặc credential lên remote khi chưa được phép.
 
+Nếu người dùng cần Shorts, Reels, ảnh bìa hoặc nội dung đăng, sau `deliver` mới chạy `publish_pack.py` theo [hướng dẫn đóng gói](v2/Publish.md) trên đúng biến thể đã duyệt. Chọn điểm cắt theo câu nói và cảnh, kiểm tra vùng nhìn của bản dọc và duyệt chữ tiếng Việt trên cả hai tỷ lệ. Xuất vào thư mục mới dưới `runs/`. Không thay đổi gói nguồn. Báo riêng trạng thái Gate của master, phần cần duyệt của bản dọc và danh sách xác nhận quyền trong `publish.md`. Giữ `HOLD_BEFORE_PUBLIC_UPLOAD` khi chưa đánh giá quyền công bố hoặc còn giấy phép chưa rõ. Dừng tại gói cục bộ.
+
 <a id="v01"></a>
 
 ## V0.1 · Chỉ cho pipeline cũ
