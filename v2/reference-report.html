@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>@@NAME@@ · Sổ đạo diễn</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:#f6f5ef;color:#182726;font:16px/1.58 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+:root{--ink:#112d2c;--tint:#c4faac;--coral:#bd4b31;--line:#d7dbd1;--gray:#53645d}
+a{color:inherit;text-underline-offset:.21em}a:hover{color:#a94a36}
+header,nav,.book{background:var(--ink);color:#fbfbef}
+nav{position:sticky;top:0;z-index:2;border-bottom:1px solid #ffffff26}
+.wrap{max-width:1290px;margin:auto;padding-left:clamp(16px,4vw,55px);padding-right:clamp(16px,4vw,55px)}
+nav .wrap,nav .links,.line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px}
+nav .wrap{min-height:64px}nav strong{letter-spacing:-.04em;font-size:19px}nav b{color:var(--tint);margin-right:9px}
+nav .links{gap:24px;font-size:14px}nav a{text-decoration:none}nav a:hover,header a:hover,.book a:hover{color:var(--tint)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f27e43;outline-offset:3px}
+header .wrap{padding-top:46px;padding-bottom:32px}
+.hero,.stage,.cols{display:grid;grid-template-columns:1.06fr 1fr;gap:clamp(20px,4vw,58px);align-items:center}
+.hero figure{transform:rotate(1deg);padding:8px;background:#fcf8e8;color:var(--ink);box-shadow:0 9px 40px #0002}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{letter-spacing:-.043em;line-height:1.15}
+h1{font:700 clamp(38px,5vw,72px)/1.1 Cambria,"Times New Roman",serif;letter-spacing:-.04em;margin:18px 0 22px}
+h2{font-size:clamp(32px,4vw,48px);margin:.25em 0 .55em}
+h3{font-size:clamp(22px,2vw,29px);margin-bottom:14px}
+p+p{margin-top:.68em}.hero p{color:#d6e5da;max-width:56ch}
+.k,figcaption,small,.chip,.meter span,button,.caption{font:600 12px/1.5 "Cascadia Mono",Consolas,monospace}
+.k{letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+header .k,.book .k,.book b{color:var(--tint)}
+figure img,video{display:block;width:100%;height:auto;background:#0c1b1a;object-fit:contain;max-height:420px}
+.hero img{max-height:360px}figcaption{display:flex;justify-content:space-between;gap:7px;margin-top:5px;flex-wrap:wrap}
+.hero figcaption{padding:0 5px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff40;margin-top:36px;padding-top:17px;gap:8px}
+.meter div{display:grid}.meter strong{font-size:clamp(20px,2.5vw,32px);line-height:1.4}
+.meter span{color:#c2d6ce}.meter em{font-size:14px;font-style:normal}
+main section{padding-block:50px}
+.lede{max-width:80ch;color:var(--gray);margin:.45em 0 1.4em}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 12px}
+.jump a{background:#235450;color:#fff;padding:14px 10px 10px;text-decoration:none;border-radius:6px;min-width:0;font-weight:650;font-size:14px}
+.jump a:nth-child(even){background:#dfe8d8;color:var(--ink)}.jump a:hover{background:var(--tint);color:var(--ink)}
+.jump small{display:block;margin-bottom:7px;color:inherit;opacity:.9}
+.scene{border-top:1px solid #a0afa9;padding-block:31px}.scene h3{margin:6px 0 20px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.trio img{border-radius:6px}.trio figcaption,small,.caption{color:var(--gray)}
+.cols{align-items:start;gap:22px;margin:22px 0;grid-template-columns:1.45fr 1fr}
+.sound{border-left:3px solid #de855e;padding-left:14px;font-size:15px}
+details{border:1px solid var(--line);border-radius:8px;background:#fffefa}
+summary{cursor:pointer;font-weight:600;padding:12px 16px}
+.shot{display:grid;grid-template-columns:1fr 1.2fr;padding:17px;gap:18px;border-top:1px solid var(--line);font-size:14px}
+.shot div{min-width:0}.shot img{object-fit:contain;max-height:234px}
+.chip{display:inline-block;background:#edf0df;color:#29413a;padding:3px 7px;border-radius:5px;margin:4px 0}
+.palette{display:flex;gap:3px;margin:12px 0 6px}.palette i{width:38px;height:10px;border:1px solid #0002;border-radius:3px}
+.shot p{margin:5px 0}.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;align-content:start}
+.thumbs figcaption{margin:3px 0}.thumbs a,.trio a{cursor:zoom-in}
+.book .grid,.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.book article{border-top:1px solid #ffffff50;padding:17px 0}
+.book p{color:#d8e1d9}.book .n{font:italic 24px Georgia,serif;color:var(--tint);margin-right:.5em}
+.book .test{color:#b6d9d6;font-size:15px}
+audio{width:min(100%,530px);display:block;margin:20px 0}
+.chart{display:grid;grid-template-columns:100px 1fr;gap:9px;align-items:center;margin:10px 0}
+.chart svg{width:100%;height:52px;display:block;background:#e4e9df}
+.cues{display:grid;grid-template-columns:1fr 1fr;gap:15px 20px;margin:26px 0}
+.cue{display:flex;gap:12px;align-items:start}button{cursor:pointer;background:var(--ink);color:white;border:0;border-radius:6px;padding:8px 12px;white-space:nowrap}
+button:hover{background:#a64429}.moments{margin-top:20px}
+.moments video{border-radius:6px;max-height:315px}.moments img{max-height:241px}
+.plan{background:#ecebe1}.plan .title{color:#943b28;font-size:27px}
+.plan article{padding:24px 0;border-top:1px solid #b3bbb4}
+.plan article h3{margin:.2em 0}.plan .line{margin-bottom:20px}
+.newshot{display:grid;grid-template-columns:.94fr 1.35fr 1fr;border-top:1px solid #d0d4ca;padding-block:20px;gap:16px;align-items:start;font-size:15px}
+.newshot b{color:#134a41}.linequote{font:italic 20px/1.4 Cambria,"Times New Roman",serif;color:#943b28}
+.newshot small{display:block;margin-top:9px}
+footer{padding:32px 0 50px;background:#ebece3}footer p{font-size:14px;color:var(--gray)}
+dialog{border:0;background:#102621;color:#fff;border-radius:10px;width:min(95vw,1260px);padding:12px}
+dialog img{width:100%;max-height:76vh;object-fit:contain}dialog::backdrop{background:#0b1b19da}
+dialog button{background:#c4faac;color:#123}
+@media(max-width:900px){.hero,.stage{grid-template-columns:1fr}.hero figure{transform:none}.jump{display:grid;grid-template-columns:repeat(3,1fr)}.shot{grid-template-columns:1fr}.newshot{grid-template-columns:1fr 1fr}.newshot>div:last-child{grid-column:1/-1}.hero img{max-height:340px}.book .grid{gap:18px}}
+@media(max-width:680px){nav .wrap{min-height:54px}nav strong{display:none}nav .links{gap:9px;font-size:13px;width:100%}header .wrap{padding-top:22px}main section{padding-block:32px}.meter{grid-template-columns:1fr 1fr;margin-top:22px}.jump{grid-template-columns:repeat(2,1fr)}.cols,.book .grid,.cues,.moments,.newshot{grid-template-columns:1fr}.trio{grid-template-columns:1fr 1fr;gap:8px}.trio figure:nth-child(3):last-child{grid-column:1/-1}.chart{grid-template-columns:68px 1fr}.chart small,.caption{font-size:11px}.scene{padding-block:23px}.shot{padding:12px}.line{gap:8px}.book article{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:black}header,.book,footer,.plan{background:#eee;color:#111}.hero p,.book p,.book b,header .k,.book .k,.book .n,.book .test,.meter span{color:#111}nav,dialog,audio,button{display:none}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><strong><b>◩</b>genai-video</strong><div class="links">
+<a href="#breakdown">01 Breakdown</a><a href="#rules">Style Playbook</a><a href="#plan">02 Remake Plan</a>
+</div></div></nav>
+<header><div class="wrap">@@HERO@@</div></header>
+<main>
+<section class="wrap" id="breakdown">
+<div class="k">01 / Breakdown</div><h2>Nhịp nào giữ người xem?</h2>
+<p class="lede">Bấm vào ảnh để phóng lớn. Mỗi nhịp có nhận xét riêng và một bảng xem từng cảnh. Màu sắc, chuyển động và thời gian là dữ liệu đo. Công nghệ sản xuất và dụng ý là giả thuyết của người xem.</p>
+@@BEATS@@
+<div id="audio">@@SOUND@@</div>
+@@MOMENTS@@
+</section>
+<section class="book" id="rules"><div class="wrap"><div class="k">01 / Style Playbook</div><h2>Giữ quy luật, đổi câu chuyện</h2>
+<div class="grid">@@RULES@@</div></div></section>
+<section class="plan" id="plan"><div class="wrap"><div class="k">02 / Remake Plan</div><h2>@@PLAN_TITLE@@</h2>@@PLAN@@</div></section>
+</main>
+<footer><div class="wrap"><div class="line"><strong>Hồ sơ nội bộ · V0.2.1</strong><span><a href="VIDEO.md">VIDEO.md</a> · <a href="storyboard.jpg">Storyboard</a> · <a href="breakdown.json">Dữ liệu đo</a> · <a href="blueprint.json">Blueprint</a></span></div>
+<p>@@LIMITS@@</p>
+<p>Tư liệu mẫu chỉ dùng để kiểm tại máy. Không đưa ảnh, clip, bản chép hoặc âm thanh này vào tài sản sản xuất hay gói bàn giao. Không dùng suy đoán về công nghệ để kết luận xuất xứ.</p>
+</div></footer>
+<dialog id="viewer"><img alt=""><div class="line"><span></span><button type="button">Đóng · Esc</button></div></dialog>
+<script>
+const dlg=document.querySelector('#viewer'), track=document.querySelector('#track');
+dlg.querySelector('button').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('figure a').forEach(a=>a.onclick=e=>{
+ if(!dlg.showModal)return;
+ e.preventDefault();const hint=a.parentElement.querySelector('figcaption').textContent;
+ dlg.querySelector('img').src=a.href;dlg.querySelector('img').alt=hint;
+ dlg.querySelector('span').textContent=hint;dlg.showModal()
+});
+document.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{
+ if(!track)return;track.currentTime=Math.max(0,Number(b.dataset.at)-.25);
+ track.play().catch(()=>{track.controls=true})
+});
+</script>
+</body></html>

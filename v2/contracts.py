@@ -8,7 +8,15 @@ def _object(items):
     need(len(items)==len(dict(items)),'duplicate JSON key')
     return dict(items)
 def read(p): return json.loads(Path(p).read_text(encoding='utf8'),object_pairs_hook=_object)
-def save(p,x): Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+def save(p,x):
+    p=Path(p)
+    if p.name in ('settings.json','plan.json') and isinstance(x,dict) and ('rights' in x or 'reference' in x):
+        from reference_guard import declarations
+        declarations(p.absolute().parent,x)
+    if p.name=='asset-manifest.json' and isinstance(x,dict):
+        from reference_guard import manifest
+        manifest(p.absolute().parent,x.get('assets',[]))
+    p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 def sha(p):
     with open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
 def local(base,p):
@@ -176,6 +184,9 @@ def validate(root,docs,scope='internal',*,historical=False):
     need(n and abs(Q(n)/Q(p['fps'])-Q(p['seconds']))<=Q(str(p['tolerance'])),'duration')
     if not historical and scope=='internal':
         need(a.get('scope')=='internal' and a.get('publication')=='NOT_ASSESSED','internal asset manifest')
+    if not historical:
+        from reference_guard import manifest
+        manifest(root,a['assets'],b)
     ids=unique(a['assets'])
     for r in a['assets']:
         fields(r,'source path sha256')

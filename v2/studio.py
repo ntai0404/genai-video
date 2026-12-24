@@ -1,8 +1,9 @@
 """Example local route. Invoke only on a reviewed production source directory."""
-import io,sys,os,platform,shutil,hashlib,time,subprocess as sp,datetime as dt
+import io,sys,os,platform,shutil,hashlib,time,tempfile,subprocess as sp,datetime as dt
 from contracts import *
 import numpy as np, cv2, PIL
 import grounding as ground
+import reference_guard as guard
 from PIL import Image
 here=Path(__file__).resolve().parent
 root=Path.cwd()
@@ -41,6 +42,7 @@ def config_docs(x):
         a=p['audio']
         need(a['channels'] in (1,2) and a['rate']==48000 and a['codec']=='aac','unsupported audio profile')
     b=dict(**common(x),prompt=x['prompt'],goal=x['goal'],audience=x.get('audience','người xem thử'),language=x.get('language','vi'),channel=x.get('channel','screen'),required=x['required'],freedom=x.get('freedom','bố cục, chất liệu và đường dựng'),usage=x.get('usage','internal'),grounding=x.get('grounding',[]),budget=dict(edit=x.get('edits',3),external=0,native='available subscription only'),defaults=x.get('defaults','H.264 4:2:0 cho màn hình, CRF ưu tiên chi tiết, thời gian theo cue. Không tự thêm thành phần ngoài yêu cầu.'),profile=p,acceptance=x.get('acceptance',x['required']))
+    if 'reference' in x:b['reference']=x['reference']
     minimum=p['quality']['minimumKbps']
     need(minimum is None or (type(minimum) in (int,float) and 0<minimum<float('inf')),'minimum bitrate')
     need(isinstance(b['acceptance'],list) and b['acceptance'] and all(known(k) for k in b['acceptance']),'acceptance list')
@@ -58,6 +60,8 @@ def assets(x):
     visual=x.get('visual',['scene.py'])
     files=visual+x.get('additional',[])
     rights=x.get('rights',{})
+    denied=guard.forbidden(x)
+    guard.metadata(rights,denied)
     need(x.get('picture','scene.py') in visual and len(set(files))==len(files) and set(files)==set(rights),'explicit provenance for each asset')
     if 'picture' in x:
         need(rights[x['picture']]['kind']=='video' and x['picture'] not in ('master.mp4','visual.mp4','probe.mp4','candidate.mp4'),'picture input')
@@ -73,7 +77,9 @@ def assets(x):
         meta=dict(rights[f])
         if not known(meta.get('license')):meta['license']='UNKNOWN'
         need(f==Path(f).as_posix() and not set(meta)&{'id','path','visual','session-generated'},'asset metadata')
-        need(sha(path)==meta.get('sha256'),'unverified bytes '+f)
+        digest=sha(path)
+        guard.check_file(path,digest,denied)
+        need(digest==meta.get('sha256'),'unverified bytes '+f)
         permitted(meta,x.get('usage','internal'))
         rows.append(dict(id=f,path=f,visual=f in visual,**meta))
     return rows
@@ -143,7 +149,7 @@ def engine_bindings(x,shots,rows):
     return local_kind,claimed
 
 def tools_for(config):
-    tools = ['studio.py','contracts.py','sound.py','grounding.py','dialogue.py']
+    tools = ['studio.py','contracts.py','sound.py','grounding.py','dialogue.py','reference_guard.py','reference_match.py']
     if any('montage' in u for u in config.get('grounding', [])):
         tools.append('montage.py')
     return tools
@@ -151,8 +157,8 @@ def tools_for(config):
 def preview():
     x=read('settings.json')
     b=config_docs(x); p=b['profile']; start=time.monotonic()
-    save('brief.json',b)
     rows=assets(x)
+    save('brief.json',b)
     need(b['usage']=='internal','only internal packages on this route')
     save('asset-manifest.json',dict(**common(x),assets=rows,scope='internal',publication='NOT_ASSESSED'))
     n=tick(p['seconds'],p['fps'])
@@ -442,6 +448,7 @@ def gate():
     match_tools()
     check_preview()
     d=technical()
+    guard.package(root,[*inputs(),'master.mp4','frames.jpg'],read('settings.json'))
     a=read('approval.json')
     need(all(a.get(k)==v for k,v in d.items()) and passed(a),'review identity')
     need(artistic(read('observations.json'))=='PASS','artistic')
@@ -456,16 +463,27 @@ def verify(directory):
     historical=docs['brief']['schemaVersion']==1
     if not historical:
         need(m.get('scope')=='internal' and m.get('publication')=='NOT_ASSESSED','internal package only')
+        config=read(directory/'settings.json')
+        need(docs['brief'].get('reference')==config.get('reference'),'reference binding differs')
+        guard.package(directory,m['files'],config)
     validate(directory,docs,historical=historical)
     return m
 def deliver(paths,dest):
-    global root
-    prior=root
     dest=dest.absolute()
     need(dest.name not in ("..",".","") and dest.parent==here/"jobs","output path")
-    previous=Path.cwd()
     need(not dest.exists(),'existing package')
-    temp=dest.with_name(dest.name+'.pending')
+    # Nothing, even an unverified partial copy, belongs in jobs/ when studying references.
+    if guard.ROOT and guard.ROOT.is_dir():
+        guard.check_root()
+        with tempfile.TemporaryDirectory(dir=guard.ROOT.parent,prefix='.delivery-') as tmp:
+            package(paths,dest,Path(tmp)/'candidate')
+    else:
+        package(paths,dest,dest.with_name(dest.name+'.pending'))
+
+def package(paths,dest,temp):
+    global root
+    prior=root
+    previous=Path.cwd()
     temp.mkdir(parents=True)
     try:
         variants=set(); identity=None
@@ -482,7 +500,9 @@ def deliver(paths,dest):
             variants.add(d['variantId'])
             target=temp/'revisions'/d['revision']/'variants'/d['variantId']
             target.mkdir(parents=True)
-            for f in [*inputs(),'master.mp4','revision.json','technical.json','frames.jpg','observations.json','artistic.md','approval.json']:
+            files=[*inputs(),'master.mp4','revision.json','technical.json','frames.jpg','observations.json','artistic.md','approval.json']
+            guard.package(root,files,read('settings.json'))
+            for f in files:
                 q=local(target,f);q.parent.mkdir(exist_ok=True,parents=True)
                 shutil.copyfile(f,q)
             save(target/'manifest.json',dict(**d,files=inventory(target),scope='internal',publication='NOT_ASSESSED',restore='restore.md',status='DELIVERED'))
@@ -491,6 +511,8 @@ def deliver(paths,dest):
             gate()
             os.chdir(previous);root=prior
         need(variants==identity[2],'missing variant')
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        need(not dest.exists(),'existing package')
         temp.rename(dest)
     finally:
         os.chdir(previous);root=prior

@@ -1,6 +1,6 @@
 # Workspace · V0.2.1
 
-Đọc [AGENTS](../AGENTS.md), [SPEC V0.2](../.kiro/specs/genai-video-v0-2/design.md) và tám skill. Mọi thử nghiệm ở thư mục mới dưới runs/. Đường Python tạo gói nội bộ và không thực hiện công bố.
+Đọc [AGENTS](../AGENTS.md), [SPEC V0.2](../.kiro/specs/genai-video-v0-2/design.md) và tám skill chính. Khi brief cần học từ video mẫu, mở thêm [reference-study](skills/reference-study/SKILL.md). Mọi thử nghiệm ở thư mục mới dưới runs/. Đường Python tạo gói nội bộ và không thực hiện công bố.
 
 <a id="method"></a>
 ## Chọn cách làm theo yêu cầu
@@ -9,6 +9,7 @@
 
 | Nhu cầu quan sát được | Phần tùy chọn và cách kiểm |
 |---|---|
+| Học nhịp, bố cục và ý đồ của một video khác | Đo hình và tiếng cục bộ, xem và nghe, ghi giả thuyết theo cảnh. Chuyển quy luật đã kiểm sang kế hoạch mới qua [Reference](Reference.md). |
 | Thao tác, sự kiện hoặc vật có thật | Quay thao tác và lưu trạng thái trước/sau hoặc lấy bản gốc. Kiểm đúng phiên bản, vùng và thời điểm. Dành đủ thời gian để làm theo. |
 | Lời dẫn và tranh | Chốt giọng, cách phát âm, khoảng nghỉ, cue và ý từng hình trước khi dựng. Chỉ cần kiểm miệng nếu thấy người nói và có yêu cầu khớp. |
 | Chữ, đồ họa, nhịp ngắn hoặc video dọc | Chọn bố cục theo vùng hiển thị, kiểm khả năng đọc trên kích thước đích và thời gian giữ. Không bắt buộc chia nhiều cảnh. |
@@ -16,6 +17,12 @@
 | Chuyển động diễn xuất hay không gian điện ảnh | Thử đoạn khó nhất trước. So hành động, trọng lượng, ánh sáng, chiều sâu và cắt dựng theo tham chiếu. Ưu tiên footage đúng nội dung khi phù hợp. Ảnh có chuyển động máy không chứng minh diễn xuất. |
 
 **Thử nghiệm** — Sinh hình, sửa các tư thế và nội suy chọn lọc cần so với bản bỏ nội suy tại nét mặt, bàn tay, biên che khuất và chuyển cảnh. Không nội suy xuyên cut. Không gắn RIFE, một model hay GPU vào quy trình chung. Thiếu kiểm bắt buộc ở tốc độ thường thì BLOCKED. Kết quả ở một shot không chứng minh năng lực tổng quát.
+
+### Từ video tham khảo đến storyboard mới
+
+Khi có mẫu để học, [Discover](skills/01-discover/SKILL.md) mở [reference-study](skills/reference-study/SKILL.md). Mọi tệp nghiên cứu ở `runs/reference/<id>/`. Đọc `VIDEO.md` theo lớp, xem các khung hình, đối chiếu biên và nghe các mốc âm. Chỉ sau khi agent ghi nhận bằng chứng mới có báo cáo `report.html` và kế hoạch `blueprint.json`. [Hướng dẫn CLI](Reference.md) giải thích cách chạy offline, các mốc thời gian, mô tả theo cảnh và điều kiện cách ly.
+
+[Board](skills/03-board/SKILL.md) dùng quy luật để thiết kế cảnh, nội dung, âm thanh và thời lượng riêng. Gắn danh sách băm bằng `reference.py bind` trong job mới trước preview. Bản đo, lời chép, ảnh, âm và video mẫu luôn ở ngoài tài sản sản xuất và gói giao. Phép đo không thay cho duyệt nghệ thuật. Chỉ cần phân tích thì dừng sau báo cáo.
 
 ### Bốn cách dựng hình
 

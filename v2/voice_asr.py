@@ -94,24 +94,31 @@ def verify_pho(fetch=False):
     return directory
 
 
+def runtime():
+    """Same local wheel and version checks for ASR and speech activity detection."""
+    from importlib.metadata import distributions
+    spec = read(LOCK)
+    wheels = {d.name.replace('_', '-'): d.version for d in distributions(path=[str(LIB)])}
+    need(all(wheels.get(n) == spec['version'] for n in ('sherpa-onnx', 'sherpa-onnx-core')),
+         'install pinned asr-requirements.txt into runs/local-acting/asr-lib')
+    if str(LIB) not in sys.path:
+        sys.path.insert(0, str(LIB))
+    import sherpa_onnx as sherpa
+    need(sherpa.__version__ == spec['version'] and Path(sherpa.__file__).resolve().is_relative_to(LIB.resolve()),
+         'unexpected sherpa-onnx runtime')
+    return sherpa
+
+
 class VietASR:
     """Share the recognizers across takes. The optional verifier only runs on suspect text."""
     def __init__(self, mode=BUILTIN):
-        from importlib.metadata import distributions
         start = time.perf_counter()
         need(mode in MODELS, 'ASR mode')
         spec = read(LOCK)
         base = verify()
         self.pho = verify_pho() if mode == WITH_PHO else None
         self.verifier = None
-        wheels = {d.name.replace('_', '-'): d.version for d in distributions(path=[str(LIB)])}
-        need(all(wheels.get(n) == spec['version'] for n in ('sherpa-onnx', 'sherpa-onnx-core')),
-             'install pinned asr-requirements.txt into runs/local-acting/asr-lib')
-        if str(LIB) not in sys.path:
-            sys.path.insert(0, str(LIB))
-        import sherpa_onnx as sherpa
-        need(sherpa.__version__ == spec['version'] and Path(sherpa.__file__).resolve().is_relative_to(LIB.resolve()),
-             'unexpected sherpa-onnx runtime')
+        sherpa = runtime()
         self.engine = sherpa.OfflineRecognizer.from_transducer(
             encoder=str(base / FILES[0]), decoder=str(base / FILES[1]), joiner=str(base / FILES[2]),
             tokens=str(base / FILES[3]), provider='cpu', num_threads=2,
@@ -141,6 +148,18 @@ class VietASR:
         spec = read(PHO_LOCK)
         return dict(check, repo=spec['repo'], revision=spec['revision'], threads=3,
                     elapsedMs=round(1000 * (time.perf_counter() - start), 2))
+
+    def transcribe(self, pcm, *, pho=False):
+        """Decode one bounded 16 kHz mono float chunk without a reference script."""
+        import numpy as np
+        need(pcm.ndim == 1 and 0 < len(pcm) <= (20 if pho else 16)*16000, 'ASR chunk length')
+        if pho:
+            need(self.pho, 'PhoWhisper model required')
+            return self._second_opinion(pcm, '')['transcript']
+        stream = self.engine.create_stream()
+        stream.accept_waveform(16000, np.pad(pcm, (3200, 4000)))
+        self.engine.decode_stream(stream)
+        return stream.result.text.strip()
 
     def check(self, wav, text):
         import numpy as np
