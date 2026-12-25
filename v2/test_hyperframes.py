@@ -599,6 +599,76 @@ class Composition(unittest.TestCase):
         self.assertEqual(hashes[rig.name], sha(rig))
         self.assertEqual([], hf.timing_warnings(self.folder, hashes, rt.locked()['vendor']))
 
+    def test_cinema_offline_and_credits(self):
+        cinema = rt.HERE / 'hyperframes-cinema.js'
+        self.assertTrue(cinema.is_file())
+        text = cinema.read_text('utf8')
+        header = text.split('*/', 1)[0]
+        for token in (
+            'lemomo-ai/lemo-opuscar',
+            '439b98af08b04400f8fd8a8dd19cd773c0c96532',
+            '439b98a',
+            'MIT License',
+            'Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab',
+            'Permission is hereby granted',
+            'THE SOFTWARE IS PROVIDED "AS IS"',
+        ):
+            self.assertIn(token, header)
+        shutil.copyfile(cinema, self.folder / cinema.name)
+        self.set_source('<script src="hyperframes-cinema.js"></script>')
+        hashes = self.inspect()
+        self.assertEqual(hashes[cinema.name], sha(cinema))
+        self.assertEqual([], hf.timing_warnings(self.folder, hashes, rt.locked()['vendor']))
+
+
+class CinemaHelper(unittest.TestCase):
+    def test_monotone_track_rewind_and_defaults(self):
+        pinned = rt.ROOT / 'node.exe'
+        node = pinned if pinned.is_file() else shutil.which('node')
+        if not node:
+            self.skipTest('Node required to execute HyperFramesCinema tests')
+        script = r"""
+            const assert = require('node:assert/strict');
+            const fs = require('node:fs'), vm = require('node:vm');
+            const sandbox = { window: {} };
+            sandbox.globalThis = sandbox;
+            vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), sandbox);
+            const C = sandbox.HyperFramesCinema;
+            for (const key of ['DEFAULTS','monotone','track','threeLightPostConfig','ensureTextOverlay','celOptical','impastoRelief']) {
+              assert.ok(key in C, 'missing ' + key);
+            }
+            // Defaults must disable dynamic grain and keep Iris Xe friendly limits
+            assert.equal(C.DEFAULTS.celOptical.grain, false);
+            assert.equal(C.DEFAULTS.impastoRelief.grain, false);
+            assert.equal(C.DEFAULTS.threeLightPost.grain, false);
+            const cfg = C.threeLightPostConfig({ dofSamples: 96, ssaa: 4 });
+            assert.equal(cfg.grain, false);
+            assert.equal(cfg.ao, false);
+            assert.equal(cfg.dofSamples, 32);
+            assert.equal(cfg.ssaa, 2);
+            assert.equal(cfg.domTextLayer, 'above-canvas');
+
+            // Deterministic monotone & track + exact rewind
+            const f = C.monotone([[0, 0], [1, 10], [2, 10], [3, 20]]);
+            assert.equal(f(-1), 0);
+            assert.equal(f(0), 0);
+            assert.equal(f(1), 10);
+            assert.equal(f(1.5), 10); // flat segment: zero overshoot
+            assert.equal(f(5), 20);
+            const tr = C.track([[0, [0, 100]], [2, [50, 200]], [4, [50, 300]]]);
+            const ts = [0, 0.35, 1.2, 2.0, 2.75, 4.0];
+            const fwd = ts.map(tr);
+            const rev = [...ts].reverse().map(tr).reverse();
+            assert.deepEqual(rev, fwd);
+
+            // Invalid keyframes rejected
+            assert.throws(() => C.monotone([]));
+            assert.throws(() => C.monotone([[1, 0], [1, 1]]));
+        """
+        res = subprocess.run([node, '-e', script, str(rt.HERE / 'hyperframes-cinema.js')],
+                             capture_output=True, text=True, check=False)
+        self.assertEqual(res.returncode, 0, res.stderr)
+
 
 class CharacterRig(unittest.TestCase):
     def run_js(self, body):

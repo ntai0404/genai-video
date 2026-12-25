@@ -32,6 +32,13 @@ Khi giải thích một cơ chế, khái niệm hoặc dữ kiện, tránh chia 
 
 Không áp công thức cứng về thời lượng cảnh, mục tiêu điểm số hay số lần chuyển cảnh; mọi nhịp cắt và tốc độ chuyển động đều phục vụ độ rõ của dữ kiện.
 
+## Chuẩn `STYLE.md` hai lớp (tùy chọn cho job có mỹ thuật đặc thù)
+
+Khi brief yêu cầu tạo hình, ánh sáng hoặc chất liệu đặc thù (như 3D diorama, tranh mực, cel-anime 80s, sơn dầu impasto), viết thêm `board/STYLE.md` ngắn gọn theo đúng hai mục và ghim SHA-256 của tệp vào `storyboard.md` để `visual` và `qa-critic` đối chiếu:
+
+1. **Core identity invariants.** Ghi rõ các chi tiết bắt buộc phải đúng tại những mốc khung cụ thể (ví dụ `f70`, `f265`, `f330`) kèm điều kiện "mất chất" nếu vi phạm (chẳng hạn quầng đèn bếp làm tan song cửa gỗ, hoặc ánh sáng không tách được hai nguồn đèn).
+2. **Safe-to-change parameters.** Ghi biên độ được phép tinh chỉnh khi dựng (góc máy, thời gian đổi nét, độ dày nét dây, sắc độ mái) và ranh giới cấm vượt ngưỡng để tránh hỏng điểm nhìn.
+
 ## Duyệt chung
 
 - Đầu vào — brief, take nháp nếu có.

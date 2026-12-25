@@ -125,6 +125,15 @@ Thêm `hf/index.motion.json` khi cần kiểm thời điểm xuất hiện, th�
 - **Ưu tiên DOM/SVG** cho giao diện, chữ, nhãn chú thích và bảng biểu. Lớp này giữ được selector và bounding box để `motion`, `snapshot --zoom` và QA kiểm biên chữ, dấu tiếng Việt và chống chồng đè trực tiếp.
 - **Dùng Canvas 2D hoặc Three.js WebGL** cho hình học, bản đồ, quỹ đạo, trường hạt và biến hình liên tục mà DOM/SVG khó biểu diễn mượt. Tránh dùng `ctx.fillText` trần thiếu kiểm biên chữ trên Canvas; khi cảnh có nhãn quan trọng, đặt lớp chữ bằng DOM/SVG phía trên hoặc đo hộp chữ rõ ràng rồi soi ảnh từng mốc.
 - Khi cần hàm toán chuyển động, easing, lò xo, cửa sổ cảnh, camera 2D hoặc bộ phát số ngẫu nhiên deterministic (`createRng`), có thể chép [hyperframes-kit.js](hyperframes-kit.js) (MIT) vào `hf/` và khai báo trong `authored` như mã cục bộ, giữ nguyên phần thông báo giấy phép.
+- Khi cần nội suy keyframe không vọt lố (`monotone`, `track`) hoặc lớp hậu kỳ quang học WebGL2 gọn (`celOptical`, `impastoRelief`, `threeLightPostConfig`), chép nguyên [hyperframes-cinema.js](hyperframes-cinema.js) (MIT) vào `hf/`, giữ nguyên thông báo MIT + commit SHA và khai trong `rights` với `kind: support` như `hyperframes-rig.js`. Luôn giữ lớp DOM chữ tiếng Việt nằm trên canvas quang học (`ensureTextOverlay`) để không làm nhòe dấu.
+
+<a id="cinema-iris"></a>
+
+### Quy tắc hậu kỳ quang học & ngân sách Intel Iris Xe
+
+- **Bắt buộc GPU phần cứng cho WebGL2 + DOF/bloom.** Đo đối chứng trên Intel Iris Xe cho thấy WebGL2 có DOF/bloom rơi về SwiftShader chậm tới **~149×** (`23,5 ms` vs `3.507,9 ms`). Mọi cảnh dùng `threeLightPostConfig`, `celOptical` hoặc `impastoRelief` phải chạy `--browser-gpu` và xác nhận `gpu.json` phần cứng.
+- **Mặc định tắt hạt phim động (`grain: false`).** Ở CRF 16, lớp hạt phim động toàn khung làm dung lượng tăng >2,5× (tắt `noGrain` giảm 60,2% dung lượng) và dễ gây rớt khung khi phát 1×. Ưu tiên vân giấy/chất liệu tĩnh bám nền.
+- **Cảnh báo bitrate & tải shader trên Iris Xe.** Các shader giàu chi tiết tần số cao như `impastoRelief` chạy mượt (~6 fps render) nhưng có thể làm dung lượng H.264 CRF 16 tăng ~7× so với cảnh phẳng; kiểm tra dung lượng và phát 1× trước khi giao. Không nhồi cảnh quá nặng (thấu kính khúc xạ vật lý phức tạp ~5,4 s/khung, hoặc HD-2D nhiều pass GTAO/SSAA 2× đỉnh ~6,3 s/khung) lên Iris Xe — giữ `ssaa: 1`, `ao: false`, `dofSamples <= 32`.
 
 <a id="rig-2d"></a>
 
