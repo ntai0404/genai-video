@@ -16,6 +16,8 @@ theo kỹ thuật được chọn. Chạy `handoff.py verify visual` trước kh
 
 1. So yêu cầu với storyboard, nguồn và mốc WAV thực. Phim im lặng chỉ dùng nhịp hình.
    Ghi lý do chọn Pillow, GiveMotion, HyperFrames, Montage hoặc nguồn hình tương thích.
+   Với hoạt hình hoặc nhân vật thiết kế nhiều góc, [soi chéo hai tờ Settei 360°](../skills/04-shot/SKILL.md#settei-check)
+   bằng Agent Vision. Sửa và kiểm lại góc thiếu, góc trùng hoặc sai nhận diện trước khi dựng.
 2. **No Silent Substitution.** Kiểm nguồn, hash, định danh, vùng thấy được và khoảng frame.
    Thiếu cảnh thật bắt buộc thì báo producer và dừng. Không vẽ thay hay lấy khung của mẫu.
 3. Trong thư mục render riêng, chép đúng storyboard, phần âm thanh đã đóng dấu và cấu hình.

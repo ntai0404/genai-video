@@ -29,6 +29,11 @@ description: Dựng và kiểm lời, nhạc, hiệu ứng và phụ đề theo 
 5. Nghe từng take ở tốc độ 1×. Khi INT8 có tiếng rè, xé, sạn kim loại hoặc nuốt âm, ghi FAIL dù đọc đúng và mức đỉnh đạt. Bắt buộc thu lại câu đó bằng `local_voice.py --retry <id> --precision fp32` (thêm `--align` nếu đang căn miệng) hoặc chọn take sạch có log. Giữ nguyên câu khác. Nghe A/B cùng mức, cả trong ngữ cảnh. Không mặc định FP32 đã hết lỗi. Cập nhật hash và nhận xét từng take trong `listening.json` sau khi nghe.
 6. Nếu tiếng gắt chỉ có khi ghép, tách giọng và từng stem để tìm lớp chồng. Hạ riêng phần gõ, dải nhiễu và SFX trùng lời bằng đường gain lên xuống êm, giữ nền sau lời. Kiểm cue, phụ đề, nghe lại WAV riêng, `mix.wav`, master đã mã hóa và bản nghe trong trình phát đích. Không duyệt khi còn nghe rè hoặc chưa kiểm được.
 
+## Tên riêng và khoảng cách thoại
+
+- Nghe ở 1× tên Nhật hoặc tên ngoại ngữ trong **từng câu có tên, trên từng giọng**. So với cách đọc đã chốt. Nếu tên cần một âm như “Mei” bị tách thành “Mê – Y”, đánh FAIL, thử âm lướt liền trong `phoneme_dict.json` và thu lại mọi câu bị ảnh hưởng. Kiểm cả đầu câu gọi tên lẫn cuối câu. Giữ đúng chính tả trong lời, `caption` và SRT. Không ép các tên vốn đa âm thành một âm.
+- Nghe lại WAV và bản ghép theo khoảng cách ghi trong storyboard. So A/B cùng giọng, cùng mức nghe. Gọi xa cần lực phóng giọng và khoảng vang hợp cảnh. Nói gần hoặc độc thoại nội tâm cần rõ, ít vang. Chỉ tăng âm lượng không tạo khoảng cách. Không để đuôi vang lấn lời hay khoảng im. Ghi cách đọc, cảm giác xa/gần và quyết định theo ID trong `listening.json`. Nếu đổi từ điển, kiểm lại cả các câu giữ nguyên bằng hash và nghe lại trước khi phối.
+
 ## Dựng và kiểm
 
 - Dùng `sound.score` theo [hướng dẫn](../../VieNeu.md) để đưa nguồn đã xác minh, phiếu nghe và các tệp sáng tác đã khai vào `settings.json`. Nhịp mặc định cách 250 ms. Đặt `at`, `slot` hoặc `gap`. Chỉ cho chen lời bằng gap âm hoặc `allowOverlap: true`. Kiểm hai câu vẫn nghe được.

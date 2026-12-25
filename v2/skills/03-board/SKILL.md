@@ -39,6 +39,17 @@ Khi brief yêu cầu tạo hình, ánh sáng hoặc chất liệu đặc thù (n
 1. **Core identity invariants.** Ghi rõ các chi tiết bắt buộc phải đúng tại những mốc khung cụ thể (ví dụ `f70`, `f265`, `f330`) kèm điều kiện "mất chất" nếu vi phạm (chẳng hạn quầng đèn bếp làm tan song cửa gỗ, hoặc ánh sáng không tách được hai nguồn đèn).
 2. **Safe-to-change parameters.** Ghi biên độ được phép tinh chỉnh khi dựng (góc máy, thời gian đổi nét, độ dày nét dây, sắc độ mái) và ranh giới cấm vượt ngưỡng để tránh hỏng điểm nhìn.
 
+<a id="settei"></a>
+
+## Character Model Pack (Settei 360° Production Standard)
+
+Với phim hoạt hình hoặc nhân vật cần thiết kế ở nhiều góc máy, director chốt **hai tờ riêng cho mỗi nhân vật chính**. Ghi trong `fact-sheet.md` hình khối, màu, bên cơ thể mang phụ kiện và tay thuận. Trong storyboard chỉ rõ góc cần dùng, tư thế tay, khoảng cách người nói và vật nào chỉ xuất hiện trong shot. Không dùng một ảnh chính diện kèm vài nét mặt thay cả bộ. Giữ cánh hoa rơi, bụi, mảnh vỡ và thương tích nhất thời ở lớp diễn xuất riêng.
+
+1. **A · Full-Body 5-Angle Orthographic Turnaround** (`<id>-turnaround.png`). Một tư thế đứng trung tính, cùng tỷ lệ và chiều xoay, đủ từ đầu tới chân. Xếp chính diện 0°, ba phần tư trước 45°, ngang 90°, ba phần tư lưng 135°, sau lưng 180°. Dùng chung sáu đường gióng ngang qua đỉnh đầu, cằm, vai, hông, gối và mặt đất. Đặt cạnh nhau ba lớp màu Base / Shadow / Rim cho từng vật liệu.
+2. **B · Multi-Angle Head, Expression Matrix & Hand/Prop Callouts** (`<id>-details.png`). Vẽ đầu ngang 90°, máy thấp nhìn lên khi ngẩng và máy cao nhìn xuống khi cúi. Tách sáu nét mặt thường dùng gồm bình thản, quyết liệt, nhếch mép, bất ngờ, cười và đơ/ngượng. Thể hiện bàn tay mở, nắm và tiếp xúc với vật. Với kiếm, vẽ cả thế một tay và hai tay. Cho thấy vũ khí, chắn kiếm hoặc phụ kiện từ mặt trước và cạnh 90°.
+
+Tái dùng bộ đã duyệt nếu nhận diện còn đúng. Trước khi dùng cho shot, yêu cầu [visual kiểm chéo hai tờ bằng Agent Vision](../04-shot/SKILL.md#settei-check). Tên góc trên tờ không chứng minh góc vẽ đúng.
+
 ## Duyệt chung
 
 - Đầu vào — brief, take nháp nếu có.

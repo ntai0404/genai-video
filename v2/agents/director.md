@@ -26,6 +26,8 @@ Nhận nhiệm vụ từ producer. Chạy `handoff.py verify director` trước 
 4. Viết `storyboard.md` theo shot, gồm hành động, nguồn, cue, nhãn, nhịp và điều cần nghiệm thu.
    Khi có thoại, `lines.json` là mảng các cặp `id` và `text` duy nhất theo thứ tự đọc.
    Có thể thêm `caption` và ràng buộc thời gian thật sự cần. Để audio chọn giọng và đo WAV.
+   Với hoạt hình hoặc nhân vật thiết kế nhiều góc, chốt [hai tờ Settei 360°](../skills/03-board/SKILL.md#settei)
+   cho mỗi vai chính. Tách đạo cụ thoáng qua theo shot và ghi cách đọc tên, khoảng cách thoại.
 5. Kiểm nguồn và tính khả thi. Chạy `seal director --work board --session ID`.
    **Nếu được gọi lẻ, DỪNG** và bàn giao đúng các tệp trên. Không tự gọi audio, visual hay QA.
 6. Trong chuỗi đầy đủ, chỉ khi được mời xem nháp, kiểm storyboard, preview, điểm cắt và mix.

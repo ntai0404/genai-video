@@ -22,6 +22,16 @@ description: Dựng theo biên
 - Dùng hyperframes.bind(plan) để ghim picture.mp4, picture.receipt.json và sample theo shot. Khai riêng quyền nguồn còn thiếu. Giữ voice.json, SRT và cue miệng theo [skill audio](../05-audio/SKILL.md). Không nướng tiếng vào picture. Duyệt cả master đã ghép và đối chiếu từng engine:sN. Dựng lại bằng revision mới khi nguồn hoặc timing đổi.
 - Dùng scene.py hoặc nhập picture theo v2/README.md. Khai nguồn hình thực trong visual và shotAssets. Giữ log công cụ ngoài, mẫu có hash và liên kết shot. Nội suy tư thế là thử nghiệm tùy chọn, kiểm riêng từng chỗ che khuất và chuyển động nhanh.
 
+<a id="settei-check"></a>
+
+## Kiểm chéo Settei 360° bằng Agent Vision
+
+Với phim hoạt hình hoặc nhân vật thiết kế nhiều góc, mở trực tiếp cả hai tờ của [từng nhân vật chính](../03-board/SKILL.md#settei) trước khi dựng. Dùng cùng phép kiểm cho mọi engine.
+
+- **A · Hình khối.** So năm dáng 0° / 45° / 90° / 135° / 180° cùng tỷ lệ trên sáu đường gióng. Ở 90° soi sống mũi, gáy và độ rộng tay áo. Ở 135° phải thấy cả lưng và chiều sâu một bên thân. Ở 180° trục gáy, đường may và nút đai phải hợp lý với hai góc bên. Nếu áo che nút, kiểm thêm hình cấu tạo dưới áo. Không lật gương để bù góc thiếu.
+- **B · Nhận diện và tiếp xúc.** So đầu ngang với A rồi kiểm khối sọ, hàm và tóc khi ngẩng, cúi. Phóng to sáu biểu cảm, ngón cái, khớp ngón và vị trí nắm/nhả. So góc thẳng và nghiêng của phụ kiện, hướng lưỡi, chắn và chuôi ở cả hai thế nắm. Tính trái/phải theo cơ thể, kể cả khi phụ kiện bị khuất. Loại mọi chi tiết tình huống dính vào mẫu.
+- **Quyết định.** Đặt các nhân vật cạnh nhau để so nét, tỷ lệ và bảng Base / Shadow / Rim. Ghi phiên bản hai tờ, góc đã xem và phát hiện cụ thể. Thiếu, lặp góc, lệch gióng hoặc sai nhận diện thì sửa hoặc sinh lại phần lỗi và kiểm lại cả cặp. Chưa xem được ảnh thì BLOCKED. Chỉ dùng bộ đạt kiểm tra cho shot.
+
 ## Nhân vật 2D trong HyperFrames
 
 - Khi cần khớp, chép nguyên [hyperframes-rig.js](../../hyperframes-rig.js) vào `hf/`, giữ cả hai thông báo MIT. Theo [cách gắn rig](../../HyperFrames.md#rig-2d), lấy dáng từ thời gian tuyệt đối. Chân trụ đứng yên trên mặt đất khi hông chuyển trọng lượng. Áp camera sau khi tính dáng.
