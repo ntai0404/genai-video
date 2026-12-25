@@ -22,6 +22,12 @@ description: Dựng theo biên
 - Dùng hyperframes.bind(plan) để ghim picture.mp4, picture.receipt.json và sample theo shot. Khai riêng quyền nguồn còn thiếu. Giữ voice.json, SRT và cue miệng theo [skill audio](../05-audio/SKILL.md). Không nướng tiếng vào picture. Duyệt cả master đã ghép và đối chiếu từng engine:sN. Dựng lại bằng revision mới khi nguồn hoặc timing đổi.
 - Dùng scene.py hoặc nhập picture theo v2/README.md. Khai nguồn hình thực trong visual và shotAssets. Giữ log công cụ ngoài, mẫu có hash và liên kết shot. Nội suy tư thế là thử nghiệm tùy chọn, kiểm riêng từng chỗ che khuất và chuyển động nhanh.
 
+## Nhân vật 2D trong HyperFrames
+
+- Khi cần khớp, chép nguyên [hyperframes-rig.js](../../hyperframes-rig.js) vào `hf/`, giữ cả hai thông báo MIT. Theo [cách gắn rig](../../HyperFrames.md#rig-2d), lấy dáng từ thời gian tuyệt đối. Chân trụ đứng yên trên mặt đất khi hông chuyển trọng lượng. Áp camera sau khi tính dáng.
+- Kiểm khung trước, đúng và sau lúc chạm. Nếu IK báo `clamped`, chỉnh tư thế hoặc quãng bước. Giữ chiều dài hai đốt, gắn đạo cụ vào `end` của bàn tay thật, cho tay nhả đúng nhịp.
+- Với nhân vật nói, tra cue Rhubarb đã kiểm theo giây tuyệt đối của phim. Tua lùi rồi xem 1× để kiểm miệng, mắt và phản ứng. Chỉ dùng p5.brush ngoại tuyến để tạo sẵn nền khi cần chất liệu cọ.
+
 ## Motion graphics có điểm nhìn
 
 - **Phân cấp.** Thu nhỏ khung hình, xem chi tiết nào hút mắt trước. Dành tương phản, cỡ lớn hoặc chuyển động mạnh nhất cho chi tiết cần thấy. Với hai vế so sánh ngang hàng, giữ chung trục và cùng tỷ lệ.

@@ -126,6 +126,31 @@ Thêm `hf/index.motion.json` khi cần kiểm thời điểm xuất hiện, th�
 - **Dùng Canvas 2D hoặc Three.js WebGL** cho hình học, bản đồ, quỹ đạo, trường hạt và biến hình liên tục mà DOM/SVG khó biểu diễn mượt. Tránh dùng `ctx.fillText` trần thiếu kiểm biên chữ trên Canvas; khi cảnh có nhãn quan trọng, đặt lớp chữ bằng DOM/SVG phía trên hoặc đo hộp chữ rõ ràng rồi soi ảnh từng mốc.
 - Khi cần hàm toán chuyển động, easing, lò xo, cửa sổ cảnh, camera 2D hoặc bộ phát số ngẫu nhiên deterministic (`createRng`), có thể chép [hyperframes-kit.js](hyperframes-kit.js) (MIT) vào `hf/` và khai báo trong `authored` như mã cục bộ, giữ nguyên phần thông báo giấy phép.
 
+<a id="rig-2d"></a>
+
+### Nhân vật 2D có khớp
+
+Chỉ dùng khi cần diễn bằng dáng hoặc tương tác. Chép nguyên [hyperframes-rig.js](hyperframes-rig.js) vào `hf/`, giữ hai thông báo MIT và SHA ở đầu tệp. Nạp sau `hyperframes-kit.js` bằng thẻ `<script src="hyperframes-rig.js"></script>`. Đây là mã hỗ trợ cục bộ. Khai `rights` cho bản chép với `kind: support`, nguồn, phiên bản, SHA-256, giấy phép và phạm vi như mục 4. Helper tùy chọn này không thuộc lệnh `vendor`.
+
+`gait(t, opts)` nhận giây tuyệt đối, trả `hip` và hai `feet` gồm `knee`, `ankle`, `stance`. Điểm là `[x,y]` theo cảnh trước camera, y hướng xuống. `x` là hoành độ hông ban đầu, `ground` là độ cao mặt đất. `stride` là quãng đường cả hai bước trong `period` giây, `duty` là phần chu kỳ chân trụ (mặc định 0,62). Dùng `direction: -1` để đi sang trái. Giảm tốc bằng cách làm chậm thời gian bước tới lúc cả hai chân đặt xuống, giữ nguyên các mốc đất.
+
+```js
+const rig = HyperFramesRig;
+const mouthAt = rig.rhubarb(takes); // Chuẩn bị một lần cho mỗi vai có thoại.
+function drawAt(t) {
+  const walkTime = 2 * HyperFramesKit.smootherstep(0, 2.8, t);
+  const pose = rig.gait(walkTime, {x: 80, ground: 360, period: 1, stride: 40});
+  const arm = rig.twoBoneIK([pose.hip[0], pose.hip[1] - 32], [168, 280], 48, 52, 1);
+  const prop = rig.attachProp(arm, [4, 0]);
+  drawActor(pose, arm, prop, mouthAt(t)); // Hàm vẽ SVG hoặc Canvas riêng của cảnh.
+}
+HyperFramesKit.bindTimeline(gsap, 4, drawAt);
+```
+
+- `twoBoneIK(gốc, đích, L1, L2, phía)` nhận phía gập ±1. Vẽ qua `joint` tới `end`. Khi `clamped` bật, đích quá gần hoặc quá xa. Chỉnh thân hoặc tầm bước để tiếp xúc đúng, không kéo chi tới đích cũ. Đích trùng gốc dùng hướng +x. `attachProp(arm, [dx,dy], rotation)` dịch từ bàn tay theo trục cẳng tay và trả `x, y, angle`, góc tính bằng radian. Với `rotate` trong thuộc tính SVG `transform`, đổi sang độ bằng `angle * 180 / Math.PI`.
+- Thu `--align` và kiểm bằng `sound.rhubarb` trước. Đưa vào JS cục bộ mảng `takes` theo thứ tự của một vai. Mỗi phần tử có `start, end` là mẫu tuyệt đối 48 kHz từ `sound.pace` và `mouthCues` từ `id.mouth.json` theo giây trong take. Tra `mouthAt(t)` theo thời gian tuyệt đối của phim, kể cả khi nhân vật đứng lại. Khoảng `[start,end)`, ngoài lời trả `X`. Kiểm miệng trên master và căn lại khi đổi take.
+- Tua hai chiều qua lúc chạm, nhả, đổi miệng. Xem ở 1×. Nếu thật sự cần nền cọ, có thể tạo ảnh tĩnh riêng bằng p5.brush cục bộ và khai nguồn cho ảnh. Không cần nạp p5.brush vào cảnh.
+
 ### Chọn GPU và kiểm tra phần cứng
 
 - 2D HTML/CSS/SVG mặc định `--no-browser-gpu`, một worker. Với WebGL hoặc cảnh cần tăng tốc, thêm `--browser-gpu` nhất quán ở check, motion, snapshot và render. Mã hóa vẫn dùng CPU.

@@ -579,6 +579,164 @@ class Composition(unittest.TestCase):
             res = subprocess.run([node, '-e', script, str(kit)], capture_output=True, text=True, check=False)
             self.assertEqual(res.returncode, 0, res.stderr)
 
+    def test_rig_offline_and_credits(self):
+        rig = rt.HERE / 'hyperframes-rig.js'
+        self.assertTrue(rig.is_file())
+        header = rig.read_text('utf8').split('*/', 1)[0]
+        for name, commit, owner in (
+            ('stickman-video-director', 'cfe229e4ef6dd36febd540c9af40808a14124ed4',
+             'Stickman Video Director contributors'),
+            ('line-art-animation', 'f9be468823ce9efa763be038dca1a90077d2404e', 'JDhruv14'),
+        ):
+            for token in (name, commit, 'Copyright (c) 2026 ' + owner):
+                self.assertIn(token, header)
+        for text in ('MIT License', 'Permission is hereby granted', 'copies or substantial portions',
+                     'THE SOFTWARE IS PROVIDED "AS IS"', 'OUT OF OR IN CONNECTION WITH THE SOFTWARE'):
+            self.assertEqual(header.count(text), 2)
+        shutil.copyfile(rig, self.folder / rig.name)
+        self.set_source('<script src="hyperframes-rig.js"></script>')
+        hashes = self.inspect()
+        self.assertEqual(hashes[rig.name], sha(rig))
+        self.assertEqual([], hf.timing_warnings(self.folder, hashes, rt.locked()['vendor']))
+
+
+class CharacterRig(unittest.TestCase):
+    def run_js(self, body):
+        pinned = rt.ROOT / 'node.exe'
+        node = pinned if pinned.is_file() else shutil.which('node')
+        if not node:
+            self.skipTest('Node required to execute the optional HyperFrames rig')
+        script = """
+            const assert = require('node:assert/strict');
+            // The repository is ESM. Load the standalone UMD as a CommonJS script.
+            const source = require('node:fs').readFileSync(process.argv[1], 'utf8');
+            const mod = {exports: {}};
+            require('node:vm').compileFunction(source, ['module'])(mod);
+            const R = mod.exports;
+            assert.equal(R, globalThis.HyperFramesRig);
+            const near = (x, y) => assert.ok(Math.abs(x - y) < 1e-8, x + ' != ' + y);
+            const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+        """
+        result = subprocess.run([node, '-e', script + body, str(rt.HERE / 'hyperframes-rig.js'),
+                                 str(rt.HERE / 'hyperframes-kit.js')],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_ik_limits_preserve_lengths_and_grip(self):
+        self.run_js("""
+            const root = [7, -11];
+            for (const [a, b] of [[50, 50], [30, 45], [45, 30]]) {
+                for (const d of [0, 1e-10, 4, Math.abs(a-b), 40, a+b, 300]) {
+                    const target = [7 + 0.6*d, -11 + 0.8*d];
+                    for (const side of [-1, 1]) {
+                        const arm = R.twoBoneIK(root, target, a, b, side);
+                        near(dist(root, arm.joint), a);
+                        near(dist(arm.joint, arm.end), b);
+                        const reach = dist(root, arm.end);
+                        assert.ok(reach < a + b && reach > Math.abs(a - b));
+                        const minimum = Math.abs(a - b) + 1e-6, maximum = a + b - 1e-6;
+                        near(reach, Math.max(minimum, Math.min(maximum, d)));
+                        assert.equal(arm.clamped, d < minimum || d > maximum);
+                        if (!arm.clamped) assert.deepEqual(arm.end, target);
+                        if (d > 0.01) {
+                            const cross = 0.6*(arm.joint[1]+11) - 0.8*(arm.joint[0]-7);
+                            assert.equal(Math.sign(cross), side);
+                        }
+                        const grip = R.attachProp(arm);
+                        assert.deepEqual([grip.x, grip.y], arm.end);
+                    }
+                }
+            }
+            const prop = R.attachProp({joint:[1, 2], end:[1, 5]}, [3, 2], -Math.PI/2);
+            near(prop.x, -1); near(prop.y, 8); near(prop.angle, 0);
+            for (const args of [[0, 3], [NaN, 5], [5, -1], [5, 5, 0]])
+                assert.throws(() => R.twoBoneIK(root, root, ...args));
+            assert.throws(() => R.twoBoneIK(root, [Infinity, 0], 2, 2));
+        """)
+
+    def test_stance_and_smooth_step_in_world_coordinates(self):
+        self.run_js("""
+            for (const direction of [-1, 1]) {
+                const opts = {x:57, ground:160, stride:40, period:1, direction, thigh:25, shin:23};
+                let previous, planted = 0, lifted = 0;
+                for (let i=0; i<=240; i++) {
+                    const pose = R.gait(i/120, opts);
+                    near(pose.hip[0], 57 + direction*40*i/120);
+                    for (const [leg, f] of pose.feet.entries()) {
+                        near(dist(pose.hip, f.knee), 25);
+                        near(dist(f.knee, f.ankle), 23);
+                        if (f.stance) {
+                            near(f.ankle[1], 160);
+                            if (previous && previous.feet[leg].stance) {
+                                assert.deepEqual(f.ankle, previous.feet[leg].ankle);
+                                planted++;
+                            }
+                        } else if (f.ankle[1] < 160) lifted++;
+                    }
+                    previous = pose;
+                }
+                assert.ok(planted > 200 && lifted > 100);
+                assert.ok(R.gait(0.31, opts).hip[1] < R.gait(0.06, opts).hip[1]);
+                for (const t of [0.62, 1]) {
+                    const foot = s => R.gait(s, opts).feet[0].ankle;
+                    assert.ok(dist(foot(t-1e-5), foot(t+1e-5)) < 1e-6);
+                }
+            }
+            const run = {period:0.5, duty:0.36, lift:12, stride:44};
+            assert.ok(R.gait(0.2, run).feet.every(f => !f.stance && f.ankle[1] < 0));
+            assert.deepEqual(R.gait(0, run).feet[0].ankle, R.gait(0.175, run).feet[0].ankle);
+            for (const opts of [{duty:1}, {period:0}, {stride:900}])
+                assert.throws(() => R.gait(0, opts));
+        """)
+
+    def test_rhubarb_sample_boundaries_gaps_and_truncated_tail(self):
+        self.run_js("""
+            const line = {start:4800, end:18960, mouthCues:[
+                {start:0, end:0.2, value:'D'}, {start:0.2, end:0.30, value:'F'}]};
+            const at = R.rhubarb([line, {start:24000, end:28800,
+                mouthCues:[{start:0, end:0.1, value:'A'}]}]);
+            const samples = [4799,4800,14399,14400,18959,18960,23999,24000,28799,28800];
+            assert.equal(samples.map(s => at(s/48000)).join(''), 'XDDFFXXAAX');
+            assert.equal(at(0.3), 'F');
+            assert.equal(at(0.15), 'D');
+            // Python round() uses the even sample when exactly between two.
+            const cue = [{start:0, end:0.01, value:'B'}];
+            const even = R.rhubarb([{start:2, end:482, mouthCues:cue}]);
+            const odd = R.rhubarb([{start:3, end:483, mouthCues:cue}]);
+            assert.equal(even(1.5/48000), 'B');
+            assert.equal(odd(2.5/48000), 'X');
+            assert.throws(() => R.rhubarb([line,line]));
+            assert.throws(() => R.rhubarb([{...line, rate:24000}]));
+            assert.throws(() => R.rhubarb([{...line, mouthCues:cue}]));
+            assert.throws(() => R.rhubarb([{...line, mouthCues:[{start:-1e-9,end:0.3,value:'A'}]}]));
+            assert.throws(() => R.rhubarb([{...line,mouthCues:[{start:0,end:0.3,value:'Z'}]}]));
+        """)
+
+    def test_browser_seek_with_kit_is_stateless(self):
+        self.run_js("""
+            const vm = require('node:vm'), fs = require('node:fs');
+            const ctx = vm.createContext({});
+            ctx.window = ctx;
+            for (const file of process.argv.slice(1))
+                vm.runInContext(fs.readFileSync(file, 'utf8'), ctx);
+            const rig = ctx.HyperFramesRig;
+            const at = rig.rhubarb([{start:0, end:48000,
+                mouthCues:[{start:0,end:1,value:'C'}]}]);
+            let seek, frame;
+            const gsap = {timeline: () => ({to(clock, opts) {
+                seek = t => {clock.t = t; opts.onUpdate(); return frame;};
+            }})};
+            ctx.HyperFramesKit.bindTimeline(gsap, 3, t => {
+                const pose = rig.gait(t);
+                const hand = rig.twoBoneIK(pose.hip, [60, -20], 30, 28);
+                frame = JSON.stringify([pose, hand, rig.attachProp(hand, [2, 3]), at(t)]);
+            });
+            const times = [0, 0.18, 0.62, 1, 1.4, 2.99];
+            const forward = times.map(seek);
+            assert.equal(new Set(forward).size, times.length);
+            assert.deepEqual(times.reverse().map(seek), forward.reverse());
+        """)
+
 
 if __name__ == '__main__':
     unittest.main()
