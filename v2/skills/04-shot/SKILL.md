@@ -30,6 +30,7 @@ Với phim hoạt hình hoặc nhân vật thiết kế nhiều góc, mở trự
 
 - **A · Hình khối.** So năm dáng 0° / 45° / 90° / 135° / 180° cùng tỷ lệ trên sáu đường gióng. Ở 90° soi sống mũi, gáy và độ rộng tay áo. Ở 135° phải thấy cả lưng và chiều sâu một bên thân. Ở 180° trục gáy, đường may và nút đai phải hợp lý với hai góc bên. Nếu áo che nút, kiểm thêm hình cấu tạo dưới áo. Không lật gương để bù góc thiếu.
 - **B · Nhận diện và tiếp xúc.** So đầu ngang với A rồi kiểm khối sọ, hàm và tóc khi ngẩng, cúi. Phóng to sáu biểu cảm, ngón cái, khớp ngón và vị trí nắm/nhả. So góc thẳng và nghiêng của phụ kiện, hướng lưỡi, chắn và chuôi ở cả hai thế nắm. Tính trái/phải theo cơ thể, kể cả khi phụ kiện bị khuất. Loại mọi chi tiết tình huống dính vào mẫu.
+- **Chirality tay cầm đạo cụ dài.** Khi kiểm callout tay cầm vũ khí/đạo cụ dài, bắt buộc kiểm đối xứng trái–phải (chirality): đúng tay thuận sát chắn, đúng cặp 1 tay phải + 1 tay trái đối xứng theo hướng mu/lòng bàn tay, trục nắm chéo tự nhiên theo cẳng tay; cấm tư thế tạ ngang 0° hoặc lặp 2 bàn tay cùng bên.
 - **Quyết định.** Đặt các nhân vật cạnh nhau để so nét, tỷ lệ và bảng Base / Shadow / Rim. Ghi phiên bản hai tờ, góc đã xem và phát hiện cụ thể. Thiếu, lặp góc, lệch gióng hoặc sai nhận diện thì sửa hoặc sinh lại phần lỗi và kiểm lại cả cặp. Chưa xem được ảnh thì BLOCKED. Chỉ dùng bộ đạt kiểm tra cho shot.
 
 ## Nhân vật 2D trong HyperFrames
